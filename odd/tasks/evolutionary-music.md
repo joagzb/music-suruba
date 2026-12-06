@@ -20,14 +20,14 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
 - T6 | S3–S4 | inline (no writer trigger) | partial | aggregator cd5c25a; detailed metric and repair integration pending
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
-- T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
+- T8 | S3 | inline (no writer trigger) | in progress | sigma scaling zero-variance correction independently verified; commit pending
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
 - T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
 - T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
 - T12 | S3 | inline (no writer trigger) | partial | commit e21c845; timing and pitch helpers; pre-scoring integration remains pending
 - T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
 - T14 | S5 | inline (no writer trigger) | partial | commit fe8a70d; risk item 3; native review preflight blocked on provider selection schema
-- T15 | S3–S6 | inline (no writer trigger) | in progress | select the reference subset from provided ratings, independently of JSON record shape
+- T15 | S3–S6 | inline (no writer trigger) | complete | commit 433ff17; select rated reference subset independently of JSON record shape
 
 ## Log
 
@@ -155,3 +155,6 @@ Since these values are **implementation choices** rather than paper specificatio
 - L35: T14 committed as fe8a70d; native assessment high (item 3). The committed-only review preflight requested `gentle-ai.review-intended-untracked-selection/v1` for the pre-existing untracked README.md and requirements.txt, but provided no JSON shape; `review status --help` did not specify one. No START or consent was invoked. Review remains unavailable pending a valid provider-issued selection capture.
 - L36: User clarification verbatim: “yo voy a tener todos los datos de cada una de las canciones en un formato json. No se analizarán canciones aqui”. JSON input schema for those prepared song records has not yet been provided.
 - L37: T15 RED import failure followed by three focused and 51 total passing tests. The top quartile uses at least `ceil(n/4)` entries and includes ties; results also include every rating ≥7. This is a documented cutoff convention, not a claim about a specific paper's quantile estimator.
+- L38: T15 committed as 433ff17; native assessment medium, `under_budget`. Mapping prepared song records to genotypes requires the user's JSON example/schema; no audio ingestion was added.
+- L39: Installed Ruff and mypy verified. Style and annotation normalization passed Ruff, strict mypy with `import-untyped` suppressed, and 51 tests. Independent style verification reproduced a pre-existing S3 bug: equal decimal scores scaled to 0.5. Added a failing regression test, corrected population standard-deviation calculation, and observed all 51 tests pass; independent verification pending.
+- L40: Independent sigma verification found the first fix changed unequal-score selection. Added its regression probes, observed RED, then limited the correction to exactly equal scores and restored the prior unequal-score calculation. Focused 8 tests, full 54 tests, Ruff and strict mypy (untyped-import diagnostics suppressed) passed; targeted verifier recheck passed 61 labeled probes per revision.

@@ -1,3 +1,4 @@
+import math
 import random
 import unittest
 
@@ -16,14 +17,35 @@ class Individual:
 
 
 class SelectionTests(unittest.TestCase):
+    def test_equal_decimal_scores_scale_to_exact_ones(self) -> None:
+        self.assertEqual(sigma_scale([0.2] * 3), [1.0] * 3)
+        self.assertEqual(sigma_scale([-0.1] * 3), [1.0] * 3)
+
+    def test_adjacent_unequal_scores_preserve_weights_and_seeded_picks(self) -> None:
+        scores = [0.1, math.nextafter(0.1, 1.0)]
+        self.assertEqual(sigma_scale(scores), [1.0, 1.7071067811865475])
+        population = [Individual(score) for score in scores]
+        self.assertEqual(stochastic_universal_sample(population, 2, rng=random.Random(19)), population)
+
+    def test_adjacent_scores_at_upper_boundary_keep_positive_selection_weight(self) -> None:
+        scores = [math.nextafter(1.0, 0.0), 1.0]
+        self.assertEqual(sigma_scale(scores), [0.29289321881345254, 1.0])
+        population = [Individual(score) for score in scores]
+        self.assertEqual(
+            stochastic_universal_sample(population, 8, rng=random.Random(19)),
+            [population[0]] * 2 + [population[1]] * 6,
+        )
+
     def test_equal_fitness_scales_uniformly(self):
         self.assertEqual(sigma_scale([4.0, 4.0, 4.0]), [1.0, 1.0, 1.0])
+        self.assertEqual(sigma_scale([0.1, 0.1, 0.1]), [1.0, 1.0, 1.0])
 
     def test_scales_by_population_standard_deviation_and_clamps(self):
         values = sigma_scale([0.0, 0.0, 0.0, 0.0, 10.0])
         self.assertAlmostEqual(values[0], 0.75)
         self.assertAlmostEqual(values[-1], 2.0)
         self.assertEqual(sigma_scale([-100, 1, 1, 1, 1, 1])[0], 0.0)
+        self.assertNotEqual(sigma_scale([0.1, 0.1 + 1e-16]), [1.0, 1.0])
 
     def test_sus_samples_thirty_and_preserves_uniform_population(self):
         population = [Individual(4.0) for _ in range(30)]

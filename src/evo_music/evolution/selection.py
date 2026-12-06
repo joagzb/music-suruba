@@ -13,6 +13,8 @@ def sigma_scale(scores: Sequence[float], *, c: float = 2.0) -> list[float]:
         raise ValueError("scores must be a nonempty sequence of finite values")
     if not math.isfinite(c) or c <= 0:
         raise ValueError("c must be positive and finite")
+    if all(score == scores[0] for score in scores):
+        return [1.0] * len(scores)
     mean = fmean(scores)
     sigma = pstdev(scores, mu=mean)
     if sigma == 0:
@@ -20,9 +22,7 @@ def sigma_scale(scores: Sequence[float], *, c: float = 2.0) -> list[float]:
     return [max(0.0, 1.0 + (score - mean) / (c * sigma)) for score in scores]
 
 
-def stochastic_universal_sample(
-    population: Sequence[Any], count: int, *, rng: Any = random
-) -> list[Any]:
+def stochastic_universal_sample(population: Sequence[Any], count: int, *, rng: Any = random) -> list[Any]:
     """Select references with sigma-scaled fitness and evenly spaced pointers."""
     if isinstance(count, bool) or not isinstance(count, int) or count < 0:
         raise ValueError("count must be a non-negative integer")
