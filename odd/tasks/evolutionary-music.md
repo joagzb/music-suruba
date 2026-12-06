@@ -21,7 +21,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
 - T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
-- T11 | S3–S4 | inline (no writer trigger) | in progress | normalized hybrid weighted aggregation and rating rescaling
+- T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
+- T12 | S3 | inline (no writer trigger) | in progress | deterministic timing and pitch repair helpers
 
 ## Log
 
@@ -127,3 +128,5 @@ where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.
 - L24: T2 four-block validation: RED import failure, then five focused and 35 total passing tests. The JSON loader test was added with its implementation, so its independent RED was not observed. Bias and variance quantization steps remain unspecified; T2 remains partial. Input shape assumptions are documented in `.docs/genotype-format.md`.
 - L25: T2 partial implementation committed as 413c548; native assessment medium, `under_budget`. Starting T11, independent of the detailed component metrics.
 - L26: T11 RED import failure followed by three focused and 38 total passing tests. The aggregator accepts already-computed normalized scores; individual rule, imitation, and interactive models remain unimplemented.
+- L27: T11 committed as cd5c25a; native assessment medium, `under_budget`. Independent dependency research launched; starting timing-grid repair.
+- L28: T12 timing and pitch helper RED import failures followed by five focused and 43 total passing tests. Pitch repair relies on the caller to identify unresolved dissonance; integration before scoring remains pending.
