@@ -3,7 +3,15 @@
 from collections.abc import Sequence
 from typing import Any
 
-from deap import algorithms, base, tools
+from deap import base, tools
+
+from evo_music.evolution.steps import (
+    crossover_and_mutation,
+    evaluate_fitness,
+    preserve_elites,
+    replace_population,
+    select_parents,
+)
 
 
 def evolve(
@@ -34,18 +42,12 @@ def evolve(
     logbook = tools.Logbook()
     logbook.header = ["gen", "nevals"]
 
-    def evaluate_invalid(individuals):
-        invalid = [individual for individual in individuals if not individual.fitness.valid]
-        for individual, fitness in zip(invalid, toolbox.map(toolbox.evaluate, invalid)):
-            individual.fitness.values = fitness
-        return len(invalid)
-
-    logbook.record(gen=0, nevals=evaluate_invalid(current))
+    logbook.record(gen=0, nevals=evaluate_fitness(current, toolbox))
     for generation in range(1, generations + 1):
-        elites = [toolbox.clone(individual) for individual in tools.selBest(current, elite_count)]
-        selected = toolbox.select(current, len(current) - elite_count)
-        offspring = algorithms.varAnd(selected, toolbox, crossover_probability, mutation_probability)
-        evaluations = evaluate_invalid(offspring)
-        current = elites + offspring
+        elites = preserve_elites(current, toolbox, elite_count)
+        parents = select_parents(current, toolbox, len(current) - elite_count)
+        offspring = crossover_and_mutation(parents, toolbox, crossover_probability, mutation_probability)
+        evaluations = evaluate_fitness(offspring, toolbox)
+        current = replace_population(elites, offspring)
         logbook.record(gen=generation, nevals=evaluations)
     return current, logbook

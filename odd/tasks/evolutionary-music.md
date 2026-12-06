@@ -29,7 +29,7 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
 - T14 | S5 | inline (no writer trigger) | partial | commit fe8a70d; risk item 3; native review preflight blocked on provider selection schema
 - T15 | S3–S6 | inline (no writer trigger) | complete | commit 433ff17; select rated reference subset independently of JSON record shape
-- T16 | S1, S7 | inline (no writer trigger) | pending | make the generic evolutionary steps and entry point discoverable; preserve existing engine behavior
+- T16 | S1, S7 | inline (no writer trigger) | in progress | generic demo and named steps independently verified; commit pending
 
 ## Log
 
@@ -214,3 +214,6 @@ Store the fitness value in the fitness array
 Return the best solution found in the population . I dont know how to start reading the code. There is no main.py. there is no genetic-evolution folder with the steps inside so the code is hard to follow
 ````
 - L45: T3 section-boundary harmony crossover RED import failure; three focused and 57 total tests pass, Ruff passes, and strict mypy passes with untyped-import diagnostics suppressed. The helper swaps only complete harmony sections; tonal validity, other genotype blocks and phenotype expansion remain pending. Explicit range shape documented in ignored `.docs/genotype-format.md`.
+- L46: T3 partial crossover committed as 23c903e; native assessment medium, `under_budget`. Starting T16; the existing `evolution` package will expose the named stages without renaming the public `evolve` function.
+- L47: T16 RED: `evo_music.main` and named step imports did not exist. The existing engine sequence test passed before refactoring. Added `main.py` as a binary demonstration and named evolution stages while retaining DEAP's variation helper. Three focused and 60 total tests pass; Ruff and strict mypy pass with untyped-import diagnostics suppressed. Independent verification pending (risk item 3: shared engine).
+- L48: T16 verifier found the demo silently ignored arguments. Regression tests observed RED for unknown options and `--help`; one correction added argparse at the module entry point. Targeted recheck passed for errors, help, no-argument output, in-process RNG restoration, and existing engine behavior. All 63 tests, Ruff and strict mypy passed; mypy untyped-import diagnostics remain suppressed.
