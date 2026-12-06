@@ -10,17 +10,18 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - S4: “0 to 1 (Recommended)” — normalize the three fitness components and rescaled ratings to [0, 1].
 - S5: “Create an specific file named DataContraints.py where all these ranges, min and max values, are stored as constants to be used across the project”; continuous bias and reference-derived interval variance are permitted by L32.
 - S6: “yo voy a tener todos los datos de cada una de las canciones en un formato json. No se analizarán canciones aqui” — the application receives prepared song data; no audio analysis or song downloading in this project.
+- S7: “The function names must be easy to follow and named as the sequence” and “I dont know how to start reading the code. There is no main.py. there is no genetic-evolution folder with the steps inside so the code is hard to follow” — make the existing genetic-algorithm flow discoverable without representing the unfinished music pipeline as complete; full request in L44.
 
 ## Tasks
 
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
 - T2 | S2–S3 | inline (no writer trigger) | partial | commit 413c548; quantization for bias and variance unspecified
-- T3 | S1–S3 | inline (no writer trigger) | reopened | note-level operators in 79a8861 need four-block operators and expansion
+- T3 | S1–S3 | inline (no writer trigger) | partial | section-boundary harmony crossover verified; other blocks and phenotype expansion remain pending
 - T4 | S1–S3 | inline (no writer trigger) | reopened | adapter in 74244f3 needs four-block genotype and requested selection
 - T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
 - T6 | S3–S4 | inline (no writer trigger) | partial | aggregator cd5c25a; detailed metric and repair integration pending
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
-- T8 | S3 | inline (no writer trigger) | in progress | sigma scaling zero-variance correction independently verified; commit pending
+- T8 | S3 | inline (no writer trigger) | partial | commit 55c83be; zero-variance fix verified; native review preflight unavailable
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
 - T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
 - T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
@@ -28,6 +29,7 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
 - T14 | S5 | inline (no writer trigger) | partial | commit fe8a70d; risk item 3; native review preflight blocked on provider selection schema
 - T15 | S3–S6 | inline (no writer trigger) | complete | commit 433ff17; select rated reference subset independently of JSON record shape
+- T16 | S1, S7 | inline (no writer trigger) | pending | make the generic evolutionary steps and entry point discoverable; preserve existing engine behavior
 
 ## Log
 
@@ -158,3 +160,57 @@ Since these values are **implementation choices** rather than paper specificatio
 - L38: T15 committed as 433ff17; native assessment medium, `under_budget`. Mapping prepared song records to genotypes requires the user's JSON example/schema; no audio ingestion was added.
 - L39: Installed Ruff and mypy verified. Style and annotation normalization passed Ruff, strict mypy with `import-untyped` suppressed, and 51 tests. Independent style verification reproduced a pre-existing S3 bug: equal decimal scores scaled to 0.5. Added a failing regression test, corrected population standard-deviation calculation, and observed all 51 tests pass; independent verification pending.
 - L40: Independent sigma verification found the first fix changed unequal-score selection. Added its regression probes, observed RED, then limited the correction to exactly equal scores and restored the prior unequal-score calculation. Focused 8 tests, full 54 tests, Ruff and strict mypy (untyped-import diagnostics suppressed) passed; targeted verifier recheck passed 61 labeled probes per revision.
+- L41: T8 correction committed as 55c83be; native assessment high (item 3). Preflight returned `intended_untracked_selection_required` for pre-existing LICENSE, README.md, and requirements.txt, without a usable selection JSON shape; no START or consent was invoked. Review remains unavailable pending a valid provider-issued selection capture.
+- L42: Four-block crossover requires section boundaries, but the supplied genotype has a form pattern and bar sequence without a mapping between sections and bar ranges. Awaiting a decision on that mapping before inventing cut locations.
+- L43: User selected “Explicit boundaries (Recommended)”: “The JSON supplies each section’s start and end bars; sections can have different lengths.” Starting T3 with explicit, contiguous bar ranges; existing genotype validation is preserved.
+- L44: User request verbatim:
+
+````
+The function names must be easy to follow and named as the sequence Selection #
+In each generation, the algorithm evaluates the fitness of each individual in the population using a problem-specific fitness function. It then selects a subset of the population to serve as parents for the next generation. Common selection methods include tournament selection, where a fixed number of individuals compete based on their fitness, and fitness-proportionate selection, where individuals are chosen with a probability proportional to their relative fitness.
+
+Crossover #
+Selected parents are paired up to produce offspring through the crossover operator. Crossover involves exchanging genetic material between the parents to create new individuals. The most common crossover technique is single-point crossover, where a random point is chosen, and the genes beyond that point are swapped between the parents. Other variations include multi-point crossover and uniform crossover.
+
+Mutation #
+After crossover, the offspring undergo mutation, where individual genes are randomly altered with a small probability. Mutation introduces new genetic diversity into the population, preventing premature convergence and allowing the algorithm to explore new regions of the search space. In binary representations, mutation typically involves flipping bits.
+
+Replacement #
+The newly created offspring are then used to replace a portion of the existing population. Common replacement strategies include generational replacement, where the entire population is replaced by the offspring, and steady-state replacement, where only a few individuals are replaced in each generation.
+
+The process of selection, crossover, mutation, and replacement continues for a specified number of generations or until a termination criterion is met, such as finding a satisfactory solution or reaching a computational budget. Steps #
+Initialize the population
+Create an empty population array
+For each individual in the population size:
+Generate a random string of genes
+Add the individual to the population array
+Evaluate the fitness of each individual in the population
+For each individual in the population:
+Calculate the fitness value using the problem-specific fitness function
+Store the fitness value in the fitness array
+While the termination criterion is not met:
+Select parents from the population
+Choose a selection method (e.g., tournament selection or fitness-proportionate selection)
+Select a subset of individuals as parents based on their fitness
+Create offspring through crossover
+Pair up the selected parents
+For each pair of parents:
+If a random number is less than the crossover probability:
+Apply crossover to create two offspring
+Else:
+Copy the parents as offspring without crossover
+Apply mutation to the offspring
+For each offspring:
+For each gene in the offspring:
+If a random number is less than the mutation probability:
+Mutate the gene (e.g., flip the bit)
+Replace a portion of the population with the offspring
+Choose a replacement strategy (e.g., generational or steady-state)
+Replace individuals in the population with the offspring based on the chosen strategy
+Evaluate the fitness of the new individuals in the population
+For each new individual in the population:
+Calculate the fitness value using the problem-specific fitness function
+Store the fitness value in the fitness array
+Return the best solution found in the population . I dont know how to start reading the code. There is no main.py. there is no genetic-evolution folder with the steps inside so the code is hard to follow
+````
+- L45: T3 section-boundary harmony crossover RED import failure; three focused and 57 total tests pass, Ruff passes, and strict mypy passes with untyped-import diagnostics suppressed. The helper swaps only complete harmony sections; tonal validity, other genotype blocks and phenotype expansion remain pending. Explicit range shape documented in ignored `.docs/genotype-format.md`.
