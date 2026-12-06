@@ -9,8 +9,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 
 ## Tasks
 
-- T1 | S1 | inline (no writer trigger) | in progress | generic DEAP engine; RED and GREEN observed, commit pending
-- T2 | S2 | inline (no writer trigger) | pending | JSON seed validation and ingestion
+- T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
+- T2 | S2 | inline (no writer trigger) | in progress | JSON seed validation and ingestion
 - T3 | S1–S2 | inline (no writer trigger) | pending | music-specific evolution and MIDI output
 
 ## Log
@@ -18,3 +18,5 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - L1: “start the implementation”
 - L2: User selected “JSON seeds” for the first music input.
 - L3: T1: `PYTHONPATH=src .venv/Scripts/python.exe -m unittest discover -s tests` passed 4 tests; native assessment medium, `under_budget`. Repository has no initial commit; existing untracked README.md and requirements.txt predate this work.
+- L4: T1 committed as 5156012; pre-existing untracked files were not included. Starting T2.
+- L5: T2 RED: seed test import failed before implementation. GREEN: four seed tests and eight total tests pass. Seed documentation is in ignored `.docs/seed-input.md`.
