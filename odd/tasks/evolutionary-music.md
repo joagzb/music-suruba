@@ -17,8 +17,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
 - T6 | S3 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
-- T8 | S3 | inline (no writer trigger) | in progress | sigma scaling and stochastic universal sampling
-- T9 | S3 | inline (no writer trigger) | pending | Euclidean rhythm generation
+- T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
+- T9 | S3 | inline (no writer trigger) | in progress | Euclidean rhythm generation
 
 ## Log
 
