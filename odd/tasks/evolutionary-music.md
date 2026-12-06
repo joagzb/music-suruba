@@ -11,8 +11,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
 - T2 | S2 | inline (no writer trigger) | complete | commit 1d1d6f0; RED and GREEN observed
-- T3 | S1–S2 | inline (no writer trigger) | in progress | boundary-safe crossover and pitch mutation
-- T4 | S1–S2 | inline (no writer trigger) | pending | connect seed chromosomes to evolution and fitness
+- T3 | S1–S2 | inline (no writer trigger) | complete | commit 79a8861; RED and GREEN observed
+- T4 | S1–S2 | inline (no writer trigger) | in progress | connect seed chromosomes to evolution and fitness
 - T5 | S2 | inline (no writer trigger) | pending | assemble and export MIDI
 
 ## Log
@@ -24,3 +24,5 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - L5: T2 RED: seed test import failed before implementation. GREEN: four seed tests and eight total tests pass. Seed documentation is in ignored `.docs/seed-input.md`.
 - L6: T2 committed as 1d1d6f0; native assessment medium, `under_budget`. Starting T3.
 - L7: Split T3 into musical operators, evolution integration, and MIDI export so each can be verified as a coherent unit. Operators: RED import failure; three focused tests and eleven total tests pass.
+- L8: T3 committed as 79a8861; native assessment medium, `under_budget`. Starting T4.
+- L9: T4 adapter accepts a caller-supplied fitness function; RED import failure followed by three focused and fourteen total passing tests. Automatic fitness and tonal repair remain unimplemented.
