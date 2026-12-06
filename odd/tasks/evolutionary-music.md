@@ -22,7 +22,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
 - T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
 - T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
-- T12 | S3 | inline (no writer trigger) | in progress | deterministic timing and pitch repair helpers
+- T12 | S3 | inline (no writer trigger) | partial | commit e21c845; timing and pitch helpers; pre-scoring integration remains pending
+- T13 | S3 | inline (no writer trigger) | in progress | validate micro-GA configuration
 
 ## Log
 
@@ -130,3 +131,5 @@ where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.
 - L26: T11 RED import failure followed by three focused and 38 total passing tests. The aggregator accepts already-computed normalized scores; individual rule, imitation, and interactive models remain unimplemented.
 - L27: T11 committed as cd5c25a; native assessment medium, `under_budget`. Independent dependency research launched; starting timing-grid repair.
 - L28: T12 timing and pitch helper RED import failures followed by five focused and 43 total passing tests. Pitch repair relies on the caller to identify unresolved dissonance; integration before scoring remains pending.
+- L29: T12 partial implementation committed as e21c845; native assessment medium, `under_budget`. Starting micro-GA parameter validation; mutation is specified per gene and must not be conflated with DEAP's per-individual variation probability.
+- L30: T13 RED import failure followed by two focused and 45 total passing tests. Dependency research notes are in `.docs/fitness-research.md`.
