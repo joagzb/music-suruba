@@ -7,19 +7,20 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - S1: “creating a wrapper about a classic generic genetic algorithm using the libraries in requirements.txt, and then we will use that algorithm in music parameters.”
 - S2: “JSON seeds” — the later four-block genotype specification supersedes the earlier note-level representation; music-specific behavior remains separate from the generic engine.
 - S3: “symbolic-only hybrid evolutionary architecture” with “Quantized 4-Block Genotype”, “Pre-Scoring Deterministic Repair” and “Tri-Modal Hybrid Fitness Function”; the full exact specification is recorded in L17.
+- S4: “0 to 1 (Recommended)” — normalize the three fitness components and rescaled ratings to [0, 1].
 
 ## Tasks
 
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
-- T2 | S2 | inline (no writer trigger) | reopened | note-level JSON validation in 1d1d6f0 superseded by four-block genotype
+- T2 | S2–S3 | inline (no writer trigger) | in progress | four-block genotype and validation; note-level JSON format superseded
 - T3 | S1–S3 | inline (no writer trigger) | reopened | note-level operators in 79a8861 need four-block operators and expansion
 - T4 | S1–S3 | inline (no writer trigger) | reopened | adapter in 74244f3 needs four-block genotype and requested selection
 - T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
-- T6 | S3 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
+- T6 | S3–S4 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
 - T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
-- T10 | S3 | inline (no writer trigger) | in progress | specified WNBD calculation
+- T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
 
 ## Log
 
@@ -120,3 +121,6 @@ where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.
 - L19: T9 RED import failure; all allowed grid/pulse combinations, rotation and validation are covered; three focused and 26 total tests pass.
 - L20: T8 committed as 336f7ff and T9 as f6edcb2; combined native assessment medium, `under_budget`. Starting the explicitly specified WNBD calculation independent of normalization.
 - L21: T10 RED import failure; four focused and 30 total tests pass for the user-provided WNBD expression. Its larger band-pass/fitness integration is not implemented.
+- L22: T10 committed as 2599db0; native assessment medium, `under_budget`. Normalization `[3]` is ambiguous and requires a user decision before implementing the combined scorer.
+- L23: User selected “0 to 1 (Recommended)” for all three fitness components and rescaled ratings. Starting T2 four-block genotype work.
+- L24: T2 four-block validation: RED import failure, then five focused and 35 total passing tests. The JSON loader test was added with its implementation, so its independent RED was not observed. Bias and variance quantization steps remain unspecified; T2 remains partial. Input shape assumptions are documented in `.docs/genotype-format.md`.
