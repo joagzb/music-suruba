@@ -1,5 +1,6 @@
 """Quantized Euclidean rhythms for symbolic music chromosomes."""
 
+from evo_music.DataContraints import GRID_SIZES, MIN_PULSES, MIN_ROTATION
 
 def euclidean_rhythm(pulses: int, grid: int, rotation: int = 0) -> list[int]:
     """Distribute pulses with Bjorklund's algorithm and rotate right.
@@ -8,7 +9,7 @@ def euclidean_rhythm(pulses: int, grid: int, rotation: int = 0) -> list[int]:
     """
     if any(isinstance(value, bool) or not isinstance(value, int) for value in (pulses, grid, rotation)):
         raise ValueError("pulses, grid and rotation must be integers")
-    if grid not in (8, 12, 16) or not 2 <= pulses < grid or not 0 <= rotation < grid:
+    if grid not in GRID_SIZES or not MIN_PULSES <= pulses < grid or not MIN_ROTATION <= rotation < grid:
         raise ValueError("invalid Euclidean rhythm parameters")
 
     counts = []

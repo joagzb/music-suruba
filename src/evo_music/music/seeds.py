@@ -5,6 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from evo_music import DataContraints as limits
 
 def _number(value: Any, name: str) -> Fraction:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -37,7 +38,7 @@ def _validate_seed(seed: Any) -> None:
             raise ValueError("metadata and genes must be objects")
         _text(metadata["role"], "role")
         _text(metadata["mode"], "mode")
-        _integer(metadata["key_root_pc"], "key_root_pc", 0, 11)
+        _integer(metadata["key_root_pc"], "key_root_pc", limits.PITCH_CLASS_MIN, limits.PITCH_CLASS_MAX)
         if _number(metadata["tempo_bpm"], "tempo_bpm") <= 0:
             raise ValueError("tempo_bpm must be positive")
         step = _number(metadata["quantization_step"], "quantization_step")
@@ -57,10 +58,10 @@ def _validate_seed(seed: Any) -> None:
         if not melody or len(melody) != len(rhythm) or len(melody) != len(velocities):
             raise ValueError("event arrays must be nonempty and have equal lengths")
         for value in melody:
-            _integer(value, "MIDI pitch", 0, 127)
+            _integer(value, "MIDI pitch", limits.MIDI_MIN, limits.MIDI_MAX)
         for value in velocities:
-            _integer(value, "MIDI velocity", 0, 127)
-        _integer(genes["timbre_gm_program"], "GM program", 0, 127)
+            _integer(value, "MIDI velocity", limits.MIDI_MIN, limits.MIDI_MAX)
+        _integer(genes["timbre_gm_program"], "GM program", limits.MIDI_MIN, limits.MIDI_MAX)
 
         def duration(value: Any) -> Fraction:
             result = _number(value, "duration")
@@ -76,7 +77,7 @@ def _validate_seed(seed: Any) -> None:
         for chord in chords:
             if not isinstance(chord, dict):
                 raise ValueError("each chord must be an object")
-            _integer(chord["root_pc"], "chord root_pc", 0, 11)
+            _integer(chord["root_pc"], "chord root_pc", limits.PITCH_CLASS_MIN, limits.PITCH_CLASS_MAX)
             _text(chord["quality"], "chord quality")
             chord_total += duration(chord["duration_beats"])
         measure = Fraction(numerator * 4, denominator)

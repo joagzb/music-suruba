@@ -8,22 +8,24 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - S2: “JSON seeds” — the later four-block genotype specification supersedes the earlier note-level representation; music-specific behavior remains separate from the generic engine.
 - S3: “symbolic-only hybrid evolutionary architecture” with “Quantized 4-Block Genotype”, “Pre-Scoring Deterministic Repair” and “Tri-Modal Hybrid Fitness Function”; the full exact specification is recorded in L17.
 - S4: “0 to 1 (Recommended)” — normalize the three fitness components and rescaled ratings to [0, 1].
+- S5: “Create an specific file named DataContraints.py where all these ranges, min and max values, are stored as constants to be used across the project”; continuous bias and reference-derived interval variance are permitted by L32.
 
 ## Tasks
 
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
-- T2 | S2–S3 | inline (no writer trigger) | in progress | four-block genotype and validation; note-level JSON format superseded
+- T2 | S2–S3 | inline (no writer trigger) | partial | commit 413c548; quantization for bias and variance unspecified
 - T3 | S1–S3 | inline (no writer trigger) | reopened | note-level operators in 79a8861 need four-block operators and expansion
 - T4 | S1–S3 | inline (no writer trigger) | reopened | adapter in 74244f3 needs four-block genotype and requested selection
 - T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
-- T6 | S3–S4 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
+- T6 | S3–S4 | inline (no writer trigger) | partial | aggregator cd5c25a; detailed metric and repair integration pending
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
 - T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
 - T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
 - T10 | S3 | inline (no writer trigger) | complete | commit 2599db0; specified WNBD calculation
 - T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
 - T12 | S3 | inline (no writer trigger) | partial | commit e21c845; timing and pitch helpers; pre-scoring integration remains pending
-- T13 | S3 | inline (no writer trigger) | in progress | validate micro-GA configuration
+- T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
+- T14 | S5 | inline (no writer trigger) | in progress | centralize existing specified constraints; risk item 3 (shared validators)
 
 ## Log
 
@@ -133,3 +135,18 @@ where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.
 - L28: T12 timing and pitch helper RED import failures followed by five focused and 43 total passing tests. Pitch repair relies on the caller to identify unresolved dissonance; integration before scoring remains pending.
 - L29: T12 partial implementation committed as e21c845; native assessment medium, `under_budget`. Starting micro-GA parameter validation; mutation is specified per gene and must not be conflated with DEAP's per-individual variation probability.
 - L30: T13 RED import failure followed by two focused and 45 total passing tests. Dependency research notes are in `.docs/fitness-research.md`.
+- L31: T13 committed as f4d66ce; native assessment medium, `under_budget`. Four-block bias and interval-variance quantization steps are unspecified; user input is required before claiming that genotype fields are quantized.
+- L32: User request verbatim:
+
+````
+Since these values are **implementation choices** rather than paper specifications, you can reply to Codex with something like:
+
+&gt; The paper does not specify quantization steps for `chord_tone_bias` or `interval_var_target`, nor a numeric range for `interval_var_target` (only `chord_tone_bias` ∈ `[0.5, 0.9]` and `stepSize = 1` semitone for pitch instantiation are defined).
+
+&gt; For implementation, please:
+
+1. Keep `chord_tone_bias` in `[0.5, 0.9]` with a `0.05` discrete step (matching the `0.05` step convention used in the companion notes), **or** leave it continuous/unquantized in `[0.5, 0.9]`.
+2. Define `interval_var_target` either as a discrete max-leap cap in semitones (e.g., `1..7` with step `1`, matching the `≤ 7` semitone leap bound) or as a target interval variance derived from the reference repertoire `R_top`. . Create an specific file named DataContraints.py where all these ranges, min and max values, are stored as constants to be used across the project
+````
+- L33: Chosen permitted options: continuous bounded `chord_tone_bias` (preserves current behavior) and reference-derived interval variance (keeps variance distinct from a maximum leap). No numerical upper bound or variance estimator is specified; reference derivation remains pending.
+- L34: T14 RED import failure; focused checks and 48-test suite pass. Independent verifier compared 765 cases per revision to f4d66ce, then identified missing rotation and interactive ranges. One correction added them and regression tests; targeted recheck passed 183 differential cases per revision. Whole feature remains incomplete.

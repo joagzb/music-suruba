@@ -5,6 +5,7 @@ import random
 from fractions import Fraction
 from typing import Any
 
+from evo_music import DataContraints as limits
 
 def _boundaries(durations: list[float]) -> dict[Fraction, int]:
     total = Fraction()
@@ -51,7 +52,7 @@ def mutate_pitch(individual: dict[str, Any], *, rng: Any = random) -> tuple:
     if metadata["mode"] not in scales:
         raise ValueError("pitch mutation supports major and minor modes")
     pitch_classes = {(metadata["key_root_pc"] + degree) % 12 for degree in scales[metadata["mode"]]}
-    allowed = [pitch for pitch in range(128) if pitch % 12 in pitch_classes]
+    allowed = [pitch for pitch in range(limits.MIDI_MIN, limits.MIDI_MAX + 1) if pitch % 12 in pitch_classes]
     melody = individual["genes"]["melody_midi"]
     index = rng.randrange(len(melody))
     position = bisect.bisect_left(allowed, melody[index])
