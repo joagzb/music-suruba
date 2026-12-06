@@ -5,17 +5,20 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 ## Specs
 
 - S1: “creating a wrapper about a classic generic genetic algorithm using the libraries in requirements.txt, and then we will use that algorithm in music parameters.”
-- S2: “JSON seeds” — use the symbolic chromosome proposal in `.docs/Algoritmos Genéticos y Cromosomas Musicales.md`; music-specific behavior remains separate from the generic engine.
+- S2: “JSON seeds” — the later four-block genotype specification supersedes the earlier note-level representation; music-specific behavior remains separate from the generic engine.
+- S3: “symbolic-only hybrid evolutionary architecture” with “Quantized 4-Block Genotype”, “Pre-Scoring Deterministic Repair” and “Tri-Modal Hybrid Fitness Function”; the full exact specification is recorded in L17.
 
 ## Tasks
 
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
-- T2 | S2 | inline (no writer trigger) | complete | commit 1d1d6f0; RED and GREEN observed
-- T3 | S1–S2 | inline (no writer trigger) | complete | commit 79a8861; RED and GREEN observed
-- T4 | S1–S2 | inline (no writer trigger) | complete | commit 74244f3; evolution adapter with supplied fitness
-- T5 | S2 | inline (no writer trigger) | complete | commit bb6359e; single-section MIDI export
-- T6 | S1–S2 | inline (no writer trigger) | in progress | research-faithful automatic fitness and tonal repair
-- T7 | S2 | inline (no writer trigger) | in progress | section assembly
+- T2 | S2 | inline (no writer trigger) | reopened | note-level JSON validation in 1d1d6f0 superseded by four-block genotype
+- T3 | S1–S3 | inline (no writer trigger) | reopened | note-level operators in 79a8861 need four-block operators and expansion
+- T4 | S1–S3 | inline (no writer trigger) | reopened | adapter in 74244f3 needs four-block genotype and requested selection
+- T5 | S3 | inline (no writer trigger) | reopened | MIDI export bb6359e needs expanded symbolic events
+- T6 | S3 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
+- T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
+- T8 | S3 | inline (no writer trigger) | in progress | sigma scaling and stochastic universal sampling
+- T9 | S3 | inline (no writer trigger) | pending | Euclidean rhythm generation
 
 ## Log
 
@@ -33,3 +36,84 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - L12: T5 committed as bb6359e; native assessment medium, `under_budget`. T6 needs a decision on whether initial fitness should be a simplified baseline or the research-oriented metrics; the documents do not specify complete implementations for all metrics or the repetition penalty.
 - L13: User selected “Research fidelity”: “Resolve the detailed musical metrics and penalty definitions before implementing the scorer.” Read-only research launched. Section assembly is independent and tracked as T7.
 - L14: T7 RED import failure; two focused and eighteen total tests pass. Sections are assembled in caller-supplied order; differing global metadata is rejected rather than discarded.
+- L15: T7 committed as 662e85b; native assessment medium, `under_budget`. T6 research remains in progress.
+- L16: PIEC full text at https://mx.nthu.edu.tw/~ckting/pubs/isj2015.pdf could not be retrieved over HTTP or HTTPS. Existing documentation does not specify complete scoring formulas or repetition penalty. Research notes: `.docs/fitness-research.md`. Awaiting the paper or its relevant sections.
+- L17: User replaced the earlier note-level direction with the following exact specification:
+
+````
+We are implementing the **symbolic-only hybrid evolutionary architecture** (not raw audio DSP features like MFCC/ZCR/RMS/tempograms). Use the following exact **Chromosome Representation** and **Fitness Scorer** specifications:
+
+---
+
+### 1. Chromosome Representation (Quantized 4-Block Genotype)
+Avoid flat MIDI note lists or unconstrained floats. Use 4 discrete, quantized blocks:
+
+- **Block A — Macrostructure &amp; Affect:**
+  - `pitch_class`: int `0..11` (C=0 to B=11)
+  - `mode`: `{0, 1}` (0=minor, 1=major)
+  - `bpm_q`: int `65..165`
+  - `form_pattern`: `{"AABA", "ABAB", "AA'BA"}`
+  - `register_band`: `{"B", "M", "A"}` (low, mid, high)
+  - `dyn_arc`: global volume envelope
+- **Block B — Harmonic Grammar:**
+  - Bar-by-bar sequence of `(degree, quality, ext)` where `degree` ∈ `I..VII`, `quality` ∈ `{"M", "m", "dim"}`, `ext` ∈ `{"none", "7"}`, plus `cadence_type` ∈ `{"authentic_V_I_or_V_i", "deceptive_V_vi"}`, derived via CFG / Markov rules conditioned on scale and mode.
+- **Block C — Rhythmic Generators (Euclidean):**
+  - `(k_mel, n_grid)`, `(k_bass, n_grid)`, and circular rotations `rot`
+  - `n_grid` ∈ `{8, 12, 16}`, pulses `k` ∈ `[2, n_grid - 1]`, `rot` ∈ `0..n_grid - 1`
+  - Expanded via Bjorklund's algorithm in O(n), with MIDI velocities assigned from a hierarchical metric-weight table (strong vs. weak beats).
+- **Block D — Melodic Contour &amp; Timbre:**
+  - `contour_vector` per phrase with directions ∈ `{-2, -1, 0, +1, +2}`
+  - `interval_var_target`
+  - `chord_tone_bias` ∈ `[0.5, 0.9]`
+  - `timbre_patch` (General MIDI program)
+  - Pitch instantiation uses `stepSize = 1` semitone within the active scale, prioritizing triad tones on strong beats.
+
+**Operators &amp; Expansion:**
+- **Crossover:** N-point crossover restricted strictly to complete chord and section boundaries (never split chords or mismatch `rot` with `n_grid`).
+- **Phenotypic Serialization:** Export symbolic events (`start, duration, pitch, velocity, channel`) using `pretty_midi`.
+- **Micro-GA Selection (`N = 30`):** Forrest Sigma Scaling (`f'_i = max(0, 1 + (f_i - f_mean) / (c * sigma))` with `c = 2`, and `f'_i = 1` if `sigma = 0`) + Stochastic Universal Sampling (SUS) + elitism (`k = 1` or `2`), `p_c` ∈ `[0.70, 0.85]`, `p_m` ∈ `[1/L, 1/sqrt(L)]`.
+
+---
+
+### 2. Pre-Scoring Deterministic Repair
+Before computing fitness on any offspring phenotype:
+- Snap any out-of-scale or unresolved dissonant pitch to the nearest diatonic scale degree or active chord tone.
+- Keep all note onsets/durations snapped to the quantization grid (`n_grid`).
+
+---
+
+### 3. Tri-Modal Hybrid Fitness Function (Normalized to [3])
+
+```
+
+F\_total(x) = w\_int \* S\_hat\_IEC(x) + w\_reg \* C\_reglas(x) + w\_imi \* M\_imitacion(x)
+
+```
+where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.30`, `w_imi = 0.30`).
+
+#### A. Rule-Based Layer: `C_reglas(x)`
+1. **Harmonic &amp; Tonal Tension (`Midi Miner` / Chew's Spiral Array CoE):**
+   - Over duration-weighted sliding windows (half-note default), compute:
+     - *Cloud Diameter* (internal dissonance)
+     - *Cloud Momentum* (harmonic movement between windows)
+     - *Tensile Strain* (Euclidean distance to tonal center)
+     - Shannon entropy `H(X) = -sum(p(x) * log(p(x)))`
+   - Penalize sustained tonal drift when the mean *Tensile Strain* ratio exceeds `2.0` vs. the adjacent window for 4 consecutive blocks—except at section transitions followed by cadential resolution.
+2. **Rhythmic Coherence &amp; Groove (WNBD / `SynPy` &amp; `MusPy`):**
+   - For consecutive strong beats `e_i, e_{i+1}` (unit duration) and note onset `x` in `[e_i, e_{i+1})`:
+     - `T(x) = min(d(x, e_i), d(x, e_{i+1}))`
+     - `WNBD = (1 / n) * sum(D(x))`
+     - `D(x) = 0` if note lands on `e_i`; `D(x) = 2 / T(x)` if off-beat, crosses `e_{i+1}`, and ends `&lt;= e_{i+2}`; `D(x) = 1 / T(x)` otherwise.
+   - Apply a style-matched band-pass filter to WNBD while penalizing high Empty Beat Rate (EBR) and pulse-consistency collapse (`MusPy`).
+
+#### B. Imitation-Based Layer: `M_imitacion(x)`
+- Reference subset `R_top`: tracks rated in the top quartile or `&gt;= 7/10`.
+- **PIEC &amp; Muse:** Evaluate intra-phrase and inter-phrase ascending/descending contour alignment, Note Variance (NV), Interval Variance (IV), and Arrangement Rules (RA). If only aggregate descriptors exist for a reference track, use an exponential probabilistic evaluation with configurable parameter `m`.
+- **Distributional Metrics (`mgeval` &amp; `MusPy`):** Extract pitch count/entropy, pitch-class transition matrix, average IOI, note-length transition matrix (NLTM), Pitch Consonance Score (PCS), and Chord-Tone to Non-Chord-Tone Ratio (CTnCTR). Compare inter-set vs. intra-set KDE overlap area and Kullback-Leibler Divergence (KLD) against `R_top` to catch pitch overflow or rhythmic collapse.
+
+#### C. Interactive Layer: `S_hat_IEC(x)`
+- At `t = 0`: user ratings (`1..10`) across 30 tracks rescaled to `[3]`.
+- Subsequent generations: a lightweight **surrogate model** (MLP or supervised regressor trained on a **24-descriptor symbolic vector per voice**: note density, rhythmic variety, melodic direction, CoE tension, WNBD, and tonal profile) scores candidates autonomously for 3–5 generations before pausing to query the user on 5–6 diverse, high-predicted-fitness candidates.
+````
+- L18: T8 RED import failure; five focused and 23 total tests pass. `[3]` normalization in S3 needs clarification before scorer implementation.
+- L19: T9 RED import failure; all allowed grid/pulse combinations, rotation and validation are covered; three focused and 26 total tests pass.
