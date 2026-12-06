@@ -12,8 +12,9 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T1 | S1 | inline (no writer trigger) | complete | commit 5156012; RED and GREEN observed
 - T2 | S2 | inline (no writer trigger) | complete | commit 1d1d6f0; RED and GREEN observed
 - T3 | S1–S2 | inline (no writer trigger) | complete | commit 79a8861; RED and GREEN observed
-- T4 | S1–S2 | inline (no writer trigger) | in progress | connect seed chromosomes to evolution and fitness
-- T5 | S2 | inline (no writer trigger) | pending | assemble and export MIDI
+- T4 | S1–S2 | inline (no writer trigger) | complete | commit 74244f3; evolution adapter with supplied fitness
+- T5 | S2 | inline (no writer trigger) | in progress | symbolic MIDI export
+- T6 | S1–S2 | inline (no writer trigger) | pending | automatic music fitness, tonal repair and section assembly
 
 ## Log
 
@@ -26,3 +27,5 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - L7: Split T3 into musical operators, evolution integration, and MIDI export so each can be verified as a coherent unit. Operators: RED import failure; three focused tests and eleven total tests pass.
 - L8: T3 committed as 79a8861; native assessment medium, `under_budget`. Starting T4.
 - L9: T4 adapter accepts a caller-supplied fitness function; RED import failure followed by three focused and fourteen total passing tests. Automatic fitness and tonal repair remain unimplemented.
+- L10: T4 committed as 74244f3; native assessment medium, `under_budget`. Starting T5; the remaining scoring and assembly work is T6.
+- L11: T5 RED import failure; two MIDI round-trip/overwrite tests and sixteen total tests pass. Export supports a single section and maj/min/dim triads; existing files are not overwritten.
