@@ -9,6 +9,7 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - S3: “symbolic-only hybrid evolutionary architecture” with “Quantized 4-Block Genotype”, “Pre-Scoring Deterministic Repair” and “Tri-Modal Hybrid Fitness Function”; the full exact specification is recorded in L17.
 - S4: “0 to 1 (Recommended)” — normalize the three fitness components and rescaled ratings to [0, 1].
 - S5: “Create an specific file named DataContraints.py where all these ranges, min and max values, are stored as constants to be used across the project”; continuous bias and reference-derived interval variance are permitted by L32.
+- S6: “yo voy a tener todos los datos de cada una de las canciones en un formato json. No se analizarán canciones aqui” — the application receives prepared song data; no audio analysis or song downloading in this project.
 
 ## Tasks
 
@@ -25,7 +26,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T11 | S3–S4 | inline (no writer trigger) | complete | commit cd5c25a; normalized hybrid aggregation and rating rescaling
 - T12 | S3 | inline (no writer trigger) | partial | commit e21c845; timing and pitch helpers; pre-scoring integration remains pending
 - T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
-- T14 | S5 | inline (no writer trigger) | in progress | centralize existing specified constraints; risk item 3 (shared validators)
+- T14 | S5 | inline (no writer trigger) | partial | commit fe8a70d; risk item 3; native review preflight blocked on provider selection schema
+- T15 | S3–S6 | inline (no writer trigger) | in progress | select the reference subset from provided ratings, independently of JSON record shape
 
 ## Log
 
@@ -150,3 +152,6 @@ Since these values are **implementation choices** rather than paper specificatio
 ````
 - L33: Chosen permitted options: continuous bounded `chord_tone_bias` (preserves current behavior) and reference-derived interval variance (keeps variance distinct from a maximum leap). No numerical upper bound or variance estimator is specified; reference derivation remains pending.
 - L34: T14 RED import failure; focused checks and 48-test suite pass. Independent verifier compared 765 cases per revision to f4d66ce, then identified missing rotation and interactive ranges. One correction added them and regression tests; targeted recheck passed 183 differential cases per revision. Whole feature remains incomplete.
+- L35: T14 committed as fe8a70d; native assessment high (item 3). The committed-only review preflight requested `gentle-ai.review-intended-untracked-selection/v1` for the pre-existing untracked README.md and requirements.txt, but provided no JSON shape; `review status --help` did not specify one. No START or consent was invoked. Review remains unavailable pending a valid provider-issued selection capture.
+- L36: User clarification verbatim: “yo voy a tener todos los datos de cada una de las canciones en un formato json. No se analizarán canciones aqui”. JSON input schema for those prepared song records has not yet been provided.
+- L37: T15 RED import failure followed by three focused and 51 total passing tests. The top quartile uses at least `ceil(n/4)` entries and includes ties; results also include every rating ≥7. This is a documented cutoff convention, not a claim about a specific paper's quantile estimator.
