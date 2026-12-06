@@ -18,7 +18,8 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T6 | S3 | inline (no writer trigger) | reopened | tri-modal fitness and pre-scoring repair
 - T7 | S3 | inline (no writer trigger) | reopened | section assembly 662e85b needs four-block expansion
 - T8 | S3 | inline (no writer trigger) | complete | commit 336f7ff; sigma scaling and stochastic universal sampling
-- T9 | S3 | inline (no writer trigger) | in progress | Euclidean rhythm generation
+- T9 | S3 | inline (no writer trigger) | complete | commit f6edcb2; Euclidean rhythm generation
+- T10 | S3 | inline (no writer trigger) | in progress | specified WNBD calculation
 
 ## Log
 
@@ -117,3 +118,5 @@ where `w_int + w_reg + w_imi = 1` (baseline weights: `w_int = 0.40`, `w_reg = 0.
 ````
 - L18: T8 RED import failure; five focused and 23 total tests pass. `[3]` normalization in S3 needs clarification before scorer implementation.
 - L19: T9 RED import failure; all allowed grid/pulse combinations, rotation and validation are covered; three focused and 26 total tests pass.
+- L20: T8 committed as 336f7ff and T9 as f6edcb2; combined native assessment medium, `under_budget`. Starting the explicitly specified WNBD calculation independent of normalization.
+- L21: T10 RED import failure; four focused and 30 total tests pass for the user-provided WNBD expression. Its larger band-pass/fitness integration is not implemented.
