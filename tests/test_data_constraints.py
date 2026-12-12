@@ -1,9 +1,16 @@
 import unittest
 
-from evo_music.DataContraints import (
-    BPM_MAX, BPM_MIN, CHORD_TONE_BIAS_MAX, CHORD_TONE_BIAS_MIN,
-    CONTOUR_DIRECTIONS, ELITE_COUNTS, GRID_SIZES, MIDI_MAX, MIDI_MIN,
-    PITCH_CLASS_MAX, PITCH_CLASS_MIN, POPULATION_SIZE,
+from DataContraints import (
+    BPM_MAX,
+    BPM_MIN,
+    CHORD_TONE_BIAS_MAX,
+    CHORD_TONE_BIAS_MIN,
+    CONTOUR_DIRECTIONS,
+    GRID_SIZES,
+    MIDI_MAX,
+    MIDI_MIN,
+    PITCH_CLASS_MAX,
+    PITCH_CLASS_MIN,
 )
 
 
@@ -15,7 +22,6 @@ class DataConstraintsTests(unittest.TestCase):
         self.assertEqual(GRID_SIZES, (8, 12, 16))
         self.assertEqual(CONTOUR_DIRECTIONS, (-2, -1, 0, 1, 2))
         self.assertEqual((MIDI_MIN, MIDI_MAX), (0, 127))
-        self.assertEqual((POPULATION_SIZE, ELITE_COUNTS), (30, (1, 2)))
 
 
 if __name__ == "__main__":

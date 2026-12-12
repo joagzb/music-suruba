@@ -3,10 +3,12 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from deap import base
 
-from evo_music.evolution.engine import evolve
+from config.ga_config import GAConfig
+from GA.ga import evolve
 
 
 class MaxFitness(base.Fitness):
@@ -21,27 +23,35 @@ class Individual(list):
 
 class EvolutionWalkthroughTests(unittest.TestCase):
     def test_named_evolution_steps_are_importable(self):
-        from evo_music.evolution.steps import (
-            crossover_and_mutation,
-            evaluate_fitness,
+        from GA.fitness import evaluate_fitness
+        from GA.steps import (
+            apply_crossover,
+            apply_mutation,
+            clone_parents,
             replace_population,
-            select_parents,
+            roulette_wheel_selection,
         )
 
-        for step in (evaluate_fitness, select_parents, crossover_and_mutation, replace_population):
+        for step in (
+            evaluate_fitness,
+            roulette_wheel_selection,
+            clone_parents,
+            apply_crossover,
+            apply_mutation,
+            replace_population,
+        ):
             self.assertTrue(callable(step))
 
     def test_existing_engine_evaluates_selects_crosses_mutates_then_evaluates(self):
         events = []
-        toolbox = base.Toolbox()
 
         def evaluate(individual):
             events.append("evaluate")
             return (sum(individual),)
 
-        def select(population, count):
+        def select(scores):
             events.append("select")
-            return population[:count]
+            return len(events) - 3
 
         def crossover(left, right):
             events.append("crossover")
@@ -51,24 +61,47 @@ class EvolutionWalkthroughTests(unittest.TestCase):
             events.append("mutation")
             return (individual,)
 
-        toolbox.register("evaluate", evaluate)
-        toolbox.register("select", select)
-        toolbox.register("mate", crossover)
-        toolbox.register("mutate", mutation)
         original = [Individual([0, 1]), Individual([1, 1])]
-        final, history = evolve(original, toolbox, generations=1, crossover_probability=1, mutation_probability=1)
+        with patch("GA.ga.roulette_wheel_selection", side_effect=select):
+            final, history = evolve(
+                original,
+                fitness_function=evaluate,
+                crossover=crossover,
+                mutation=mutation,
+                config=GAConfig(generations=1, crossover_probability=1, mutation_probability=1),
+            )
         self.assertEqual(
-            events, ["evaluate", "evaluate", "select", "crossover", "mutation", "mutation", "evaluate", "evaluate"]
+            events,
+            [
+                "evaluate",
+                "evaluate",
+                "select",
+                "select",
+                "crossover",
+                "mutation",
+                "mutation",
+                "evaluate",
+                "evaluate",
+            ],
         )
         self.assertEqual(history.select("nevals"), [2, 2])
-        self.assertEqual([list(item) for item in final], [[0, 1], [1, 1]])
-        self.assertFalse(any(item.fitness.valid for item in original))
+        result_values = []
+        for item in final:
+            result_values.append(list(item))
+        self.assertEqual(result_values, [[0, 1], [1, 1]])
+        for item in original:
+            self.assertFalse(item.fitness.valid)
 
     def test_main_runs_a_labeled_generic_demo(self):
         root = Path(__file__).resolve().parents[1]
         env = dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1")
         result = subprocess.run(
-            [sys.executable, "-m", "evo_music.main"], cwd=root, env=env, capture_output=True, text=True, check=False
+            [sys.executable, "-m", "main"],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stderr, "")

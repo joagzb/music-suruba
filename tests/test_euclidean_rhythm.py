@@ -1,6 +1,6 @@
 import unittest
 
-from evo_music.music.euclidean import euclidean_rhythm
+from music.euclidean import euclidean_rhythm
 
 
 class EuclideanRhythmTests(unittest.TestCase):
@@ -8,8 +8,14 @@ class EuclideanRhythmTests(unittest.TestCase):
         pattern = euclidean_rhythm(3, 8)
         self.assertEqual(len(pattern), 8)
         self.assertEqual(sum(pattern), 3)
-        positions = [index for index, value in enumerate(pattern) if value]
-        gaps = [(positions[(i + 1) % 3] - positions[i]) % 8 for i in range(3)]
+        positions = []
+        for index, value in enumerate(pattern):
+            if value:
+                positions.append(index)
+        gaps = []
+        for index in range(3):
+            gap = (positions[(index + 1) % 3] - positions[index]) % 8
+            gaps.append(gap)
         self.assertEqual(sorted(gaps), [2, 3, 3])
 
     def test_rotation_and_supported_grids(self):

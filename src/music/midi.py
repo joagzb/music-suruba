@@ -14,8 +14,9 @@ def export_section(section: dict[str, Any], path: str | Path) -> None:
     """
     metadata, genes = section["metadata"], section["genes"]
     triads = {"maj": (0, 4, 7), "min": (0, 3, 7), "dim": (0, 3, 6)}
-    if any(chord["quality"] not in triads for chord in genes["harmony_chords"]):
-        raise ValueError("MIDI export supports maj, min and dim chord qualities")
+    for chord in genes["harmony_chords"]:
+        if chord["quality"] not in triads:
+            raise ValueError("MIDI export supports maj, min and dim chord qualities")
     seconds_per_beat = 60.0 / metadata["tempo_bpm"]
     midi = pretty_midi.PrettyMIDI(initial_tempo=metadata["tempo_bpm"])
     numerator, denominator = metadata["time_signature"]
@@ -23,9 +24,7 @@ def export_section(section: dict[str, Any], path: str | Path) -> None:
     melody = pretty_midi.Instrument(program=genes["timbre_gm_program"], name="Melody")
     harmony = pretty_midi.Instrument(program=genes["timbre_gm_program"], name="Harmony")
     beat = 0.0
-    for pitch, duration, velocity in zip(
-        genes["melody_midi"], genes["rhythm_beats"], genes["dynamics_velocity"]
-    ):
+    for pitch, duration, velocity in zip(genes["melody_midi"], genes["rhythm_beats"], genes["dynamics_velocity"]):
         start = beat * seconds_per_beat
         beat += duration
         melody.notes.append(pretty_midi.Note(velocity, pitch, start, beat * seconds_per_beat))

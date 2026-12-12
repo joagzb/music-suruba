@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 import pretty_midi
-
-from evo_music.music.midi import export_section
 from test_music_seeds import seed
+
+from music.midi import export_section
 
 
 class MidiExportTests(unittest.TestCase):
@@ -16,10 +16,18 @@ class MidiExportTests(unittest.TestCase):
             export_section(value, path)
             midi = pretty_midi.PrettyMIDI(str(path))
             self.assertEqual(len(midi.instruments), 2)
-            self.assertEqual([note.pitch for note in midi.instruments[0].notes], [60, 62, 64, 67])
-            self.assertEqual([note.pitch for note in midi.instruments[1].notes], [48, 52, 55])
+            melody_pitches = []
+            for note in midi.instruments[0].notes:
+                melody_pitches.append(note.pitch)
+            harmony_pitches = []
+            for note in midi.instruments[1].notes:
+                harmony_pitches.append(note.pitch)
+            self.assertEqual(melody_pitches, [60, 62, 64, 67])
+            self.assertEqual(harmony_pitches, [48, 52, 55])
             self.assertAlmostEqual(midi.instruments[0].notes[-1].end, 4 * 60 / 110, places=2)
-            self.assertEqual((midi.time_signature_changes[0].numerator, midi.time_signature_changes[0].denominator), (4, 4))
+            self.assertEqual(
+                (midi.time_signature_changes[0].numerator, midi.time_signature_changes[0].denominator), (4, 4)
+            )
 
     def test_wont_overwrite_existing_file(self):
         with tempfile.TemporaryDirectory() as directory:

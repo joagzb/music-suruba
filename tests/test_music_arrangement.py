@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evo_music.music.arrangement import assemble_sections
-from evo_music.music.seeds import load_seeds
 from test_music_seeds import seed
+
+from music.arrangements import assemble_sections, load_seeds
 
 
 class ArrangementTests(unittest.TestCase):

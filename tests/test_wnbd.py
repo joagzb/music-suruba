@@ -1,6 +1,6 @@
 import unittest
 
-from evo_music.music.rhythm_metrics import wnbd
+from music.rhythm_metrics import wnbd
 
 
 class WnbdTests(unittest.TestCase):

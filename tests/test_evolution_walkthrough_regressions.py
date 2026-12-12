@@ -3,10 +3,12 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from deap import base
 
-from evo_music.evolution.engine import evolve
+from config.ga_config import GAConfig
+from GA.ga import evolve
 
 
 class Fitness(base.Fitness):
@@ -23,7 +25,7 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
     def test_demo_rejects_unsupported_arguments(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
-            [sys.executable, "-m", "evo_music.main", "--unknown-option"],
+            [sys.executable, "-m", "main", "--unknown-option"],
             cwd=root,
             env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
             capture_output=True,
@@ -37,7 +39,7 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
     def test_demo_help_explains_the_generic_example(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
-            [sys.executable, "-m", "evo_music.main", "--help"],
+            [sys.executable, "-m", "main", "--help"],
             cwd=root,
             env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
             capture_output=True,
@@ -51,30 +53,43 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
         self.assertEqual(result.stderr, "")
 
     def test_cached_fitness_and_duplicate_parents_survive_without_variation(self):
-        elite, parent, other = (Individual(value) for value in (1, 2, 3))
+        elite = Individual(1)
+        parent = Individual(2)
+        other = Individual(3)
         elite.fitness.values = (20,)
         evaluated = []
         selected = []
-        toolbox = base.Toolbox()
 
         def evaluate(item):
             evaluated.append(item[0])
             return (item[0],)
 
-        def select(items, count):
-            selected.append((count, [item.fitness.values[0] for item in items]))
-            return (items[1],) * count
+        def select(scores):
+            selected.append(scores)
+            return 1
 
-        toolbox.register("evaluate", evaluate)
-        toolbox.register("select", select)
-        final, history = evolve(
-            (elite, parent, other), toolbox, elite_count=1, crossover_probability=0, mutation_probability=0
-        )
+        def crossover(left, right):
+            return left, right
+
+        def mutation(item):
+            return (item,)
+
+        with patch("GA.ga.roulette_wheel_selection", side_effect=select):
+            final, history = evolve(
+                (elite, parent, other),
+                fitness_function=evaluate,
+                crossover=crossover,
+                mutation=mutation,
+                config=GAConfig(elite_count=1, crossover_probability=0, mutation_probability=0),
+            )
         self.assertEqual(evaluated, [2, 3])
-        self.assertEqual(selected, [(2, [20, 2, 3])])
+        self.assertEqual(selected, [[20, 2, 3], [20, 2, 3]])
         self.assertEqual(history.select("nevals"), [2, 0])
         self.assertEqual(final, [[1], [2], [2]])
-        self.assertEqual(len({id(item) for item in final}), 3)
+        identities = set()
+        for item in final:
+            identities.add(id(item))
+        self.assertEqual(len(identities), 3)
         final[1][0] = 99
         self.assertEqual(final[2], [2])
         self.assertEqual(parent, [2])

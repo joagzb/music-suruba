@@ -1,6 +1,6 @@
 import unittest
 
-from evo_music.fitness.references import top_reference_indices
+from music.fitness.references import top_reference_indices
 
 
 class ReferenceSelectionTests(unittest.TestCase):

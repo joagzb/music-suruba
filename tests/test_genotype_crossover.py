@@ -3,7 +3,7 @@ import unittest
 
 from test_genotype import genotype
 
-from evo_music.music.genotype_crossover import crossover_sections
+from music.steps import crossover_sections
 
 
 def parent(degrees):
@@ -15,7 +15,10 @@ def parent(degrees):
         {"label": "A", "start_bar": 3, "end_bar": 4},
         {"label": "B", "start_bar": 4, "end_bar": 6},
     ]
-    value["block_b"]["bars"] = [{"degree": degree, "quality": "M", "ext": "none"} for degree in degrees]
+    bars = []
+    for degree in degrees:
+        bars.append({"degree": degree, "quality": "M", "ext": "none"})
+    value["block_b"]["bars"] = bars
     return value
 
 
@@ -25,8 +28,14 @@ class GenotypeCrossoverTests(unittest.TestCase):
         right = parent(["V", "V", "V", "V", "V", "V"])
         left_before, right_before = copy.deepcopy(left), copy.deepcopy(right)
         child_a, child_b = crossover_sections(left, right, cuts=[1, 4])
-        self.assertEqual([bar["degree"] for bar in child_a["block_b"]["bars"]], ["I", "V", "V", "V", "I", "I"])
-        self.assertEqual([bar["degree"] for bar in child_b["block_b"]["bars"]], ["V", "I", "I", "I", "V", "V"])
+        degrees_a = []
+        for bar in child_a["block_b"]["bars"]:
+            degrees_a.append(bar["degree"])
+        degrees_b = []
+        for bar in child_b["block_b"]["bars"]:
+            degrees_b.append(bar["degree"])
+        self.assertEqual(degrees_a, ["I", "V", "V", "V", "I", "I"])
+        self.assertEqual(degrees_b, ["V", "I", "I", "I", "V", "V"])
         self.assertEqual((left, right), (left_before, right_before))
         self.assertEqual(child_a["block_c"], left["block_c"])
         self.assertEqual(child_b["block_c"], right["block_c"])

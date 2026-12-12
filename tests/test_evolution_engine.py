@@ -2,7 +2,8 @@ import unittest
 
 from deap import base, creator, tools
 
-from evo_music.evolution.engine import evolve
+from config.ga_config import GAConfig
+from GA.ga import evolve
 
 
 class EvolutionEngineTests(unittest.TestCase):
@@ -12,43 +13,58 @@ class EvolutionEngineTests(unittest.TestCase):
             creator.create("TestMaxFitness", base.Fitness, weights=(1.0,))
             creator.create("TestIndividual", list, fitness=creator.TestMaxFitness)
 
-    def make_toolbox(self):
-        toolbox = base.Toolbox()
-        toolbox.register("evaluate", lambda individual: (sum(individual),))
-        toolbox.register("select", lambda population, k: [population[0]] * k)
-        toolbox.register("mate", tools.cxOnePoint)
-        toolbox.register("mutate", lambda individual: (individual,))
-        return toolbox
+    def operators(self):
+        def evaluate(individual):
+            return (sum(individual),)
+
+        def mutate(individual):
+            return (individual,)
+
+        return {
+            "fitness_function": evaluate,
+            "crossover": tools.cxOnePoint,
+            "mutation": mutate,
+        }
 
     def test_evaluates_initial_population_without_generations(self):
         population = [creator.TestIndividual([1, 0]), creator.TestIndividual([1, 1])]
-        result, history = evolve(population, self.make_toolbox(), generations=0)
-        self.assertEqual([ind.fitness.values for ind in result], [(1.0,), (2.0,)])
+        result, history = evolve(population, **self.operators(), config=GAConfig(generations=0))
+        fitness_values = []
+        for individual in result:
+            fitness_values.append(individual.fitness.values)
+        self.assertEqual(fitness_values, [(1.0,), (2.0,)])
         self.assertEqual(history.select("gen", "nevals"), ([0], [2]))
 
     def test_elitism_keeps_best_when_selection_chooses_worse(self):
         population = [creator.TestIndividual([0, 0]), creator.TestIndividual([1, 1])]
-        result, history = evolve(population, self.make_toolbox(), generations=2, elite_count=1)
+        result, history = evolve(population, **self.operators(), config=GAConfig(generations=2, elite_count=1))
         self.assertEqual(len(result), 2)
-        self.assertEqual(max(ind.fitness.values[0] for ind in result), 2.0)
+        scores = []
+        for individual in result:
+            scores.append(individual.fitness.values[0])
+        self.assertEqual(max(scores), 2.0)
         self.assertEqual(history.select("gen"), [0, 1, 2])
 
     def test_invalid_configuration_is_rejected(self):
         population = [creator.TestIndividual([0, 0])]
-        for kwargs in ({"generations": -1}, {"elite_count": 2}, {"crossover_probability": 1.1}):
+        for kwargs in (
+            {"generations": -1},
+            {"elite_count": 2},
+            {"crossover_probability": 1.1},
+        ):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
-                evolve(population, self.make_toolbox(), **kwargs)
+                evolve(population, **self.operators(), config=GAConfig(**kwargs))
 
     def test_domain_mutation_is_evaluated_without_mutating_input(self):
         population = [creator.TestIndividual([0, 0])]
-        toolbox = self.make_toolbox()
+        operators = self.operators()
 
         def mutate(individual):
             individual[0] = 1
             return (individual,)
 
-        toolbox.register("mutate", mutate)
-        result, history = evolve(population, toolbox, mutation_probability=1.0)
+        operators["mutation"] = mutate
+        result, history = evolve(population, **operators, config=GAConfig(mutation_probability=1.0))
         self.assertEqual(list(result[0]), [1, 0])
         self.assertEqual(result[0].fitness.values, (1.0,))
         self.assertEqual(list(population[0]), [0, 0])

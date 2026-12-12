@@ -2,11 +2,26 @@ import copy
 import random
 import unittest
 
-from evo_music.music.operators import crossover, mutate_pitch
 from test_music_seeds import seed
+
+from music.steps import crossover, mutate_pitch
 
 
 class MusicOperatorTests(unittest.TestCase):
+    def test_crossover_reports_bad_left_duration_before_missing_right_duration(self):
+        left = seed()
+        right = seed()
+        left["genes"]["harmony_chords"][0]["duration_beats"] = "bad"
+        del right["genes"]["harmony_chords"][0]["duration_beats"]
+        before = copy.deepcopy((left, right))
+
+        try:
+            with self.assertRaises(ValueError) as error:
+                crossover(left, right)
+            self.assertEqual(str(error.exception), "Invalid literal for Fraction: 'bad'")
+        finally:
+            self.assertEqual((left, right), before)
+
     def test_crossover_swaps_only_at_shared_chord_and_note_boundary(self):
         left, right = seed(), seed()
         left["genes"]["harmony_chords"] = [
@@ -33,7 +48,8 @@ class MusicOperatorTests(unittest.TestCase):
         mutate_pitch(individual, rng=random.Random(2))
         self.assertEqual(individual["genes"]["rhythm_beats"], before["genes"]["rhythm_beats"])
         self.assertNotEqual(individual["genes"]["melody_midi"], before["genes"]["melody_midi"])
-        self.assertTrue(all(note % 12 in {0, 2, 4, 5, 7, 9, 11} for note in individual["genes"]["melody_midi"]))
+        for note in individual["genes"]["melody_midi"]:
+            self.assertIn(note % 12, {0, 2, 4, 5, 7, 9, 11})
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import unittest
 
-from evo_music.music.repair import repair_pitch, snap_timing
+from music.repair import repair_pitch, snap_timing
 
 
 class TimingRepairTests(unittest.TestCase):
@@ -12,9 +12,11 @@ class TimingRepairTests(unittest.TestCase):
         self.assertEqual(snap_timing(0.0, 0.01, n_grid=16, beats_per_bar=4), (0.0, 0.25))
 
     def test_invalid_inputs_are_rejected(self):
-        for kwargs in ({"onset": -1, "duration": 1, "n_grid": 8, "beats_per_bar": 4},
-                       {"onset": 0, "duration": 0, "n_grid": 8, "beats_per_bar": 4},
-                       {"onset": 0, "duration": 1, "n_grid": 10, "beats_per_bar": 4}):
+        for kwargs in (
+            {"onset": -1, "duration": 1, "n_grid": 8, "beats_per_bar": 4},
+            {"onset": 0, "duration": 0, "n_grid": 8, "beats_per_bar": 4},
+            {"onset": 0, "duration": 1, "n_grid": 10, "beats_per_bar": 4},
+        ):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 snap_timing(**kwargs)
 

@@ -3,8 +3,8 @@
 import math
 from collections.abc import Sequence
 
-from evo_music.DataContraints import REFERENCE_RATING_MIN
-from evo_music.fitness.hybrid import normalize_rating
+from DataContraints import REFERENCE_RATING_MIN
+from music.fitness.hybrid import normalize_rating
 
 
 def top_reference_indices(ratings: Sequence[float]) -> list[int]:
@@ -19,4 +19,10 @@ def top_reference_indices(ratings: Sequence[float]) -> list[int]:
         normalize_rating(rating)
     count = math.ceil(len(ratings) / 4)
     cutoff = sorted(ratings, reverse=True)[count - 1]
-    return [index for index, rating in enumerate(ratings) if rating >= REFERENCE_RATING_MIN or rating >= cutoff]
+    selected = []
+    for index, rating in enumerate(ratings):
+        if rating >= REFERENCE_RATING_MIN:
+            selected.append(index)
+        elif rating >= cutoff:
+            selected.append(index)
+    return selected

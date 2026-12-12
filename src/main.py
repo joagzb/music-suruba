@@ -1,13 +1,13 @@
-"""Run a small generic genetic-algorithm demonstration, not music generation."""
-
 import argparse
 import random
 from collections.abc import Sequence
 from typing import Any, cast
 
+import numpy as np
 from deap import base, tools
 
-from evo_music.evolution.engine import evolve
+from config.ga_config import DEMO_CONFIG
+from GA.ga import evolve
 
 
 class _Fitness(base.Fitness):  # type: ignore[misc]  # DEAP does not provide type information.
@@ -22,17 +22,19 @@ class _Individual(list[int]):
 
 def initialize_population(size: int, gene_count: int) -> list[_Individual]:
     """Create a population of random binary individuals."""
-    return [_Individual([random.randrange(2) for _ in range(gene_count)]) for _ in range(size)]
+    population = []
+    for _ in range(size):
+        genes = []
+        for _ in range(gene_count):
+            genes.append(random.randrange(2))
+        individual = _Individual(genes)
+        population.append(individual)
+    return population
 
 
 def evaluate_fitness(individual: _Individual) -> tuple[int]:
     """Reward the number of enabled bits in the demonstration chromosome."""
     return (sum(individual),)
-
-
-def select_parents(population: Sequence[_Individual], count: int) -> list[_Individual]:
-    """Select parents by tournament."""
-    return cast(list[_Individual], tools.selTournament(population, count, tournsize=3))
 
 
 def crossover(left: _Individual, right: _Individual) -> tuple[_Individual, _Individual]:
@@ -46,18 +48,19 @@ def mutation(individual: _Individual) -> tuple[_Individual]:
 
 
 def main() -> None:
-    """Run a deterministic demonstration of the generic evolution engine."""
+    """Run a small generic genetic-algorithm demonstration, not music generation."""
     random_state: Any = random.getstate()
+    numpy_random_state = np.random.get_state()
     try:
         random.seed(42)
+        np.random.seed(42)
         population = initialize_population(size=20, gene_count=12)
-        toolbox = base.Toolbox()
-        toolbox.register("evaluate", evaluate_fitness)
-        toolbox.register("select", select_parents)
-        toolbox.register("mate", crossover)
-        toolbox.register("mutate", mutation)
         final, _history = evolve(
-            population, toolbox, generations=20, crossover_probability=0.8, mutation_probability=0.2, elite_count=1
+            population,
+            fitness_function=evaluate_fitness,
+            crossover=crossover,
+            mutation=mutation,
+            config=DEMO_CONFIG,
         )
         best = tools.selBest(final, 1)[0]
         print("Generic genetic algorithm demonstration (not music generation)")
@@ -65,6 +68,7 @@ def main() -> None:
         print(f"Best fitness: {best.fitness.values[0]:g}")
     finally:
         random.setstate(random_state)
+        np.random.set_state(numpy_random_state)
 
 
 if __name__ == "__main__":

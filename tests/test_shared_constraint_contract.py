@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from evo_music import DataContraints as limits
-from evo_music.music.genotype import validate_genotype
+import DataContraints as limits
+from music.helper import validate_genotype
 
 
 class SharedConstraintContractTests(unittest.TestCase):
@@ -10,19 +10,29 @@ class SharedConstraintContractTests(unittest.TestCase):
         self.assertEqual(Path(limits.__file__).name, "DataContraints.py")
         genotype = {
             "block_a": {
-                "pitch_class": 0, "mode": 1, "bpm_q": 65,
-                "form_pattern": "AABA", "register_band": "M", "dyn_arc": [80],
+                "pitch_class": 0,
+                "mode": 1,
+                "bpm_q": 65,
+                "form_pattern": "AABA",
+                "register_band": "M",
+                "dyn_arc": [80],
             },
             "block_b": {
                 "bars": [{"degree": "I", "quality": "M", "ext": "none"}],
                 "cadence_type": "authentic_V_I_or_V_i",
             },
             "block_c": {
-                "n_grid": 8, "k_mel": 2, "k_bass": 7, "rot_mel": 0, "rot_bass": 7,
+                "n_grid": 8,
+                "k_mel": 2,
+                "k_bass": 7,
+                "rot_mel": 0,
+                "rot_bass": 7,
             },
             "block_d": {
-                "contour_vector": [[0]], "interval_var_target": 250,
-                "chord_tone_bias": 0.537, "timbre_patch": 0,
+                "contour_vector": [[0]],
+                "interval_var_target": 250,
+                "chord_tone_bias": 0.537,
+                "timbre_patch": 0,
             },
         }
         validate_genotype(genotype)

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evo_music.music.seeds import load_seeds
+from music.arrangements import load_seeds
 
 
 def seed():
@@ -11,13 +11,19 @@ def seed():
         "schema_version": "1.0",
         "chromosome_id": "verse",
         "metadata": {
-            "role": "verse", "tempo_bpm": 110, "time_signature": [4, 4],
-            "key_root_pc": 0, "mode": "major", "quantization_step": 0.25,
+            "role": "verse",
+            "tempo_bpm": 110,
+            "time_signature": [4, 4],
+            "key_root_pc": 0,
+            "mode": "major",
+            "quantization_step": 0.25,
         },
         "genes": {
-            "melody_midi": [60, 62, 64, 67], "rhythm_beats": [1, 1, 1, 1],
+            "melody_midi": [60, 62, 64, 67],
+            "rhythm_beats": [1, 1, 1, 1],
             "harmony_chords": [{"root_pc": 0, "quality": "maj", "duration_beats": 4}],
-            "timbre_gm_program": 0, "dynamics_velocity": [80, 80, 80, 80],
+            "timbre_gm_program": 0,
+            "dynamics_velocity": [80, 80, 80, 80],
         },
     }
 
