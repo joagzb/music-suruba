@@ -3,9 +3,8 @@ import unittest
 from pathlib import Path
 
 import pretty_midi
-from test_music_seeds import seed
-
 from music.midi import export_section
+from test_music_seeds import seed
 
 
 class MidiExportTests(unittest.TestCase):
@@ -24,9 +23,15 @@ class MidiExportTests(unittest.TestCase):
                 harmony_pitches.append(note.pitch)
             self.assertEqual(melody_pitches, [60, 62, 64, 67])
             self.assertEqual(harmony_pitches, [48, 52, 55])
-            self.assertAlmostEqual(midi.instruments[0].notes[-1].end, 4 * 60 / 110, places=2)
+            self.assertAlmostEqual(
+                midi.instruments[0].notes[-1].end, 4 * 60 / 110, places=2
+            )
             self.assertEqual(
-                (midi.time_signature_changes[0].numerator, midi.time_signature_changes[0].denominator), (4, 4)
+                (
+                    midi.time_signature_changes[0].numerator,
+                    midi.time_signature_changes[0].denominator,
+                ),
+                (4, 4),
             )
 
     def test_wont_overwrite_existing_file(self):

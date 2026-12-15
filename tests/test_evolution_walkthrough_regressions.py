@@ -22,12 +22,14 @@ class Individual(list):
 
 
 class EvolutionWalkthroughRegressionTests(unittest.TestCase):
-    def test_demo_rejects_unsupported_arguments(self):
+    def test_main_rejects_unsupported_arguments(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
-            [sys.executable, "-m", "main", "--unknown-option"],
+            [sys.executable, "-m", "main", "songs.json", "--unknown-option"],
             cwd=root,
-            env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
+            env=dict(
+                os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"
+            ),
             capture_output=True,
             text=True,
             check=False,
@@ -36,19 +38,21 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("--unknown-option", result.stderr)
 
-    def test_demo_help_explains_the_generic_example(self):
+    def test_main_help_explains_the_music_entrypoint(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
             [sys.executable, "-m", "main", "--help"],
             cwd=root,
-            env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
+            env=dict(
+                os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"
+            ),
             capture_output=True,
             text=True,
             check=False,
         )
         self.assertEqual(result.returncode, 0)
         self.assertIn("usage:", result.stdout)
-        self.assertIn("generic", result.stdout.lower())
+        self.assertIn("music", result.stdout.lower())
         self.assertNotIn("Best fitness:", result.stdout)
         self.assertEqual(result.stderr, "")
 
@@ -80,7 +84,9 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
                 fitness_function=evaluate,
                 crossover=crossover,
                 mutation=mutation,
-                config=GAConfig(elite_count=1, crossover_probability=0, mutation_probability=0),
+                config=GAConfig(
+                    elite_count=1, crossover_probability=0, mutation_probability=0
+                ),
             )
         self.assertEqual(evaluated, [2, 3])
         self.assertEqual(selected, [[20, 2, 3], [20, 2, 3]])

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class GAConfig:
     generations: int = 1
@@ -33,4 +34,6 @@ class GAConfig:
 
 DEFAULT_GA_CONFIG = GAConfig()
 MUSIC_DEFAULT_CONFIG = GAConfig(generations=10, elite_count=2)
-DEMO_CONFIG = GAConfig(generations=20, crossover_probability=0.8, mutation_probability=0.2, elite_count=1)
+DEMO_CONFIG = GAConfig(
+    generations=20, crossover_probability=0.8, mutation_probability=0.2, elite_count=1
+)

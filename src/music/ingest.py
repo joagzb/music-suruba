@@ -2,13 +2,12 @@
 
 import json
 from pathlib import Path
-from typing import Any
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DATA_FOLDER = REPOSITORY_ROOT / "data"
 
 
-def read_music_json(filename: str) -> Any:
+def read_music_json(filename: str) -> object:
     """Read a JSON file inside data without assuming its music schema."""
     data_folder = DATA_FOLDER.resolve()
     if not data_folder.is_relative_to(REPOSITORY_ROOT.resolve()):

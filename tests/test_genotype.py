@@ -19,7 +19,10 @@ def genotype():
             "dyn_arc": [64, 80, 72],
         },
         "block_b": {
-            "bars": [{"degree": "I", "quality": "M", "ext": "none"}, {"degree": "V", "quality": "M", "ext": "7"}],
+            "bars": [
+                {"degree": "I", "quality": "M", "ext": "none"},
+                {"degree": "V", "quality": "M", "ext": "7"},
+            ],
             "cadence_type": "authentic_V_I_or_V_i",
         },
         "block_c": {"k_mel": 3, "k_bass": 2, "n_grid": 8, "rot_mel": 0, "rot_bass": 1},

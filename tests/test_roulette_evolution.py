@@ -7,7 +7,7 @@ from deap import base
 
 from config.ga_config import GAConfig
 from GA.ga import evolve
-from GA.steps import roulette_wheel_selection
+from GA.helpers import roulette_wheel_selection
 
 
 class MaxFitness(base.Fitness):
@@ -69,7 +69,9 @@ class RouletteEvolutionTests(unittest.TestCase):
             fitness_function=evaluate,
             crossover=crossover,
             mutation=mutation,
-            config=GAConfig(generations=1, crossover_probability=0, mutation_probability=0),
+            config=GAConfig(
+                generations=1, crossover_probability=0, mutation_probability=0
+            ),
         )
         self.assertEqual(len(result), 2)
         self.assertEqual(history.select("gen"), [0, 1])
@@ -120,7 +122,12 @@ class RouletteEvolutionTests(unittest.TestCase):
         individual = Individual(-1)
         individual.fitness.values = (-1,)
         with self.assertRaises(ValueError):
-            evolve([individual], fitness_function=evaluate, crossover=crossover, mutation=mutation)
+            evolve(
+                [individual],
+                fitness_function=evaluate,
+                crossover=crossover,
+                mutation=mutation,
+            )
 
     def test_invalid_fitness_is_rejected_at_every_evaluation_boundary(self):
         def negative_mutation(individual):
@@ -135,7 +142,9 @@ class RouletteEvolutionTests(unittest.TestCase):
         for value, options in cases:
             with (
                 self.subTest(value=value, options=options),
-                self.assertRaisesRegex(ValueError, "fitness values must be finite and nonnegative"),
+                self.assertRaisesRegex(
+                    ValueError, "fitness values must be finite and nonnegative"
+                ),
             ):
                 evolve(
                     [Individual(value)],

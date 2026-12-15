@@ -1,0 +1,46 @@
+{
+  "individual_id": "gen0_track_04",
+  "generation": 0,
+  "parent_ids": [],
+  "source_metadata": {
+    "title": "Midnight City",
+    "artist": "M83"
+  },
+  "user_rating": 9,
+  "genotype": {
+    "macro": {
+      "pitch_class": 11,
+      "mode": 0,
+      "bpm_q": 105,
+      "time_signature": "4/4",
+      "form_pattern": "ABAB",
+      "register_band": "mid",
+      "dyn_arc": [0.45, 0.90, 0.55, 0.95]
+    },
+    "harmony": {
+      "harmonic_complexity": 0.40
+    },
+    "rhythm": {
+      "mel_euclidean": { "k": 7, "n": 16, "rot": 2 },
+      "bass_euclidean": { "k": 8, "n": 16, "rot": 0 },
+      "syncopation_target": 0.35,
+      "subdivision": "binary"
+    },
+    "contour_timbre": {
+      "note_density": 0.65,
+      "chord_tone_bias": 0.80,
+      "timbre_profile": {
+        "brightness": 0.75,
+        "attack": 0.80,
+        "roughness": 0.30
+      }
+    }
+  },
+  "phenotype_metrics": {
+    "lufs_normalized": -14.0,
+    "feature_vector_12d": [
+      0.92, 0.0, 0.40, 0.68, 0.40, 0.44,
+      0.50, 0.35, 0.65, 0.75, 0.80, 0.30
+    ]
+  }
+}

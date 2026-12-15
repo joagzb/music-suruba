@@ -11,6 +11,16 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - S5: “Create an specific file named DataContraints.py where all these ranges, min and max values, are stored as constants to be used across the project”; continuous bias and reference-derived interval variance are permitted by L32.
 - S6: “yo voy a tener todos los datos de cada una de las canciones en un formato json. No se analizarán canciones aqui” — the application receives prepared song data; no audio analysis or song downloading in this project.
 - S7: “The function names must be easy to follow and named as the sequence” and “I dont know how to start reading the code. There is no main.py. there is no genetic-evolution folder with the steps inside so the code is hard to follow” — make the existing genetic-algorithm flow discoverable without representing the unfinished music pipeline as complete; full request in L44.
+- S8: “please separate them. DO not mix the GA steps” and “I dont want to see one liner code ... use classic programming style.” Preserve the user's renamed folders; full request in L52.
+- S9: “if it is not used, delete it”; “instead of engine.py, use ga.py”; “for random selection, use wheel_roulette”; remove the toolbox argument; “selection.py is not used, so delete it”. This later request replaces S3's sigma/SUS selection and micro-GA configuration requirement. Full request in L58.
+- S10: “a markdown document that explain the structure of this project, what is each folder and file to and a step by step description of how it work”.
+- S11: “remove dead code, redundancies and any function that only have test as reference. for now I want the generic GA algorithm inside GA folder, that is going to be used inside music for an specific purpose”. Preserve unintegrated music and fitness components per L65.
+- S12: “then, this is the roulette selection” — use the NumPy selection example recorded verbatim in L66, and explain validation, elitism and `fitness/`.
+- S13: “move the fitness folder inside music folder. use roulette_wheel_selection and delete wheel_roulette”; explain elitism. Full request in L69.
+- S14: “parents or individuals that are selected by elitsm, can last a maximum of 3 generation, this is also a configuration variable. Any configuration for GA, goes to ga_config under config src/config folder.” User clarification in L75.
+- S15: “Inside music folder, we have to replicate the steps.py but expecifically for music. Then, inside music folder, create ingest.py that contain the function read_music_json that will read the json information of music from the data folder located in the root of repository. this json will contain the properties of music we later use for the GA algorithm”.
+- S16: “anything that is prepare the data for music ga algorithm has to be place isnide arrangements.py. if you need to transform, normalize of fix any data about the music inside the json, that goes to a helper.py file.” Music steps: “crossover,replace_population,apply_mutation”; preserve user moves and avoid compatibility-only files. Full request in L83.
+- S17: “re check them and fix any error”; “any fitness evaluation has to be placed inside music/fitness folder”; “this argument is redundant, we should have already a fitness function defined”; “it should also mutate some other props randomly and secure”. Full request in L86. Preserve user changes and do not invent a completed music scorer.
 
 ## Tasks
 
@@ -29,7 +39,18 @@ Initial forecast: over 400 authored lines; implementation proceeds in reviewable
 - T13 | S3 | inline (no writer trigger) | complete | commit f4d66ce; validate micro-GA configuration
 - T14 | S5 | inline (no writer trigger) | partial | commit fe8a70d; risk item 3; native review preflight blocked on provider selection schema
 - T15 | S3–S6 | inline (no writer trigger) | complete | commit 433ff17; select rated reference subset independently of JSON record shape
-- T16 | S1, S7 | inline (no writer trigger) | in progress | generic demo and named steps independently verified; commit pending
+- T16 | S1, S7 | inline (no writer trigger) | partial | commit 4fb5d48; independent verification passed; native reviewer relay unavailable
+- T17 | S8 | inline (no writer trigger) | partial | renamed imports verified; user-owned moves unstaged; native review pending
+- T18 | S8 | inline (no writer trigger) | partial | separated variation verified; native review pending (risk item 3)
+- T19 | S8 | inline (no writer trigger) | partial | explicit style verified; native review pending
+- T20 | S9 | inline (no writer trigger) | partial | roulette and callbacks implemented; verification pending; risk item 3
+- T21 | S10 | inline (no writer trigger) | partial | PROJECT_STRUCTURE.md written; verification pending
+- T22 | S12 | inline (no writer trigger) | partial | NumPy roulette and moved imports verified; native review unavailable; risk item 3
+- T23 | S13 | inline (no writer trigger) | partial | package move and direct selection verified; native review unavailable; risk item 3
+- T24 | S14 | inline (no writer trigger) | partial | config and elite cap independently verified; native review pending; risk item 3
+- T25 | S15 | inline (no writer trigger) | partial | ingestion and harmony crossover verified; other music steps unfinished; risk item 2; native review pending
+- T26 | S16 | inline (no writer trigger) | partial | organization independently verified; music-specific four-block mutation and replacement remain incomplete; native review unavailable; risk item 3
+- T27 | S17 | inline (no writer trigger) | partial | imports and mutations independently verified; built-in song scorer and four-block integration incomplete; native review unavailable; risk item 3
 
 ## Log
 
@@ -217,3 +238,126 @@ Return the best solution found in the population . I dont know how to start read
 - L46: T3 partial crossover committed as 23c903e; native assessment medium, `under_budget`. Starting T16; the existing `evolution` package will expose the named stages without renaming the public `evolve` function.
 - L47: T16 RED: `evo_music.main` and named step imports did not exist. The existing engine sequence test passed before refactoring. Added `main.py` as a binary demonstration and named evolution stages while retaining DEAP's variation helper. Three focused and 60 total tests pass; Ruff and strict mypy pass with untyped-import diagnostics suppressed. Independent verification pending (risk item 3: shared engine).
 - L48: T16 verifier found the demo silently ignored arguments. Regression tests observed RED for unknown options and `--help`; one correction added argparse at the module entry point. Targeted recheck passed for errors, help, no-argument output, in-process RNG restoration, and existing engine behavior. All 63 tests, Ruff and strict mypy passed; mypy untyped-import diagnostics remain suppressed.
+- L49: T16 committed as 4fb5d48; native assessment high (item 3). Preflight returned `intended_untracked_selection_required` for pre-existing LICENSE, README.md, and requirements.txt; no START or consent invoked. A read-only investigation is checking the selection schema.
+- L50: The installed selection schema enabled exclusion of the pre-existing untracked files. User granted review for target `sha256:60fdbd2c5ec530598c165bb60e287a747586f2c712df9b3b1665b8bd964d8f2c`; lineage `review-12dd43eea64c3336` entered reviewing. The required reviewer task was refused with `relay_unavailable`; target-bound STATUS reoffered the same slot. No review result or acknowledgement exists; retain the lineage and resume only through its bound STATUS when relay access is restored.
+- L51: Bound STATUS (run from repository root): `gentle-ai review status --contract=gentle-ai.review-integration/v2 --next-transition=true --lineage=review-12dd43eea64c3336 --repository-context=rctx2_19d796d646988bee38ba3f0564da64a256f8411e850b1e5294150ebb8618be5a --agent=opencode --base-ref=2b47501f3eb32305e20df458bc2949c213ca7b3e --committed-only=true`.
+- L52: User request verbatim:
+
+````
+I changed some folder names to be more accurate. then, you are doing 2 operations at the same time like def crossover_and_mutation(
+    parents: Sequence[Any], toolbox: base.Toolbox, crossover_probability: float, mutation_probability: float
+) -> list[Any]:
+    """Clone parents, then run DEAP's crossover and mutation steps in order."""
+    return cast(list[Any], algorithms.varAnd(parents, toolbox, crossover_probability, mutation_probability)) @src/GA/steps.py please separate them. DO not mix the GA steps. then, I dont want to see one liner code such as return [index for index, rating in enumerate(ratings) if rating >= REFERENCE_RATING_MIN or rating >= cutoff], or if not math.isfinite(onset) or not math.isfinite(duration) or onset < 0 or duration <= 0: or     pitch_classes = {(metadata["key_root_pc"] + degree) % 12 for degree in scales[metadata["mode"]]}
+. use classic programming style.
+````
+- L53: The user's renamed `src/GA`, `src/music`, `src/fitness` and `src/main.py` are untracked while the old `src/evo_music` paths are deleted in the worktree. Initial full test run produced 19 import errors because code and tests still reference `evo_music`. Preserve the user's moves and do not stage or commit their pre-existing work automatically.
+- L54: Updated imports to the user's new folders; the same full suite now passes 63 tests. T17 remains in progress pending documentation and feature-level verification. Starting T18.
+- L55: T18 separate variation steps: RED import failures for the requested stage functions; focused tests and full suite passed (65 tests). Separate loops preserve DEAP cloning, random draw order, odd populations and fitness invalidation. Starting T19.
+- L56: T19 RED style guard detected 34 comprehensions/generator expressions in `src`; converted those and test comprehensions/lambdas to explicit code. User's three examples use separate statements. Focused variation tests pass (2); full suite passes (67), Ruff passes with `TRY004,SIM102,SIM114,RUF100` ignored to preserve existing exception contracts and requested explicit conditions, format passes, and strict mypy passes with untyped-import diagnostics suppressed. Independent verification pending; the user's pre-existing moves remain uncommitted and unstaged.
+- L57: Independent verifier found one pre-existing-interface regression in note-level crossover error order. Its regression test failed before correction; moving left-side parsing ahead of right-side access restored the original error. Targeted independent recheck passed eight cases against 4fb5d48; 68 total tests, Ruff with documented ignores, and strict mypy with untyped-import diagnostics suppressed passed. Native assessment was high (item 3); review is pending because the coherent worktree candidate includes the user's unstaged folder moves and a previous review lineage remains open. No user-owned files were staged or committed.
+- L58: User request verbatim:
+
+````
+there are many unused functions and confusing names you selected for the methods or variables. what is @src/GA/micro_config.py for ? if it is not used, delete it. then instead of engine.py, use ga.py. for random selection, use wheel_roulette. then def evolve(
+    population: Sequence[Any],
+    toolbox: base.Toolbox,
+    *,
+    generations: int = 1,
+    crossover_probability: float = 0.8,
+    mutation_probability: float = 0.05,
+    elite_count: int = 0,
+) -> tuple[list[Any], tools.Logbook]: why do you need to pass Toolbox as argment? just call it when you need inside @src/GA/steps.py . Then @src/GA/selection.py is not used, so delete it. then you have a couple of files and functions inside fitness folder? what are they to?. Then, I don't see a markdown document that explain the structure of this project, what is each folder and file to and a step by step description of how it work
+````
+- L59: `MicroGAConfig` and sigma/SUS helpers are referenced by tests but not by current runtime flows. The later explicit removal request retires those isolated helpers. User-selected roulette replaces the previous sigma/SUS requirement. Problem-specific evaluation and variation remain configurable via explicit callbacks rather than a toolbox argument. For all-zero fitness, roulette uses uniform selection; negative or nonfinite fitness is rejected. This is an implementation policy, not a quoted paper requirement.
+- L60: User request verbatim: “remove dead code, redundancies and any function that only have test as reference. for now I want the generic GA algorithm inside GA folder, that is going to be used inside music for an specific purpose”. The impact on currently unintegrated music and fitness functions needs clarification before removing them.
+- L61: Renamed GA engine, removed explicitly identified unused modules and their isolated tests, added roulette selection with all-zero fallback, and replaced toolbox injection with problem-specific callbacks. Existing music and fitness components are preserved pending scope clarification. Added PROJECT_STRUCTURE.md. RED: new roulette test could not import GA.ga before implementation. After changes, 62 tests, Ruff checks and strict mypy with documented settings pass. Independent verification and native assessment pending; user-owned folder moves remain unstaged and uncommitted.
+- L62: Independent verification found inconsistent roulette-score validation and rejection of signed scores in the legacy music adapter. Regression tests failed before correction. All evaluations now validate roulette fitness, and the adapter maps finite signed scores monotonically to positive weights. Removed unused micro-GA constants. After correction, 64 tests, Ruff and strict mypy pass; targeted independent recheck is pending. Native assessment failed because untracked files require an explicit inventory selection; no current-candidate native review was started. Prior review lineage remains open. Verifier scratch removed.
+- L63: Targeted recheck passed validation but found near-zero signed-score ordering still fails from floating-point weight rounding. Regression test failed before correction. Music elitism and winner selection now retain original scores separately from roulette weights, including on deepcopy. All 65 tests, Ruff, and strict mypy pass; targeted recheck pending. With the intended untracked paths explicitly selected, native assessment reported high risk (item 3); review pending verification. Verifier scratch removed.
+- L64: Targeted independent recheck passed original-score ranking and elite deepcopy across four signed-score pairs; 65 tests and documented Ruff/mypy checks pass. Current-candidate native assessment is high (item 3). Selectorless STATUS requests schema-bound intended-untracked selection but does not provide its JSON shape; no current-candidate START or approval. Existing music and fitness cleanup requires clarification because most components are not connected to the incomplete pipeline. No user-owned moves were staged or committed. Verifier scratch removed.
+- L65: User selected “Keep music components (Recommended)”: “Remove confirmed dead GA code, but preserve unintegrated music and fitness work for the future pipeline.”
+- L66: User request verbatim:
+
+````
+conditions like if not isinstance(generations, int):
+        raise ValueError("generations must be a non-negative integer") and if not isinstance(elite_count, int):
+        raise ValueError("elite_count must be between zero and population size") are unreachable, I told you to remove dead code. then, this is the roulette selection import numpy as np
+
+
+def roulette_wheel_selection(classes_probabilities):
+  """Return a zero-based index sampled from the supplied class weights.
+
+  ``classes_probabilities`` may be any one-dimensional numeric sequence with a
+  positive total. Values are normalized before sampling, and the returned
+  integer indexes that same sequence directly. NumPy's global random state is
+  consumed, so callers may seed NumPy when reproducible experiments are needed.
+  """
+  classes_probabilities = np.array(classes_probabilities) / np.sum(classes_probabilities)
+  return int(np.random.choice(len(classes_probabilities), p=classes_probabilities)) . then, I dont understand the purpose of preserve_elites fuunction, explain. then, anything inside fitness folder is unused, why?
+````
+- L67: User's current worktree moves GA fitness functions into `src/GA/fitness.py` but leaves imports broken. Preserve this layout and repair wiring. Python annotations do not enforce input types at runtime; the cited checks are reachable. The supplied roulette accepts positive totals; retain the existing all-zero population fallback at its caller.
+- L68: Corrected imports for the user's GA/fitness.py move. RED: roulette test could not import the requested function; after implementation, NumPy's global random state drives positive and zero-score selection. Demo seeds and restores NumPy state as well as Python state. Runtime type-check probes confirm the cited branches are reachable. All 68 tests, Ruff lint, and strict mypy pass. Repository-wide format check reports existing formatting in the user's GA/fitness.py and GA/ga.py; those files were not normalized wholesale. Independent verification pending (risk item 3).
+- L69: User request verbatim: “then move the fitness folder inside music folder. use roulette_wheel_selection and delete wheel_roulette. then what is the purpose of preserve_elites?. once you select some individuals (using roulette_wheel_selection), they will suffer the crossover + mutation, we will have the new generation, so I dont understand the purpose of ´reserve_elites”. Preserve optional elitism; no removal requested.
+- L70: Independent verification of S12 passed roulette and reproducibility; identified stale README-linked ignored guides. Point README to the current maintained guide as part of the correction. User's next request supersedes wheel_roulette integration.
+- L71: RED: relocated fitness imports and direct roulette call both failed before changes. Moved music fitness package into music/fitness, corrected imports, deleted wheel_roulette, and call roulette_wheel_selection directly for each parent (uniform positive weights for the all-zero case). Updated README and structure guide. All 68 tests, Ruff lint, and strict mypy pass; format check reports only pre-existing GA/fitness.py line-ending formatting. Independent verification pending (risk item 3). Previous verifier scratch removed. The previous verifier's wheel_roulette-specific probes are superseded by S13; direct selection and zero-score behavior are covered in updated tests.
+- L72: Independent verification passed package move, direct selection and documentation, but found fraction and float16 score regressions. Both verifier-provided tests failed before converting selected scores to Python floats, as the previous wrapper did. Focused tests and all 70 tests now pass, along with Ruff lint and strict mypy. Format check still flags pre-existing GA/fitness.py line endings. Targeted independent recheck pending; verifier scratch removed.
+- L73: Targeted independent recheck passed fraction, float16 and ordinary scores at two seeds, matching prior selection weights, parents and NumPy state. Native assessment high (item 3); STATUS requires schema-bound intended-untracked selection but does not specify the JSON shape. No START or approval. Scratch removed; user changes remain unstaged and uncommitted.
+- L74: User request verbatim: “parents or individuals that are selected by elitsm, can last a maximum of 3 generation, this is also a configuration variable. Any configuration for GA, goes to ga_config under config src/config folder. Inside music folder, we have to replicate the steps.py but expecifically for music. Then, inside music folder, create ingest.py that contain the function read_music_json that will read the json information of music from the data folder located in the root of repository. this json will contain the properties of music we later use for the GA algorithm”.
+- L75: User selected “Stop elite protection (Recommended)”: “After three consecutive generations preserved unchanged as an elite, it cannot be preserved as an elite again until it has gone through the offspring process; it may still be selected as a parent.”
+- L76: Schema-neutral `music.ingest.read_music_json` reads prepared JSON under the root `data/` directory, rejecting resolved paths outside it. RED: module missing; GREEN: two focused tests and 72 total tests pass. No song schema or genotype conversion was invented. Music-specific steps remain pending. Config interface needs clarification; the user's existing unstaged work is preserved. Risk item 2: data-directory path guard; independent verification pending.
+- L77: User selected “Config object (Recommended)”: “Pass one configuration object containing generations, probabilities, elite count, and the elite limit; update existing callers to use it.”
+- L78: Added `config.ga_config.GAConfig` and updated generic and music callers to pass it. The GA tracks consecutive elite protection per individual for each run, defaults to three, fills unavailable elite slots with offspring, and resets offspring protection history. Elite-limit tests: RED missing config import, GREEN with cap and offspring re-eligibility checks. All 75 tests, Ruff lint and strict mypy pass; format check flags existing GA/fitness.py line endings. Independent verification pending (risk items 2 and 3). Music-specific steps remain pending; four-block versus legacy note-level implementation needs clarification.
+- L79: User selected “Four-block genotype (Recommended)”: “Build around the specified four-block representation, reuse available helpers, and leave unsupported musical steps explicitly unfinished.”
+- L80: Independent verification passed S14 but found escaping data-root junction, redundant elite ranking, and missing music.steps. Added RED regression probes; anchored resolved data root to repository, removed duplicate ranking, and moved the implemented four-block harmony crossover to music.steps with a compatibility import. Other music-specific steps remain unfinished. Added elite-expiry and duplicate-offspring regression coverage. All 79 tests, Ruff lint and strict mypy pass; format check still flags existing GA/fitness.py line endings. Targeted independent recheck pending; verifier scratch removed.
+- L81: Targeted independent rechecks passed Windows data-root and child junction escape, harmony crossover and elite rank/age alignment. The last elite probe initially lacked scratch dependencies; rerunning with the project interpreter passed. Verifier scratch removed. `data/README.md` keeps the data folder visible because `.gitkeep` is ignored. Native review assessment pending; user-owned changes remain unstaged and uncommitted.
+- L82: Native assessment high (item 2); selectorless STATUS requires schema-bound intended-untracked selection without supplying its JSON shape. No START or approval. Focused elite tests rerun: five pass. Remaining four-block music steps and prepared-song schema-to-genotype conversion are unfinished; native review unavailable. No user-owned moves were staged or committed.
+- L83: User request verbatim: “"""Compatibility import for the four-block section crossover step."""
+
+from music.steps import crossover_sections
+
+__all__ = ["crossover_sections"]  genotype_crossover files like these make no sense, i deleted it. This is a bad practice. I also moved some functions to musci/steps.py, where crossover,replace_population,apply_mutation function should be, I don't see them. What are the purposes of seeds.py, genotype.py? anything that is prepare the data for music ga algorithm has to be place isnide arrangements.py. if you need to transform, normalize of fix any data about the music inside the json, that goes to a helper.py file.” Baseline suite: three import errors after the user’s moves; do not restore deleted compatibility modules.
+- L84: Updated legacy operator and crossover imports to the user's music.steps; moved legacy seed loading and section assembly, and four-block loading, into music.arrangements; moved four-block data validation to music.helper. RED: arrangements import missing; GREEN: 78 tests, Ruff lint and strict mypy pass. Format check still flags pre-existing GA/fitness.py line endings. Four-block mutation and replacement remain unspecified; generic GA applies mutation and replacement in GA.steps. Independent verification pending (risk item 3: existing imports and validation contracts).
+- L85: Independent verification found no reorganization regression across 255 baseline-matched probes; four-block mutation and replacement remain incomplete. Added three verifier-proposed regression tests; full suite passed 81 tests, and focused tests, Ruff lint and strict mypy passed. Verifier scratch removed. Native assessment high (item 3); STATUS requests schema-bound intended-untracked selection without showing its JSON shape. No START or approval. Generic replacement is implemented, not unspecified; four-block mutation rules need definition.
+- L86: User request verbatim:
+
+```
+what are these for? class _Fitness(base.Fitness):  # type: ignore[misc]  # DEAP does not provide type information.
+    weights = (1.0,)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.original_score = 0.0
+
+    def __lt__(self, other: Any) -> bool:
+        return bool(self.original_score < other.original_score)
+
+    def __le__(self, other: Any) -> bool:
+        return bool(self.original_score <= other.original_score)
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "_Fitness":
+        result = _Fitness()
+        result.wvalues = self.wvalues
+        result.original_score = self.original_score
+        return result
+
+
+class _Individual(dict[str, Any]):
+    def __init__(self, value: dict[str, Any]) -> None:
+        super().__init__(copy.deepcopy(value))
+        self.fitness = _Fitness()  if they are not really necessary, delete them. I simplified a bit the variables and the functions, so re check them and fix any error. what is this doing def evaluate(individual: _Individual) -> tuple[float]:
+        score = fitness(individual)
+        if not math.isfinite(score):
+            raise ValueError("music fitness must be finite")
+        individual.fitness.original_score = score
+        if score < 0:
+            return (1.0 / (1.0 - score),)
+        return (1.0 + score,)  inside def evolve_music( function? a fitness function calling another fitness function?? simplify them and any fitness evaluation has to be placed inside music/fitness folder. def evolve_music(
+    songs: Sequence[dict[str, Any]],
+    fitness: Callable[[dict[str, Any]], float],
+)  what is then the fitness function fitness: Callable[[dict[str, Any]], float]? this argument is redundant, we should have already a fitness function defined. then, def mutate_pitch just mutate the pitch or any other music parameter? is should also mutate some other props randomly and secure.
+```
+- L87: Reproduced seven import errors after the latest user edits. Rewired roulette to GA.helpers, updated stale imports, and fixed evolve_music constructing an empty population. The caller-supplied scorer remains necessary until a real song-level scorer exists; its score-to-roulette adaptation is now music/fitness/evaluation.py. Added bounded four-block mutation of tempo, dynamics or timbre in music.steps; it is not yet wired to the legacy note-level adapter. RED observed for broken imports, empty population, missing fitness module and missing genotype mutation; full suite passed 84 tests. Strict mypy passed. Ruff still reports pre-existing ga_config import formatting, musicGA module naming and invalid .gitignore glob; independent verification pending (risk item 3).
+- L88: Single-song adapter test RED: configured elite count exceeded population; duplicate supplied songs only as needed to meet that minimum. GREEN: 85 tests and strict mypy pass; focused Ruff passes with no-respect-gitignore. Independent verification pending.
+- L89: Independent verification passed the legacy adapter, roulette, fitness score ranking and standalone four-block mutation. Preserved the user's removal of config from evolve_music; fixed the stale guide reference and added verifier regression probes. Subsequently extended the running legacy adapter to select pitch, dynamics or timbre mutation with validation and bounded values (RED missing mutate_music; GREEN 89 tests, focused Ruff and strict mypy). Four-block mutation is still standalone; complete song scoring remains unavailable. Targeted verification of the newly integrated mutation is pending. Native assessment was high, but STATUS required schema-bound intended-untracked selection without showing its JSON shape; no START or approval.
+- L90: Targeted verifier reproduced unchanged pitch mutation but could not run integrated-mutation probes because scratch dependencies were incomplete. Its source finding found standalone mutate_music could mutate an unsupported mode depending on the random branch. RED observed; validate mode before RNG and mutation. GREEN: 90 tests, focused Ruff and strict mypy pass. Targeted runtime verification pending using the project interpreter.
+- L91: Targeted independent recheck passed 4 mutation probes with the project interpreter, including bounds, input safety, determinism and GA fitness invalidation/rescoring. Added boundary regression coverage; all 91 tests, focused Ruff and strict mypy pass. Native assessment high (item 3); STATUS still requests intended-untracked selection without showing its schema shape, so no START or approval. Memory mirror could not accept L90 because the observation exceeds its size limit; local task file remains the source of truth. Built-in scorer still needs the prepared song inputs and missing component metrics.

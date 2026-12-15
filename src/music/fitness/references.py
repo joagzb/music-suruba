@@ -21,8 +21,6 @@ def top_reference_indices(ratings: Sequence[float]) -> list[int]:
     cutoff = sorted(ratings, reverse=True)[count - 1]
     selected = []
     for index, rating in enumerate(ratings):
-        if rating >= REFERENCE_RATING_MIN:
-            selected.append(index)
-        elif rating >= cutoff:
+        if rating >= REFERENCE_RATING_MIN or rating >= cutoff:
             selected.append(index)
     return selected

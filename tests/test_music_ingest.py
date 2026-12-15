@@ -12,8 +12,13 @@ class MusicIngestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             data_folder = Path(directory)
             properties = {"title": "Example", "tempo": 120, "notes": [60, 64]}
-            (data_folder / "song.json").write_text(json.dumps(properties), encoding="utf-8")
-            with patch("music.ingest.DATA_FOLDER", data_folder), patch("music.ingest.REPOSITORY_ROOT", data_folder):
+            (data_folder / "song.json").write_text(
+                json.dumps(properties), encoding="utf-8"
+            )
+            with (
+                patch("music.ingest.DATA_FOLDER", data_folder),
+                patch("music.ingest.REPOSITORY_ROOT", data_folder),
+            ):
                 result = read_music_json("song.json")
             self.assertEqual(result, properties)
 

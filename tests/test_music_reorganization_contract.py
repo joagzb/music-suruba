@@ -28,7 +28,13 @@ def genotype(degree, grid):
             "dyn_arc": [0, 127],
         },
         "block_b": {"bars": bars, "cadence_type": "authentic_V_I_or_V_i"},
-        "block_c": {"n_grid": grid, "k_mel": 2, "k_bass": grid - 1, "rot_mel": grid - 1, "rot_bass": 0},
+        "block_c": {
+            "n_grid": grid,
+            "k_mel": 2,
+            "k_bass": grid - 1,
+            "rot_mel": grid - 1,
+            "rot_bass": 0,
+        },
         "block_d": {
             "contour_vector": [[-2, 0, 2]],
             "interval_var_target": 0,
@@ -69,11 +75,20 @@ class MusicReorganizationContractTests(unittest.TestCase):
         for cuts in ([1], [True], [2, 2], [6, 2]):
             with (
                 self.subTest(cuts=cuts),
-                self.assertRaisesRegex(ValueError, "^cuts must be strictly increasing interior section boundaries$"),
+                self.assertRaisesRegex(
+                    ValueError,
+                    "^cuts must be strictly increasing interior section boundaries$",
+                ),
             ):
                 crossover_sections(left, right, cuts=cuts)
 
     def test_deleted_music_modules_do_not_return_as_compatibility_shims(self):
-        for name in ("arrangement", "genotype", "genotype_crossover", "operators", "seeds"):
+        for name in (
+            "arrangement",
+            "genotype",
+            "genotype_crossover",
+            "operators",
+            "seeds",
+        ):
             with self.subTest(name=name):
                 self.assertIsNone(importlib.util.find_spec("music." + name))

@@ -9,7 +9,9 @@ class TimingRepairTests(unittest.TestCase):
         self.assertEqual(snap_timing(0.25, 0.75, n_grid=8, beats_per_bar=4), (0.5, 1.0))
 
     def test_preserves_positive_duration(self):
-        self.assertEqual(snap_timing(0.0, 0.01, n_grid=16, beats_per_bar=4), (0.0, 0.25))
+        self.assertEqual(
+            snap_timing(0.0, 0.01, n_grid=16, beats_per_bar=4), (0.0, 0.25)
+        )
 
     def test_invalid_inputs_are_rejected(self):
         for kwargs in (
@@ -21,9 +23,22 @@ class TimingRepairTests(unittest.TestCase):
                 snap_timing(**kwargs)
 
     def test_pitch_repair_uses_scale_and_active_chord(self):
-        self.assertEqual(repair_pitch(61, key_root=0, mode=1, chord_tones=[0, 4, 7]), 60)
-        self.assertEqual(repair_pitch(62, key_root=0, mode=1, chord_tones=[0, 4, 7]), 62)
-        self.assertEqual(repair_pitch(62, key_root=0, mode=1, chord_tones=[0, 4, 7], unresolved_dissonance=True), 60)
+        self.assertEqual(
+            repair_pitch(61, key_root=0, mode=1, chord_tones=[0, 4, 7]), 60
+        )
+        self.assertEqual(
+            repair_pitch(62, key_root=0, mode=1, chord_tones=[0, 4, 7]), 62
+        )
+        self.assertEqual(
+            repair_pitch(
+                62,
+                key_root=0,
+                mode=1,
+                chord_tones=[0, 4, 7],
+                unresolved_dissonance=True,
+            ),
+            60,
+        )
 
     def test_pitch_repair_checks_ranges(self):
         with self.assertRaises(ValueError):

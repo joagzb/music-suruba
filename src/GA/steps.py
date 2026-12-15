@@ -30,14 +30,18 @@ def apply_crossover(
     for right_index in range(1, len(offspring), 2):
         if random.random() < probability:
             left_index = right_index - 1
-            left_child, right_child = crossover(offspring[left_index], offspring[right_index])
+            left_child, right_child = crossover(
+                offspring[left_index], offspring[right_index]
+            )
             offspring[left_index] = left_child
             offspring[right_index] = right_child
             del offspring[left_index].fitness.values
             del offspring[right_index].fitness.values
 
 
-def apply_mutation(offspring: list[Any], mutation: Callable[[Any], tuple[Any]], probability: float) -> None:
+def apply_mutation(
+    offspring: list[Any], mutation: Callable[[Any], tuple[Any]], probability: float
+) -> None:
     """Mutate children independently and invalidate changed fitness."""
     for index in range(len(offspring)):
         if random.random() < probability:

@@ -30,7 +30,9 @@ class VariationStepsTests(unittest.TestCase):
                 mutation_probability=mutation_probability,
             ):
                 random.seed(41)
-                expected = algorithms.varAnd(parents, toolbox, crossover_probability, mutation_probability)
+                expected = algorithms.varAnd(
+                    parents, toolbox, crossover_probability, mutation_probability
+                )
                 expected_state = random.getstate()
                 random.seed(41)
                 offspring = clone_parents(parents)

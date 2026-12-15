@@ -1,13 +1,13 @@
 import unittest
 from pathlib import Path
 
-import DataContraints as limits
+import DataContraints
 from music.helper import validate_genotype
 
 
 class SharedConstraintContractTests(unittest.TestCase):
     def test_exact_filename_continuous_bias_and_no_fixed_variance_cap(self):
-        self.assertEqual(Path(limits.__file__).name, "DataContraints.py")
+        self.assertEqual(Path(DataContraints.__file__).name, "DataContraints.py")
         genotype = {
             "block_a": {
                 "pitch_class": 0,
@@ -37,7 +37,9 @@ class SharedConstraintContractTests(unittest.TestCase):
         }
         validate_genotype(genotype)
         genotype["block_d"]["interval_var_target"] = -0.01
-        with self.assertRaisesRegex(ValueError, "^interval_var_target must be nonnegative$"):
+        with self.assertRaisesRegex(
+            ValueError, "^interval_var_target must be nonnegative$"
+        ):
             validate_genotype(genotype)
 
     def test_remaining_explicit_ranges_are_shared(self):
@@ -50,4 +52,4 @@ class SharedConstraintContractTests(unittest.TestCase):
         }
         for name, value in expected.items():
             with self.subTest(name=name):
-                self.assertEqual(getattr(limits, name, None), value)
+                self.assertEqual(getattr(DataContraints, name, None), value)

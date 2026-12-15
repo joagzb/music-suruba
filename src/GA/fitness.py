@@ -1,9 +1,21 @@
 import math
 from collections.abc import Callable, Sequence
-from typing import Any
+from typing import Any, Protocol
 
 
-def evaluate_fitness(population: Sequence[Any], fitness_function: Callable[[Any], tuple[float, ...]]) -> int:
+class FitnessValue(Protocol):
+    valid: bool
+    values: tuple[float, ...]
+    weights: tuple[float, ...]
+
+
+class IndividualWithFitness(Protocol):
+    fitness: FitnessValue
+
+
+def evaluate_fitness(
+    population: Sequence[Any], fitness_function: Callable[[Any], tuple[float, ...]]
+) -> int:
     """Evaluate individuals with invalid fitness and return the evaluation count."""
     invalid = []
     for individual in population:
@@ -19,7 +31,7 @@ def evaluate_fitness(population: Sequence[Any], fitness_function: Callable[[Any]
     return len(invalid)
 
 
-def validate_fitness(individual: Any) -> float:
+def validate_fitness(individual: IndividualWithFitness) -> float:
     """Check the single-objective fitness required for roulette selection."""
     if not individual.fitness.valid:
         raise ValueError("each individual must have one valid maximizing fitness")
@@ -27,7 +39,7 @@ def validate_fitness(individual: Any) -> float:
         raise ValueError("each individual must have one valid maximizing fitness")
     if individual.fitness.weights[0] <= 0:
         raise ValueError("each individual must have one valid maximizing fitness")
-        
+
     score = individual.fitness.values[0]
     if not math.isfinite(score):
         raise ValueError("fitness values must be finite and nonnegative")

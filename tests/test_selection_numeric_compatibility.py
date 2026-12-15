@@ -49,18 +49,24 @@ class SelectionNumericCompatibilityTests(unittest.TestCase):
         )
         self.assertEqual(len(final), 2)
         self.assertEqual(history.select("nevals"), [2, 0])
-        for item, expected in zip(final, (items[1], items[1])):
+        for item, expected in zip(final, (items[1], items[1]), strict=True):
             self.assertEqual(item, expected)
             self.assertIsNot(item, expected)
         for item in items:
             self.assertFalse(item.fitness.valid)
 
     def test_exact_rational_scores(self):
-        items = [Individual(Fraction(1, 3), RationalFitness), Individual(Fraction(2, 3), RationalFitness)]
+        items = [
+            Individual(Fraction(1, 3), RationalFitness),
+            Individual(Fraction(2, 3), RationalFitness),
+        ]
         self.assert_scores_can_select(items)
 
     def test_half_precision_scores_with_finite_total(self):
-        items = [Individual(np.float16(40000), RealFitness), Individual(np.float16(40000), RealFitness)]
+        items = [
+            Individual(np.float16(40000), RealFitness),
+            Individual(np.float16(40000), RealFitness),
+        ]
         self.assert_scores_can_select(items)
 
 
