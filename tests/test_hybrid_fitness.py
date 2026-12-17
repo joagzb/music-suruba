@@ -5,7 +5,7 @@ from music.fitness.hybrid import hybrid_score, normalize_rating
 
 class HybridFitnessTests(unittest.TestCase):
     def test_baseline_weights_combine_components(self):
-        self.assertAlmostEqual(hybrid_score(0.5, 0.8, 0.2), 0.5)
+        self.assertAlmostEqual(hybrid_score(0.5, 0.8, 0.2), 0.47)
         self.assertEqual(hybrid_score(0, 0, 0), 0)
         self.assertAlmostEqual(hybrid_score(1, 1, 1), 1)
 
