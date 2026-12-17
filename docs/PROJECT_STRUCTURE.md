@@ -13,6 +13,12 @@ Start with `src/main.py`, then read `src/music/musicGA.py`, `src/GA/ga.py` and `
 
 The generic engine takes the problem-specific functions directly instead of a configured toolbox. This keeps music rules out of `GA` while allowing different representations and operators.
 
+## Fitness and input metadata
+
+The default score combines predicted preference (70%), rule validity (10%) and similarity to highly rated reference genotypes (20%). The rule score is currently 1 for every valid genotype; it does not grade musical quality. The preference estimator is experimental and may perform worse than a constant-rating baseline.
+
+The 12-dimensional feature vector summarizes genotype fields and is validated against them. Fitness compares the genotype directly; it does not separately weight that summary. Seed loudness is validated but is not a separate fitness component. A generated descriptor has a loudness target rather than a measured value because the application does not produce audio.
+
 ## Source files
 
 | Path | Purpose |
@@ -39,7 +45,7 @@ The generic engine takes the problem-specific functions directly instead of a co
 | `src/music/musicGA.py` | Adapts descriptor records and their fitness to the generic engine and tracks child provenance. |
 | `__init__.py` files | Mark the source directories as Python packages. |
 
-`tests/` contains automated checks, including tests for removed or changed interfaces that currently fail. `odd/tasks/evolutionary-music.md` records historical specifications and progress. The current descriptor implementation differs from the earlier `block_a`–`block_d` design; it does not generate notes or MIDI.
+`tests/` contains automated checks for the current descriptor pipeline and generic engine. `odd/tasks/evolutionary-music.md` records historical specifications and progress. The current descriptor implementation differs from the earlier `block_a`–`block_d` design; it does not generate notes or MIDI.
 
 Place prepared files in `data/` and use `read_music_json("song.json")` from `music.ingest`. It returns the parsed JSON without interpreting its musical properties; paths outside `data/` are rejected.
 
