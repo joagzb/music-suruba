@@ -1,61 +1,65 @@
 import copy
 import unittest
+from unittest.mock import Mock
 
-from test_genotype import genotype
+from test_genotype import seed
 
-from music.steps import crossover_sections
-
-
-def parent(degrees):
-    value = genotype()
-    value["block_a"]["form_pattern"] = "ABAB"
-    value["sections"] = [
-        {"label": "A", "start_bar": 0, "end_bar": 1},
-        {"label": "B", "start_bar": 1, "end_bar": 3},
-        {"label": "A", "start_bar": 3, "end_bar": 4},
-        {"label": "B", "start_bar": 4, "end_bar": 6},
-    ]
-    bars = []
-    for degree in degrees:
-        bars.append({"degree": degree, "quality": "M", "ext": "none"})
-    value["block_b"]["bars"] = bars
-    return value
+from music.features import build_feature_vector_12d, refresh_features
+from music.helper import validate_genotype
+from music.steps import crossover
 
 
 class GenotypeCrossoverTests(unittest.TestCase):
-    def test_multiple_cuts_swap_complete_sections_without_mutating_parents(self):
-        left = parent(["I", "I", "I", "I", "I", "I"])
-        right = parent(["V", "V", "V", "V", "V", "V"])
-        left_before, right_before = copy.deepcopy(left), copy.deepcopy(right)
-        child_a, child_b = crossover_sections(left, right, cuts=[1, 4])
-        degrees_a = []
-        for bar in child_a["block_b"]["bars"]:
-            degrees_a.append(bar["degree"])
-        degrees_b = []
-        for bar in child_b["block_b"]["bars"]:
-            degrees_b.append(bar["degree"])
-        self.assertEqual(degrees_a, ["I", "V", "V", "V", "I", "I"])
-        self.assertEqual(degrees_b, ["V", "I", "I", "I", "V", "V"])
-        self.assertEqual((left, right), (left_before, right_before))
-        self.assertEqual(child_a["block_c"], left["block_c"])
-        self.assertEqual(child_b["block_c"], right["block_c"])
+    def test_swaps_only_selected_whole_block_and_refreshes_features(self):
+        left, right = seed("left"), seed("right")
+        right["genotype"]["harmony"]["harmonic_complexity"] = 0.2
+        refresh_features(right)
+        before_left, before_right = copy.deepcopy(left), copy.deepcopy(right)
+        rng = Mock()
+        rng.randint.return_value = 1
+        rng.sample.return_value = ["harmony"]
+        child, sibling = crossover(left, right, rng=rng)
+        self.assertIs(child, left)
+        self.assertIs(sibling, right)
+        self.assertEqual(
+            child["genotype"]["harmony"], before_right["genotype"]["harmony"]
+        )
+        self.assertEqual(
+            sibling["genotype"]["harmony"], before_left["genotype"]["harmony"]
+        )
+        for name in ("macro", "rhythm", "contour_timbre"):
+            self.assertEqual(child["genotype"][name], before_left["genotype"][name])
+            self.assertEqual(sibling["genotype"][name], before_right["genotype"][name])
+        for record in (child, sibling):
+            self.assertEqual(
+                record["phenotype_metrics"]["feature_vector_12d"],
+                build_feature_vector_12d(record["genotype"]),
+            )
 
-    def test_rejects_cuts_inside_sections_and_unsorted_cuts(self):
-        left, right = parent(["I"] * 6), parent(["V"] * 6)
-        for cuts in ([2], [4, 1], [1, 1], [0], [6]):
-            with self.subTest(cuts=cuts), self.assertRaises(ValueError):
-                crossover_sections(left, right, cuts=cuts)
+    def test_macro_swap_repairs_coupled_grids(self):
+        left, right = seed("left"), seed("right")
+        right["genotype"]["macro"]["time_signature"] = "3/4"
+        rhythm = right["genotype"]["rhythm"]
+        for name in ("mel_euclidean", "bass_euclidean"):
+            rhythm[name] = {"k": 3, "n": 12, "rot": 2}
+        refresh_features(right)
+        rng = Mock()
+        rng.randint.return_value = 1
+        rng.sample.return_value = ["macro"]
+        crossover(left, right, rng=rng)
+        for record, grid in ((left, 12), (right, 16)):
+            validate_genotype(record["genotype"])
+            for name in ("mel_euclidean", "bass_euclidean"):
+                pulse = record["genotype"]["rhythm"][name]
+                self.assertEqual(pulse["n"], grid)
+                self.assertLess(pulse["rot"], grid)
 
-    def test_rejects_incompatible_or_invalid_section_layout(self):
-        left, right = parent(["I"] * 6), parent(["V"] * 6)
-        right["sections"][1]["start_bar"] = 2
+    def test_invalid_parent_is_rejected_before_randomness_or_mutation(self):
+        left, right = seed("left"), seed("right")
+        right["genotype"]["rhythm"]["mel_euclidean"]["rot"] = 16
+        before = copy.deepcopy((left, right))
+        rng = Mock()
         with self.assertRaises(ValueError):
-            crossover_sections(left, right, cuts=[1])
-        right = parent(["V"] * 6)
-        right["block_a"]["pitch_class"] = 2
-        with self.assertRaises(ValueError):
-            crossover_sections(left, right, cuts=[1])
-
-
-if __name__ == "__main__":
-    unittest.main()
+            crossover(left, right, rng=rng)
+        self.assertEqual((left, right), before)
+        self.assertEqual(rng.mock_calls, [])
