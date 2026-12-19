@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Suruba · Explorar la evolución</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4ef;--paper:#fffefa;--ink:#20252b;--sub:#59636a;--line:#dedfd8;--a:#166d91;--b:#a34b22;--c:#6c608d;--green:#387b61;--track:#e9e8e0}
+@media(prefers-color-scheme:dark){:root{--bg:#161b20;--paper:#20282e;--ink:#ebeff2;--sub:#b8c2c8;--line:#3b484f;--a:#62b9e0;--b:#f6a981;--c:#b5a4dd;--green:#8ed2af;--track:#344149}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:40px 24px 64px}header{margin-bottom:28px}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:1.5rem;line-height:1.2;margin:0 0 12px;letter-spacing:-.02em}p{margin:8px 0;color:var(--sub)}.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.12em;color:var(--a);text-transform:uppercase;margin-bottom:12px}section{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:20px;padding:24px}.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--sub);font-size:.9rem;margin:20px 0}.steps span{background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:8px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}label{display:block;font-weight:650}output{font-variant-numeric:tabular-nums;font-weight:700}input[type=range]{width:100%;accent-color:var(--a);margin:10px 0}button{font:inherit;font-weight:650;background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.secondary{background:var(--paper);border:1px solid var(--line);color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}.bars{display:grid;gap:12px;margin:18px 0}.barrow{display:grid;grid-template-columns:110px 1fr 78px;align-items:center;gap:10px;font-size:.94rem}.track{background:var(--track);height:20px;border-radius:5px;overflow:hidden}.fill{height:100%;border-radius:5px;transition:width .2s ease}.a{background:var(--a)}.b{background:var(--b)}.c{background:var(--c)}.green{background:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}.result{padding:12px 16px;border-left:4px solid var(--a);margin:18px 0 0;background:var(--bg);font-weight:650;min-height:50px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:.9rem}.swatch{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:5px}.tablewrap{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:580px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--sub)}td{font-size:.95rem}.gene{display:block;border-radius:6px;padding:8px 10px;color:var(--ink);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 10%,var(--paper))}.from-b{border-left-color:var(--b);background:color-mix(in srgb,var(--b) 10%,var(--paper))}.checkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.checkgrid label{font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px;border-radius:8px}.checkgrid input{width:18px;height:18px;accent-color:var(--a)}.score{font-size:clamp(2.5rem,6vw,4rem);font-weight:750;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stack{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--track);margin-top:16px}.stack div{transition:width .2s ease}.small{font-size:.88rem;color:var(--sub)}footer{margin-top:24px;color:var(--sub);font-size:.9rem}@media(max-width:620px){main{padding:24px 12px}section{padding:18px}.controls{grid-template-columns:1fr;gap:8px}.barrow{grid-template-columns:80px 1fr 65px;gap:6px}.checkgrid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Music Suruba</div><h1>Explorar la evolución musical</h1><p>Experimentá con ejemplos de descriptores, selección y fitness. Los datos son ilustrativos; esta demostración no ejecuta el algoritmo de Python.</p></header>
+<div class="steps" aria-label="Flujo del algoritmo"><span>Seleccionar</span> → <span>Cruzar y mutar</span> → <span>Reparar</span> → <span>Evaluar</span></div>
+<section>
+<h2>1. Selección por ruleta</h2><p>Modificá el fitness de cada candidato para observar cómo cambia su probabilidad de ser elegido por sorteo.</p>
+<div class="controls">
+<label>Candidato A · <output id="fa">0,80</output><input id="a" type="range" min="0" max="1" step=".05" value=".8"></label>
+<label>Candidato B · <output id="fb">0,60</output><input id="b" type="range" min="0" max="1" step=".05" value=".6"></label>
+<label>Candidato C · <output id="fc">0,20</output><input id="c" type="range" min="0" max="1" step=".05" value=".2"></label>
+</div>
+<div class="bars" aria-label="Probabilidad por candidato">
+<div class="barrow"><strong>A</strong><div class="track"><div class="fill a" id="ba"></div></div><output id="pa"></output></div>
+<div class="barrow"><strong>B</strong><div class="track"><div class="fill b" id="bb"></div></div><output id="pb"></output></div>
+<div class="barrow"><strong>C</strong><div class="track"><div class="fill c" id="bc"></div></div><output id="pc"></output></div>
+</div>
+<div class="actions"><button id="draw">Sortear un padre</button><button id="draw100" class="secondary">Simular 100 sorteos</button></div>
+<div class="result" id="drawresult" aria-live="polite">Cada sorteo es independiente; los candidatos se pueden repetir.</div>
+</section>
+<section>
+<h2>2. Cruza de bloques</h2><p>Elegí entre uno y tres bloques para intercambiar. Cada hijo conserva los demás bloques del padre del que fue copiado.</p>
+<div class="checkgrid" id="checks">
+<label><input type="checkbox" value="0"> Macro</label>
+<label><input type="checkbox" value="1"> Armonía</label>
+<label><input type="checkbox" value="2" checked> Ritmo</label>
+<label><input type="checkbox" value="3" checked> Contorno y timbre</label>
+</div>
+<div class="legend"><span><i class="swatch a"></i>Origen A</span><span><i class="swatch b"></i>Origen B</span></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Bloque</th><th>Padre A</th><th>Padre B</th><th>Hijo 1</th><th>Hijo 2</th></tr></thead>
+<tbody id="genes"></tbody></table></div>
+<div id="crossresult" class="result" aria-live="polite"></div>
+<p class="small">En una ejecución real, la cruza tiene una probabilidad del 80% por pareja y los bloques se intercambian completos. Los valores visibles son una simplificación de esos bloques. Después, el motor puede mutar y reparar los hijos.</p>
+</section>
+<section>
+<h2>3. Fitness híbrido</h2><p>Probá cómo cambia el score de un descriptor válido al modificar su calificación estimada y su similitud con una canción favorita.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<label>Calificación estimada · <output id="ratinglabel">8,2</output>/10<input id="rating" type="range" min="1" max="10" step=".1" value="8.2"></label>
+<label>Similitud · <output id="simlabel">0,75</output><input id="sim" type="range" min="0" max="1" step=".05" value=".75"></label>
+</div>
+<div class="score" id="total" aria-live="polite">0,81</div><p>Fitness total de un máximo de 1,00</p>
+<div class="stack" aria-label="Aportes al fitness"><div class="a" id="prefseg"></div><div class="green" id="validseg"></div><div class="c" id="imitseg"></div></div>
+<div class="bars">
+<div class="barrow"><span>Preferencia</span><div class="track"><div class="fill a" id="prefbar"></div></div><output id="prefvalue"></output></div>
+<div class="barrow"><span>Validez</span><div class="track"><div class="fill green" style="width:10%"></div></div><output>0,10</output></div>
+<div class="barrow"><span>Imitación</span><div class="track"><div class="fill c" id="imitbar"></div></div><output id="imitvalue"></output></div>
+</div>
+<p class="small">Preferencia: 70% · Validez: 10% · Imitación: 20%. Se supone que el descriptor es válido. Un fitness alto es una estimación, no una calificación real del usuario.</p>
+</section>
+<footer>Configuración actual: 74 semillas en el dataset incluido · 10 generaciones · hasta 2 élites · 5% de mutación por hijo.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cand=['a','b','c'];
+let probs=[];
+function roulette(){
+  const weights=cand.map(id=>Number($(id).value));
+  const sum=weights.reduce((x,y)=>x+y,0);
+  probs=weights.map(x=>sum===0?1/3:x/sum);
+  cand.forEach((id,i)=>{$('f'+id).textContent=fmt(weights[i]);$('p'+id).textContent=fmt(100*probs[i],1)+'%';$('b'+id).style.width=(100*probs[i])+'%'});
+  $('drawresult').textContent='Probabilidades actualizadas. Realizá un sorteo para ver el resultado.';
+}
+function choose(){let u=Math.random();for(let i=0;i<probs.length;i++){u-=probs[i];if(u<0)return i;}return probs.length-1;}
+cand.forEach(id=>$(id).addEventListener('input',roulette));
+$('draw').addEventListener('click',()=>{$('drawresult').textContent='Padre seleccionado: candidato '+cand[choose()].toUpperCase();});
+$('draw100').addEventListener('click',()=>{const counts=[0,0,0];for(let i=0;i<100;i++)counts[choose()]++;$('drawresult').textContent='100 sorteos: A = '+counts[0]+' · B = '+counts[1]+' · C = '+counts[2]+'. Los resultados pueden variar.';});
+const blocks=[['Macro','100 BPM · AABA','124 BPM · ABAB'],['Armonía','Simple','Compleja'],['Ritmo','Regular','Sincopado'],['Contorno y timbre','Suave','Brillante']];
+const checkboxes=[...document.querySelectorAll('#checks input')];
+function gene(value,fromB){const s=document.createElement('span');s.className='gene'+(fromB?' from-b':'');s.textContent=value;return s;}
+function cross(){
+ const selected=checkboxes.filter(x=>x.checked).map(x=>Number(x.value));
+ const valid=selected.length>=1&&selected.length<=3;
+ $('genes').replaceChildren();
+ blocks.forEach(([name,a,b],i)=>{
+ const row=document.createElement('tr');const n=document.createElement('th');n.scope='row';n.textContent=name;row.append(n);
+ [gene(a,false),gene(b,true),valid?gene(selected.includes(i)?b:a,selected.includes(i)):document.createTextNode('—'),valid?gene(selected.includes(i)?a:b,!selected.includes(i)):document.createTextNode('—')].forEach(cell=>{const td=document.createElement('td');td.append(cell);row.append(td)});
+ $('genes').append(row);
+ });
+ $('crossresult').textContent=valid?selected.length+' bloque(s) intercambiado(s). Cada columna muestra el origen de la característica.':'Seleccioná de uno a tres bloques para representar una cruza válida.';
+}
+checkboxes.forEach(el=>el.addEventListener('change',cross));
+function fitness(){
+ const rating=Number($('rating').value), sim=Number($('sim').value);
+ const pref=.7*(rating-1)/9, valid=.1, imit=.2*sim;
+ $('ratinglabel').textContent=fmt(rating,1);$('simlabel').textContent=fmt(sim);
+ $('total').textContent=fmt(pref+valid+imit);
+ $('prefvalue').textContent=fmt(pref);$('imitvalue').textContent=fmt(imit);
+ $('prefbar').style.width=(100*pref)+'%';$('imitbar').style.width=(100*imit)+'%';
+ $('prefseg').style.width=(100*pref)+'%';$('validseg').style.width='10%';$('imitseg').style.width=(100*imit)+'%';
+}
+$('rating').addEventListener('input',fitness);$('sim').addEventListener('input',fitness);
+roulette();cross();fitness();
+</script>
+</body>
+</html>
