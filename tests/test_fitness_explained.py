@@ -3,9 +3,11 @@ import unittest
 
 from test_genotype import seed
 
-from music.features import build_feature_vector_12d, refresh_features
-from music.fitness.evaluation import MusicEvaluator
-from music.helper import validate_record
+from music.fitness.evaluation import score_music_descriptor
+from music.fitness.references import select_reference_genotypes
+from music.transform import build_feature_vector_12d, refresh_features
+from music.types import UserRatingConsolidator
+from music.validators import validate_record
 
 
 class FitnessExplanationTests(unittest.TestCase):
@@ -31,8 +33,9 @@ class FitnessExplanationTests(unittest.TestCase):
         high["phenotype_metrics"]["lufs_normalized"] = -13.95
         validate_record(low, seed=True)
         validate_record(high, seed=True)
-        evaluator = MusicEvaluator(songs)
-        low_score = evaluator(low)
-        high_score = evaluator(high)
+        preference_model = UserRatingConsolidator(songs)
+        references = select_reference_genotypes(songs)
+        low_score = score_music_descriptor(low, preference_model=preference_model, references=references)
+        high_score = score_music_descriptor(high, preference_model=preference_model, references=references)
         self.assertEqual(low_score, high_score)
         self.assertEqual(low["fitness_components"], high["fitness_components"])

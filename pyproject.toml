@@ -1,58 +1,67 @@
 [tool.ruff]
-line-length = 88
+line-length = 120
 target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = true
 
 [tool.ruff.lint]
 select = [
-    "F",    # Pyflakes
-    "E",    # pycodestyle errors
-    "W",    # pycodestyle warnings
-    "I",    # isort
-    "UP",   # pyupgrade
-    "B",    # flake8-bugbear
-    "SIM",  # flake8-simplify
-    "RET",  # flake8-return
-    "C90",  # mccabe complexity
-    "N",    # pep8-naming
-    "ANN",  # flake8-annotations
-    "PTH",  # flake8-use-pathlib
+    "F",     # Pyflakes
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "I",     # isort
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "RET",   # flake8-return
+    "C90",   # mccabe complexity
+    "N",     # pep8-naming
+    "ANN",   # flake8-annotations
+    "PTH",   # flake8-use-pathlib
+
+    "A",     # Prevent shadowing Python built-ins
+    "C4",    # Improve comprehensions
+    "PIE",   # Remove unnecessary code
+    "RUF",   # Ruff-specific improvements
+    "ARG",   # Detect unused arguments
+    "PERF",  # Performance improvements
+    "FURB",  # Modern Python improvements
+    "TRY",   # Exception handling
+    "BLE",   # Prevent blind exception catching
+    "DTZ",   # Timezone-aware datetime
+    "LOG",   # Logging best practices
+    "G",     # Logging format improvements
+    "TID",   # Import best practices
+    "PL",    # Pylint rules
 ]
+
 ignore = [
-    "ANN101", # Missing type annotation for `self`
-    "ANN102", # Missing type annotation for `cls`
+    # @@@ Avoid unnecessary restrictions
+    "PLR0913", # Too many function arguments
+    "PLR2004", # Magic values in comparisons
+    "TRY003",  # Long exception messages
+    "TRY300",  # Return statements inside try blocks
+
+    "E111",
+    "E114",
+    "E117",
+    "W191",
 ]
 
 [tool.ruff.lint.mccabe]
-max-complexity = 10  # Forces you to break up functions with too many branches
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.pylint]
+max-branches = 12
+max-statements = 50
+max-returns = 6
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["ANN"]  # Skip strict type annotations in test files
-
-[tool.mypy]
-python_version = "3.12"
-mypy_path = "src"
-explicit_package_bases = true
-
-# 1. Force explicit types on all function signatures
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-
-# 2. Prevent silent `Any` types from hiding data shapes
-disallow_any_generics = true
-warn_return_any = true
-
-# 3. Eliminate implicit `None` confusion
-no_implicit_optional = true
-
-# 4. Flag dead code and redundant casts
-warn_unused_ignores = true
-warn_redundant_casts = true
-warn_unreachable = true
-
-# 5. Improve error messages when reading type mismatches
-show_error_codes = true
-pretty = true
-
-[[tool.mypy.overrides]]
-module = ["deap", "deap.*"]
-ignore_missing_imports = true
+"tests/**/*.py" = ["ANN", "ARG", "PLR2004"]

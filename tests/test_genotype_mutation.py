@@ -4,8 +4,8 @@ import unittest
 
 from test_genotype import genotype
 
-from music.helper import validate_genotype
 from music.steps import mutate_genotype
+from music.validators import validate_genotype
 
 
 class GenotypeMutationTests(unittest.TestCase):

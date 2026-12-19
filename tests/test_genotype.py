@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from music.arrangements import load_genotypes
-from music.features import refresh_features
-from music.helper import validate_genotype
+from music.ingest import load_songs_genotypes
+from music.transform import refresh_features
+from music.validators import validate_genotype
 
 
 def seed(identifier="seed_0"):
@@ -33,7 +33,7 @@ class GenotypeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "songs.json"
             path.write_text(json.dumps(value), encoding="utf-8")
-            self.assertEqual(load_genotypes(path), value)
+            self.assertEqual(load_songs_genotypes(path), value)
 
     def test_rejects_invalid_macro_values(self):
         for field, invalid in (

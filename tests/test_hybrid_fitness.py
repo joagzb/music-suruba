@@ -1,6 +1,6 @@
 import unittest
 
-from music.fitness.hybrid import hybrid_score, normalize_rating
+from music.fitness.evaluation import hybrid_score, normalize_rating
 
 
 class HybridFitnessTests(unittest.TestCase):

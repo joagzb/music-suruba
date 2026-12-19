@@ -5,7 +5,7 @@ from pathlib import Path
 
 from test_genotype import seed
 
-from music.arrangements import load_genotypes
+from music.ingest import load_songs_genotypes
 
 
 class ArrangementTests(unittest.TestCase):
@@ -15,7 +15,7 @@ class ArrangementTests(unittest.TestCase):
             path = Path(directory) / "songs.json"
             path.write_text(json.dumps(songs), encoding="utf-8")
             before = path.read_bytes()
-            self.assertEqual(load_genotypes(path), songs)
+            self.assertEqual(load_songs_genotypes(path), songs)
             self.assertEqual(path.read_bytes(), before)
 
     def test_rejects_duplicate_ids_without_changing_file(self):
@@ -25,5 +25,5 @@ class ArrangementTests(unittest.TestCase):
             path.write_text(json.dumps(songs), encoding="utf-8")
             before = path.read_bytes()
             with self.assertRaisesRegex(ValueError, "Duplicate"):
-                load_genotypes(path)
+                load_songs_genotypes(path)
             self.assertEqual(path.read_bytes(), before)

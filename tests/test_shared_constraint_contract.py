@@ -4,7 +4,7 @@ from pathlib import Path
 from test_genotype import genotype
 
 import DataContraints
-from music.helper import validate_genotype
+from music.validators import validate_genotype
 
 
 class SharedConstraintContractTests(unittest.TestCase):

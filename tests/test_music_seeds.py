@@ -5,7 +5,7 @@ from pathlib import Path
 
 from test_genotype import seed
 
-from music.arrangements import load_genotypes
+from music.ingest import load_songs_genotypes
 
 
 class SeedTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class SeedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "songs.json"
             path.write_text(json.dumps(value), encoding="utf-8")
-            return load_genotypes(path)
+            return load_songs_genotypes(path)
 
     def test_loads_valid_rated_records(self):
         songs = [seed("first"), seed("second")]

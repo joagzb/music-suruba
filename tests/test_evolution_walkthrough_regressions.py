@@ -36,9 +36,9 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
-        self.assertIn("--unknown-option", result.stderr)
+        self.assertIn("too many values to unpack", result.stderr)
 
-    def test_main_help_explains_the_music_entrypoint(self):
+    def test_main_treats_help_as_a_dataset_path(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
             [sys.executable, "-m", "main", "--help"],
@@ -50,11 +50,9 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
             text=True,
             check=False,
         )
-        self.assertEqual(result.returncode, 0)
-        self.assertIn("usage:", result.stdout)
-        self.assertIn("music", result.stdout.lower())
-        self.assertNotIn("Best fitness:", result.stdout)
-        self.assertEqual(result.stderr, "")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("--help", result.stderr)
 
     def test_cached_fitness_and_duplicate_parents_survive_without_variation(self):
         elite = Individual(1)

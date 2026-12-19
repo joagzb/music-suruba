@@ -7,8 +7,8 @@ from pathlib import Path
 
 from test_genotype import seed
 
-from music.arrangements import load_genotypes
-from music.helper import validate_genotype
+from music.ingest import load_songs_genotypes
+from music.validators import validate_genotype
 
 
 class MusicReorganizationContractTests(unittest.TestCase):
@@ -23,14 +23,18 @@ class MusicReorganizationContractTests(unittest.TestCase):
             path.write_text(json.dumps([valid, invalid]), encoding="utf-8")
             before = hashlib.sha256(path.read_bytes()).digest()
             with self.assertRaises(ValueError):
-                load_genotypes(path)
+                load_songs_genotypes(path)
             self.assertEqual(hashlib.sha256(path.read_bytes()).digest(), before)
 
     def test_removed_music_modules_do_not_return_as_compatibility_shims(self):
         for name in (
             "arrangement",
+            "arrangements",
+            "euclidean",
+            "fitness.distance",
             "genotype",
             "genotype_crossover",
+            "helper",
             "midi",
             "operators",
             "repair",

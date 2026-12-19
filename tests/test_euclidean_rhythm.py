@@ -1,6 +1,6 @@
 import unittest
 
-from music.euclidean import euclidean_rhythm
+from music.distance import euclidean_rhythm
 
 
 class EuclideanRhythmTests(unittest.TestCase):

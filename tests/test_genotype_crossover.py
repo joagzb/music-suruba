@@ -4,9 +4,9 @@ from unittest.mock import Mock
 
 from test_genotype import seed
 
-from music.features import build_feature_vector_12d, refresh_features
-from music.helper import validate_genotype
+from music.transform import build_feature_vector_12d, refresh_features
 from music.steps import crossover
+from music.validators import validate_genotype
 
 
 class GenotypeCrossoverTests(unittest.TestCase):

@@ -3,7 +3,7 @@ import unittest
 
 from test_genotype import genotype
 
-from music.fitness.distance import musical_distance
+from music.distance import musical_distance
 
 
 class DescriptorDistanceTests(unittest.TestCase):

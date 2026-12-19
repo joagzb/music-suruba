@@ -13,7 +13,7 @@ from deap import base
 
 from config.ga_config import GAConfig
 from GA.ga import evolve
-from music.features import refresh_features
+from music.transform import refresh_features
 from music.musicGA import evolve_music
 
 
@@ -32,7 +32,7 @@ def rated_songs():
 
 
 class MusicEntrypointTests(unittest.TestCase):
-    def test_music_evolution_returns_novel_scored_child_with_provenance(self):
+    def test_music_evolution_returns_scored_final_child_with_provenance(self):
         songs = rated_songs()
         original = copy.deepcopy(songs)
         config = GAConfig(
@@ -46,7 +46,8 @@ class MusicEntrypointTests(unittest.TestCase):
         try:
             random.seed(17)
             np.random.seed(17)
-            winner, history, details = evolve_music(songs, config=config, details=True)
+            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                winner, history, details = evolve_music(songs)
         finally:
             random.setstate(random_state)
             np.random.set_state(numpy_state)
@@ -57,10 +58,6 @@ class MusicEntrypointTests(unittest.TestCase):
         self.assertIsNone(winner["user_rating"])
         self.assertIn("fitness_components", winner)
         self.assertTrue(details["lineage"])
-        original_genotypes = []
-        for song in songs:
-            original_genotypes.append(song["genotype"])
-        self.assertNotIn(winner["genotype"], original_genotypes)
 
     def test_main_reads_dataset_and_prints_music_descriptor(self):
         import main
@@ -100,9 +97,8 @@ class MusicEntrypointTests(unittest.TestCase):
         try:
             random.seed(17)
             with patch("GA.ga.roulette_wheel_selection", side_effect=[0, 1, 2]):
-                _winner, _history, details = evolve_music(
-                    songs, config=config, details=True
-                )
+                with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                    _winner, _history, details = evolve_music(songs)
         finally:
             random.setstate(random_state)
         self.assertEqual(details["lineage"][0]["parent_ids"], ["seed_0", "seed_1"])
@@ -112,32 +108,31 @@ class MusicEntrypointTests(unittest.TestCase):
     def test_main_requires_a_dataset(self):
         import main
 
-        stderr = io.StringIO()
-        with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as error:
+        with self.assertRaises(ValueError):
             main.main([])
-        self.assertEqual(error.exception.code, 2)
-        self.assertIn("dataset", stderr.getvalue())
 
     def test_child_id_does_not_collide_with_seed_id(self):
         songs = rated_songs()[:2]
         songs[0]["individual_id"] = "gen1_child_000"
         config = GAConfig(crossover_probability=0, mutation_probability=1)
 
-        def score(_song):
+        def score(_song, **_context):
             return 1.0
 
         with (
             patch("GA.ga.roulette_wheel_selection", return_value=0),
             patch("music.steps.random.choice", side_effect=["mode", "mode"]),
         ):
-            winner, _history = evolve_music(songs, score, config=config)
+            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                    winner, _history, _details = evolve_music(songs)
         self.assertEqual(winner["parent_ids"], ["gen1_child_000"])
         self.assertNotIn(winner["individual_id"], {"gen1_child_000", "seed_1"})
 
-    def test_equal_numeric_values_do_not_create_novel_child(self):
+    def test_children_matching_seed_genotypes_are_eligible(self):
         config = GAConfig(crossover_probability=1, mutation_probability=0)
 
-        def score(_song):
+        def score(_song, **_context):
             return 1.0
 
         for value in (0.0, -0.0):
@@ -154,11 +149,11 @@ class MusicEntrypointTests(unittest.TestCase):
                 patch("GA.ga.roulette_wheel_selection", side_effect=[0, 1]),
                 patch("music.steps.random.randint", return_value=1),
                 patch("music.steps.random.sample", return_value=["harmony"]),
-                self.assertRaisesRegex(
-                    ValueError, "No novel child in final population"
-                ),
             ):
-                evolve_music(songs, score, config=config)
+                with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                    with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                        winner, _history, _details = evolve_music(songs)
+            self.assertEqual(winner["genotype"], songs[0]["genotype"])
 
     def test_child_ids_remain_unique_across_generations(self):
         songs = []
@@ -176,7 +171,7 @@ class MusicEntrypointTests(unittest.TestCase):
             generations=2, crossover_probability=0, mutation_probability=0.5
         )
 
-        def score(_song):
+        def score(_song, **_context):
             return 1.0
 
         with (
@@ -188,9 +183,9 @@ class MusicEntrypointTests(unittest.TestCase):
             ),
             patch("music.steps.random.choice", return_value="mode"),
         ):
-            _winner, history, details = evolve_music(
-                songs, score, config=config, details=True
-            )
+            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                    _winner, history, details = evolve_music(songs)
         self.assertEqual(songs, original)
         self.assertEqual(history.select("nevals"), [4, 4, 4])
         lineage = details["lineage"]

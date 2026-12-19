@@ -1,89 +1,68 @@
-"""Small-data preference estimator with leave-one-out diagnostics."""
+from __future__ import annotations
 
-from music.fitness.distance import musical_distance
-from music.fitness.hybrid import normalize_rating
-from music.types import MusicData
+from typing import TYPE_CHECKING
+
+from DataContraints import EXACT_MATCH_DISTANCE_THRESHOLD, INVERSE_DISTANCE_SMOOTHING, NEIGHBOR_COUNT_CANDIDATES
+from music.distance import musical_distance
+
+if TYPE_CHECKING:
+    from music.types import MusicData
+
+type RatedDistance = tuple[float, float]
 
 
-def _distance_matrix(songs: list[MusicData]) -> list[list[float]]:
+def build_distance_matrix(songs: list[MusicData]) -> list[list[float]]:
     distances = []
-    for first in songs:
+    for source_song in songs:
         row = []
-        for second in songs:
-            row.append(musical_distance(first["genotype"], second["genotype"]))
+        for target_song in songs:
+            row.append(musical_distance(source_song["genotype"], target_song["genotype"]))  # noqa: PERF401
         distances.append(row)
+
     return distances
 
 
-class PreferenceModel:
-    def __init__(self, songs: list[MusicData]) -> None:
-        if len(songs) < 2:
-            raise ValueError("At least two rated songs required")
-        self.songs = list(songs)
-        n = len(songs)
-        ratings = []
-        for song in songs:
-            ratings.append(song["user_rating"])
-        self.mean = sum(ratings) / n
-        distances = _distance_matrix(songs)
-        baseline_errors = []
-        for song in songs:
-            baseline_errors.append(
-                abs(
-                    song["user_rating"]
-                    - (self.mean * n - song["user_rating"]) / (n - 1)
-                )
-            )
-        self.diagnostics: MusicData = {
-            "baseline_mae": sum(baseline_errors) / n,
-            "knn_mae": {},
-        }
-        candidates = set()
-        for value in (3, 5, 7):
-            candidates.add(min(value, n - 1))
-        for k0 in sorted(candidates):
-            errors = []
-            for i, s in enumerate(songs):
-                pairs = []
-                for j, other in enumerate(songs):
-                    if i != j:
-                        pairs.append((distances[i][j], other["user_rating"]))
-                errors.append(abs(s["user_rating"] - self._predict(pairs, k0)))
-            self.diagnostics["knn_mae"][str(k0)] = sum(errors) / n
-        self.k = int(
-            min(self.diagnostics["knn_mae"], key=self.diagnostics["knn_mae"].get)
-        )
-        self.diagnostics["selected_k"] = self.k
-        self.diagnostics["beats_baseline"] = (
-            self.diagnostics["knn_mae"][str(self.k)] < self.diagnostics["baseline_mae"]
-        )
-        self.diagnostics["note"] = (
-            "Exploratory LOO used for k selection; not an independent test."
-        )
+def predict_from_neighbors(rated_distances: list[RatedDistance], neighbor_count: int) -> float:
+    """Average exact matches if present; otherwise weight neighbors by inverse distance."""
+    ordered_neighbors = sorted(rated_distances)
+    exact_match_ratings = []
+    for distance, rating in ordered_neighbors:
+        if distance < EXACT_MATCH_DISTANCE_THRESHOLD:
+            exact_match_ratings.append(rating)
 
-    @staticmethod
-    def _predict(pairs: list[tuple[float, float]], k: int) -> float:
-        ordered = sorted(pairs)
-        exact = []
-        for distance, rating in ordered:
-            if distance < 1e-12:
-                exact.append(rating)
-        if exact:
-            return sum(exact) / len(exact)
-        nearest = ordered[:k]
-        weights = []
-        for distance, _rating in nearest:
-            weights.append(1 / (distance + 1e-6))
-        weighted_ratings = []
-        for weight, (_distance, rating) in zip(weights, nearest, strict=True):
-            weighted_ratings.append(weight * rating)
-        return sum(weighted_ratings) / sum(weights)
+    if exact_match_ratings:
+        return sum(exact_match_ratings) / len(exact_match_ratings)
 
-    def predict(self, g: MusicData) -> float:
-        pairs = []
-        for song in self.songs:
-            pairs.append((musical_distance(g, song["genotype"]), song["user_rating"]))
-        return self._predict(pairs, self.k)
+    nearest_neighbors = ordered_neighbors[:neighbor_count]
+    weights = []
+    weighted_ratings = []
+    for distance, rating in nearest_neighbors:
+        weight = 1 / (distance + INVERSE_DISTANCE_SMOOTHING)
+        weights.append(weight)
+        weighted_ratings.append(weight * rating)
 
-    def score(self, g: MusicData) -> float:
-        return normalize_rating(self.predict(g))
+    return sum(weighted_ratings) / sum(weights)
+
+
+def calculate_neighbor_validation_errors(ratings: list[float], distances: list[list[float]]) -> dict[str, float]:
+    """Evaluate each supported neighbor count while holding out one song at a time."""
+    song_count = len(ratings)
+    candidate_counts = set()
+    for neighbor_count in NEIGHBOR_COUNT_CANDIDATES:
+        candidate_counts.add(min(neighbor_count, song_count - 1))
+
+    mean_errors = {}
+    for neighbor_count in sorted(candidate_counts):
+        errors = []
+        for held_out_index, held_out_rating in enumerate(ratings):
+            training_neighbors = []
+            for training_index, training_rating in enumerate(ratings):
+                if held_out_index != training_index:
+                    training_neighbors.append((distances[held_out_index][training_index], training_rating))
+
+            predicted_rating = predict_from_neighbors(training_neighbors, neighbor_count)
+            errors.append(abs(held_out_rating - predicted_rating))
+
+        mean_errors[str(neighbor_count)] = sum(errors) / song_count
+
+    return mean_errors

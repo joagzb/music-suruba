@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from test_genotype import seed
 
-from music.features import refresh_features
-from music.helper import validate_record
+from music.transform import refresh_features
+from music.validators import validate_record
 
 
 class DescriptorOutputTests(unittest.TestCase):

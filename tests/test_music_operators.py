@@ -5,9 +5,9 @@ from unittest.mock import Mock
 
 from test_genotype import seed
 
-from music.features import build_feature_vector_12d
-from music.helper import validate_genotype
-from music.steps import mutate_music
+from music.transform import build_feature_vector_12d
+from music.steps import apply_mutation
+from music.validators import validate_genotype
 
 
 class SelectField:
@@ -34,7 +34,7 @@ class MusicOperatorTests(unittest.TestCase):
                         genes["contour_timbre"]["timbre_profile"][field] = boundary
                     else:
                         genes["macro"]["dyn_arc"] = [boundary] * 4
-                    (result,) = mutate_music(individual, rng=SelectField(field))
+                    (result,) = apply_mutation(individual, rng=SelectField(field))
                     if field == "brightness":
                         actual = genes["contour_timbre"]["timbre_profile"][field]
                     else:
@@ -51,7 +51,7 @@ class MusicOperatorTests(unittest.TestCase):
         before = copy.deepcopy(individual)
         rng = Mock()
         with self.assertRaises(ValueError):
-            mutate_music(individual, rng=rng)
+            apply_mutation(individual, rng=rng)
         self.assertEqual(individual, before)
         self.assertEqual(rng.mock_calls, [])
 
@@ -61,7 +61,7 @@ class MusicOperatorTests(unittest.TestCase):
         for _ in range(120):
             individual = seed()
             before = copy.deepcopy(individual)
-            (result,) = mutate_music(individual, rng=rng)
+            (result,) = apply_mutation(individual, rng=rng)
             genes = result["genotype"]
             validate_genotype(genes)
             self.assertEqual(
