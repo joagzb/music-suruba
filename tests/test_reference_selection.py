@@ -9,9 +9,7 @@ class ReferenceSelectionTests(unittest.TestCase):
         self.assertEqual(top_reference_indices(ratings), [7, 8, 9, 10, 11])
 
     def test_top_quartile_includes_ties_even_below_seven(self):
-        self.assertEqual(
-            top_reference_indices([1, 2, 3, 4, 4, 4, 4, 4]), [3, 4, 5, 6, 7]
-        )
+        self.assertEqual(top_reference_indices([1, 2, 3, 4, 4, 4, 4, 4]), [3, 4, 5, 6, 7])
 
     def test_invalid_ratings_are_rejected(self):
         for values in ([], [0], [11], [True]):

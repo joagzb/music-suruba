@@ -97,9 +97,7 @@ def build_offspring_preparer(
     return prepare_offspring
 
 
-def apply_crossover(
-    left: MusicIndividual, right: MusicIndividual
-) -> tuple[MusicIndividual, MusicIndividual]:
+def apply_crossover(left: MusicIndividual, right: MusicIndividual) -> tuple[MusicIndividual, MusicIndividual]:
     parent_ids = list(dict.fromkeys(left["parent_ids"] + right["parent_ids"]))
     crossover(left, right)
     # Lineage entries share these lists, so retain their identity.

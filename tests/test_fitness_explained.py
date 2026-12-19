@@ -13,9 +13,7 @@ from music.validators import validate_record
 class FitnessExplanationTests(unittest.TestCase):
     def test_feature_vector_summarizes_genotype_and_is_validated(self):
         record = seed("first")
-        original_vector = copy.deepcopy(
-            record["phenotype_metrics"]["feature_vector_12d"]
-        )
+        original_vector = copy.deepcopy(record["phenotype_metrics"]["feature_vector_12d"])
         record["genotype"]["macro"]["bpm_q"] += 1
         with self.assertRaisesRegex(ValueError, "Stale feature vector"):
             validate_record(record, seed=True)

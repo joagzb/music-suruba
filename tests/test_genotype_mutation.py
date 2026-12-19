@@ -22,10 +22,7 @@ class GenotypeMutationTests(unittest.TestCase):
                 changed.add("tempo")
             if result["macro"]["dyn_arc"] != before["macro"]["dyn_arc"]:
                 changed.add("dynamics")
-            if (
-                result["contour_timbre"]["timbre_profile"]
-                != before["contour_timbre"]["timbre_profile"]
-            ):
+            if result["contour_timbre"]["timbre_profile"] != before["contour_timbre"]["timbre_profile"]:
                 changed.add("timbre")
         self.assertEqual(changed, {"tempo", "dynamics", "timbre"})
 

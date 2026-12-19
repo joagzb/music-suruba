@@ -25,14 +25,9 @@ class VariationStepsTests(unittest.TestCase):
         parent = Individual([1, 0, 1, 0])
         parents = [parent, parent, Individual([0, 1, 0, 1])]
         for crossover_probability, mutation_probability in ((0, 0), (1, 1), (0.6, 0.3)):
-            with self.subTest(
-                crossover_probability=crossover_probability,
-                mutation_probability=mutation_probability,
-            ):
+            with self.subTest(crossover_probability=crossover_probability, mutation_probability=mutation_probability):
                 random.seed(41)
-                expected = algorithms.varAnd(
-                    parents, toolbox, crossover_probability, mutation_probability
-                )
+                expected = algorithms.varAnd(parents, toolbox, crossover_probability, mutation_probability)
                 expected_state = random.getstate()
                 random.seed(41)
                 offspring = clone_parents(parents)

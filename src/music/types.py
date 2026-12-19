@@ -6,11 +6,7 @@ from deap import base
 
 from DataContraints import MIN_RATED_SONGS
 from music.distance import musical_distance
-from music.fitness.preference import (
-    build_distance_matrix,
-    calculate_neighbor_validation_errors,
-    predict_from_neighbors,
-)
+from music.fitness.preference import build_distance_matrix, calculate_neighbor_validation_errors, predict_from_neighbors
 
 type MusicData = dict[str, Any]
 

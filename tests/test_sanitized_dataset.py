@@ -23,12 +23,7 @@ class SanitizedDatasetTests(unittest.TestCase):
         original_bytes = DATASET.read_bytes()
         songs = load_songs_genotypes(DATASET)
         original_songs = copy.deepcopy(songs)
-        config = GAConfig(
-            generations=1,
-            elite_count=0,
-            crossover_probability=0,
-            mutation_probability=1,
-        )
+        config = GAConfig(generations=1, elite_count=0, crossover_probability=0, mutation_probability=1)
         random_state = random.getstate()
         numpy_state = np.random.get_state()
         try:
@@ -46,9 +41,7 @@ class SanitizedDatasetTests(unittest.TestCase):
         self.assertGreater(winner["generation"], 0)
         self.assertIsNone(winner["user_rating"])
         self.assertTrue(winner["parent_ids"])
-        self.assertEqual(
-            set(winner["fitness_components"]), {"preference", "rules", "imitation"}
-        )
+        self.assertEqual(set(winner["fitness_components"]), {"preference", "rules", "imitation"})
         validate_record(winner)
 
     def test_listener_rating_changes_preference_for_a_matching_genotype(self):
@@ -74,6 +67,5 @@ class SanitizedDatasetTests(unittest.TestCase):
         self.assertEqual(low_candidate["predicted_rating"], 1)
         self.assertEqual(high_candidate["predicted_rating"], 9)
         self.assertGreater(
-            high_candidate["fitness_components"]["preference"],
-            low_candidate["fitness_components"]["preference"],
+            high_candidate["fitness_components"]["preference"], low_candidate["fitness_components"]["preference"]
         )

@@ -5,8 +5,8 @@ from unittest.mock import Mock
 
 from test_genotype import seed
 
-from music.transform import build_feature_vector_12d
 from music.steps import apply_mutation
+from music.transform import build_feature_vector_12d
 from music.validators import validate_genotype
 
 
@@ -64,10 +64,7 @@ class MusicOperatorTests(unittest.TestCase):
             (result,) = apply_mutation(individual, rng=rng)
             genes = result["genotype"]
             validate_genotype(genes)
-            self.assertEqual(
-                result["phenotype_metrics"]["feature_vector_12d"],
-                build_feature_vector_12d(genes),
-            )
+            self.assertEqual(result["phenotype_metrics"]["feature_vector_12d"], build_feature_vector_12d(genes))
             for name in ("macro", "harmony", "rhythm", "contour_timbre"):
                 if genes[name] != before["genotype"][name]:
                     changed.add(name)

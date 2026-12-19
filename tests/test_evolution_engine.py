@@ -20,17 +20,11 @@ class EvolutionEngineTests(unittest.TestCase):
         def mutate(individual):
             return (individual,)
 
-        return {
-            "fitness_function": evaluate,
-            "crossover": tools.cxOnePoint,
-            "mutation": mutate,
-        }
+        return {"fitness_function": evaluate, "crossover": tools.cxOnePoint, "mutation": mutate}
 
     def test_evaluates_initial_population_without_generations(self):
         population = [creator.TestIndividual([1, 0]), creator.TestIndividual([1, 1])]
-        result, history = evolve(
-            population, **self.operators(), config=GAConfig(generations=0)
-        )
+        result, history = evolve(population, **self.operators(), config=GAConfig(generations=0))
         fitness_values = []
         for individual in result:
             fitness_values.append(individual.fitness.values)
@@ -64,11 +58,7 @@ class EvolutionEngineTests(unittest.TestCase):
 
     def test_elitism_keeps_best_when_selection_chooses_worse(self):
         population = [creator.TestIndividual([0, 0]), creator.TestIndividual([1, 1])]
-        result, history = evolve(
-            population,
-            **self.operators(),
-            config=GAConfig(generations=2, elite_count=1),
-        )
+        result, history = evolve(population, **self.operators(), config=GAConfig(generations=2, elite_count=1))
         self.assertEqual(len(result), 2)
         scores = []
         for individual in result:
@@ -78,11 +68,7 @@ class EvolutionEngineTests(unittest.TestCase):
 
     def test_invalid_configuration_is_rejected(self):
         population = [creator.TestIndividual([0, 0])]
-        for kwargs in (
-            {"generations": -1},
-            {"elite_count": 2},
-            {"crossover_probability": 1.1},
-        ):
+        for kwargs in ({"generations": -1}, {"elite_count": 2}, {"crossover_probability": 1.1}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 evolve(population, **self.operators(), config=GAConfig(**kwargs))
 
@@ -95,9 +81,7 @@ class EvolutionEngineTests(unittest.TestCase):
             return (individual,)
 
         operators["mutation"] = mutate
-        result, history = evolve(
-            population, **operators, config=GAConfig(mutation_probability=1.0)
-        )
+        result, history = evolve(population, **operators, config=GAConfig(mutation_probability=1.0))
         self.assertEqual(list(result[0]), [1, 0])
         self.assertEqual(result[0].fitness.values, (1.0,))
         self.assertEqual(list(population[0]), [0, 0])

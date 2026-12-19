@@ -5,8 +5,8 @@ from unittest.mock import patch
 from test_genotype import seed
 
 from config.ga_config import GAConfig
-from music.transform import refresh_features
 from music.musicGA import evolve_music
+from music.transform import refresh_features
 
 
 class MusicAdapterRegressions(unittest.TestCase):

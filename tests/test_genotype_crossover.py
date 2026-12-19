@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 from test_genotype import seed
 
-from music.transform import build_feature_vector_12d, refresh_features
 from music.steps import crossover
+from music.transform import build_feature_vector_12d, refresh_features
 from music.validators import validate_genotype
 
 
@@ -21,19 +21,14 @@ class GenotypeCrossoverTests(unittest.TestCase):
         child, sibling = crossover(left, right, rng=rng)
         self.assertIs(child, left)
         self.assertIs(sibling, right)
-        self.assertEqual(
-            child["genotype"]["harmony"], before_right["genotype"]["harmony"]
-        )
-        self.assertEqual(
-            sibling["genotype"]["harmony"], before_left["genotype"]["harmony"]
-        )
+        self.assertEqual(child["genotype"]["harmony"], before_right["genotype"]["harmony"])
+        self.assertEqual(sibling["genotype"]["harmony"], before_left["genotype"]["harmony"])
         for name in ("macro", "rhythm", "contour_timbre"):
             self.assertEqual(child["genotype"][name], before_left["genotype"][name])
             self.assertEqual(sibling["genotype"][name], before_right["genotype"][name])
         for record in (child, sibling):
             self.assertEqual(
-                record["phenotype_metrics"]["feature_vector_12d"],
-                build_feature_vector_12d(record["genotype"]),
+                record["phenotype_metrics"]["feature_vector_12d"], build_feature_vector_12d(record["genotype"])
             )
 
     def test_macro_swap_repairs_coupled_grids(self):

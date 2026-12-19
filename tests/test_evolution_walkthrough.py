@@ -21,12 +21,7 @@ class EvolutionWalkthroughTests(unittest.TestCase):
     def test_named_evolution_steps_are_importable(self):
         from GA.fitness import evaluate_fitness
         from GA.helpers import roulette_wheel_selection
-        from GA.steps import (
-            apply_crossover,
-            apply_mutation,
-            clone_parents,
-            replace_population,
-        )
+        from GA.steps import apply_crossover, apply_mutation, clone_parents, replace_population
 
         for step in (
             evaluate_fitness,
@@ -64,23 +59,11 @@ class EvolutionWalkthroughTests(unittest.TestCase):
                 fitness_function=evaluate,
                 crossover=crossover,
                 mutation=mutation,
-                config=GAConfig(
-                    generations=1, crossover_probability=1, mutation_probability=1
-                ),
+                config=GAConfig(generations=1, crossover_probability=1, mutation_probability=1),
             )
         self.assertEqual(
             events,
-            [
-                "evaluate",
-                "evaluate",
-                "select",
-                "select",
-                "crossover",
-                "mutation",
-                "mutation",
-                "evaluate",
-                "evaluate",
-            ],
+            ["evaluate", "evaluate", "select", "select", "crossover", "mutation", "mutation", "evaluate", "evaluate"],
         )
         self.assertEqual(history.select("nevals"), [2, 2])
         result_values = []

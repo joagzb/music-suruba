@@ -17,9 +17,9 @@ class MusicEvolutionTests(unittest.TestCase):
         with (
             patch("music.musicGA.apply_mutation", wraps=apply_mutation) as mutate,
             patch("music.steps.random.choice", return_value="mode"),
+            patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config),
         ):
-            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
-                winner, history, _details = evolve_music(songs)
+            winner, history, _details = evolve_music(songs)
         self.assertEqual(mutate.call_count, 2)
         self.assertEqual(history.select("nevals"), [2, 2])
         self.assertEqual(winner["generation"], 1)

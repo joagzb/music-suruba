@@ -27,9 +27,7 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-m", "main", "songs.json", "--unknown-option"],
             cwd=root,
-            env=dict(
-                os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"
-            ),
+            env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
             capture_output=True,
             text=True,
             check=False,
@@ -43,9 +41,7 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-m", "main", "--help"],
             cwd=root,
-            env=dict(
-                os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"
-            ),
+            env=dict(os.environ, PYTHONPATH=str(root / "src"), PYTHONDONTWRITEBYTECODE="1"),
             capture_output=True,
             text=True,
             check=False,
@@ -82,9 +78,7 @@ class EvolutionWalkthroughRegressionTests(unittest.TestCase):
                 fitness_function=evaluate,
                 crossover=crossover,
                 mutation=mutation,
-                config=GAConfig(
-                    elite_count=1, crossover_probability=0, mutation_probability=0
-                ),
+                config=GAConfig(elite_count=1, crossover_probability=0, mutation_probability=0),
             )
         self.assertEqual(evaluated, [2, 3])
         self.assertEqual(selected, [[20, 2, 3], [20, 2, 3]])

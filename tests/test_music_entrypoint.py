@@ -13,8 +13,8 @@ from deap import base
 
 from config.ga_config import GAConfig
 from GA.ga import evolve
-from music.transform import refresh_features
 from music.musicGA import evolve_music
+from music.transform import refresh_features
 
 
 def rated_songs():
@@ -35,12 +35,7 @@ class MusicEntrypointTests(unittest.TestCase):
     def test_music_evolution_returns_scored_final_child_with_provenance(self):
         songs = rated_songs()
         original = copy.deepcopy(songs)
-        config = GAConfig(
-            generations=1,
-            elite_count=0,
-            crossover_probability=0,
-            mutation_probability=1,
-        )
+        config = GAConfig(generations=1, elite_count=0, crossover_probability=0, mutation_probability=1)
         random_state = random.getstate()
         numpy_state = np.random.get_state()
         try:
@@ -87,12 +82,7 @@ class MusicEntrypointTests(unittest.TestCase):
         for index, song in enumerate(songs):
             song["genotype"]["harmony"]["harmonic_complexity"] = index / 4
             refresh_features(song)
-        config = GAConfig(
-            generations=1,
-            elite_count=0,
-            crossover_probability=1,
-            mutation_probability=1,
-        )
+        config = GAConfig(generations=1, elite_count=0, crossover_probability=1, mutation_probability=1)
         random_state = random.getstate()
         try:
             random.seed(17)
@@ -157,35 +147,24 @@ class MusicEntrypointTests(unittest.TestCase):
 
     def test_child_ids_remain_unique_across_generations(self):
         songs = []
-        for identifier in (
-            "gen1_child_000",
-            "gen1_child_000_1",
-            "gen2_child_000",
-            "gen2_child_000_1",
-        ):
+        for identifier in ("gen1_child_000", "gen1_child_000_1", "gen2_child_000", "gen2_child_000_1"):
             song = copy.deepcopy(rated_songs()[0])
             song["individual_id"] = identifier
             songs.append(song)
         original = copy.deepcopy(songs)
-        config = GAConfig(
-            generations=2, crossover_probability=0, mutation_probability=0.5
-        )
+        config = GAConfig(generations=2, crossover_probability=0, mutation_probability=0.5)
 
         def score(_song, **_context):
             return 1.0
 
         with (
-            patch(
-                "GA.ga.roulette_wheel_selection", side_effect=[0, 0, 0, 0, 0, 1, 2, 3]
-            ),
-            patch(
-                "GA.steps.random.random", side_effect=[0.9] * 2 + [0.0] * 4 + [0.9] * 6
-            ),
+            patch("GA.ga.roulette_wheel_selection", side_effect=[0, 0, 0, 0, 0, 1, 2, 3]),
+            patch("GA.steps.random.random", side_effect=[0.9] * 2 + [0.0] * 4 + [0.9] * 6),
             patch("music.steps.random.choice", return_value="mode"),
+            patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config),
         ):
-            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
-                with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
-                    _winner, history, details = evolve_music(songs)
+            with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                _winner, history, details = evolve_music(songs)
         self.assertEqual(songs, original)
         self.assertEqual(history.select("nevals"), [4, 4, 4])
         lineage = details["lineage"]
@@ -243,11 +222,7 @@ class MusicEntrypointTests(unittest.TestCase):
 
         config = GAConfig(crossover_probability=0, mutation_probability=0)
         plain, plain_history = evolve(
-            [parent],
-            fitness_function=score,
-            crossover=crossover,
-            mutation=mutation,
-            config=config,
+            [parent], fitness_function=score, crossover=crossover, mutation=mutation, config=config
         )
         prepared, prepared_history = evolve(
             [parent],

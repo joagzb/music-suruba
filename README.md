@@ -16,9 +16,7 @@ PYTHONPATH=src python -m unittest discover -s tests
 
 In PowerShell, activate with `.venv\Scripts\Activate.ps1`, then set `$env:PYTHONPATH = 'src'` before running the Python commands.
 
-Try the bundled `data/songs_genotypes.json` or pass your own dataset path. The file must contain a JSON array with at least two valid, uniquely identified rated song records. `data/example.json` illustrates one record, but is not a valid dataset by itself and its feature vector needs recalculation.
-
-The 12-dimensional feature vector and normalized loudness are validated as input metadata; they are not independently weighted in fitness. The program does not modify the input file.
+Try the bundled `data/songs_genotypes.json` or pass your own dataset path. The file must contain a JSON array with at least two valid, uniquely identified rated song records. `data/example.json` illustrates one record.
 
 ## Learn more
 
