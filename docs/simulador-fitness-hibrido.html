@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Suruba · Preferencias y evaluación híbrida</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4ef;--paper:#fffefa;--ink:#20252b;--sub:#59636a;--line:#dedfd8;--a:#166d91;--b:#a34b22;--c:#6c608d;--green:#387b61;--track:#e9e8e0}
+@media(prefers-color-scheme:dark){:root{--bg:#161b20;--paper:#20282e;--ink:#ebeff2;--sub:#b8c2c8;--line:#3b484f;--a:#62b9e0;--b:#f6a981;--c:#b5a4dd;--green:#8ed2af;--track:#344149}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:40px 24px 64px}header{margin-bottom:28px}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:1.5rem;line-height:1.2;margin:0 0 12px;letter-spacing:-.02em}p{margin:8px 0;color:var(--sub)}.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.12em;color:var(--a);text-transform:uppercase;margin-bottom:12px}section{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:20px;padding:24px}.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--sub);font-size:.9rem;margin:20px 0}.steps span{background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:8px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}label{display:block;font-weight:650}output{font-variant-numeric:tabular-nums;font-weight:700}input[type=range]{width:100%;accent-color:var(--a);margin:10px 0}button{font:inherit;font-weight:650;background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.secondary{background:var(--paper);border:1px solid var(--line);color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}.bars{display:grid;gap:12px;margin:18px 0}.barrow{display:grid;grid-template-columns:110px 1fr 78px;align-items:center;gap:10px;font-size:.94rem}.track{background:var(--track);height:20px;border-radius:5px;overflow:hidden}.fill{height:100%;border-radius:5px;transition:width .2s ease}.a{background:var(--a)}.b{background:var(--b)}.c{background:var(--c)}.green{background:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}.result{padding:12px 16px;border-left:4px solid var(--a);margin:18px 0 0;background:var(--bg);font-weight:650;min-height:50px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:.9rem}.swatch{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:5px}.tablewrap{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:580px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--sub)}td{font-size:.95rem}.gene{display:block;border-radius:6px;padding:8px 10px;color:var(--ink);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 10%,var(--paper))}.from-b{border-left-color:var(--b);background:color-mix(in srgb,var(--b) 10%,var(--paper))}.checkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.checkgrid label{font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px;border-radius:8px}.checkgrid input{width:18px;height:18px;accent-color:var(--a)}.score{font-size:clamp(2.5rem,6vw,4rem);font-weight:750;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stack{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--track);margin-top:16px}.stack div{transition:width .2s ease}.small{font-size:.88rem;color:var(--sub)}footer{margin-top:24px;color:var(--sub);font-size:.9rem}@media(max-width:620px){main{padding:24px 12px}section{padding:18px}.controls{grid-template-columns:1fr;gap:8px}.barrow{grid-template-columns:80px 1fr 65px;gap:6px}.checkgrid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.distance-list{display:grid;gap:12px;margin:20px 0}
+.distance-row{display:grid;grid-template-columns:120px 1fr 95px;gap:14px;align-items:center}
+.distance-row label{font-weight:600}.distance-row input{margin:0}
+.distance-value{text-align:right;font-variant-numeric:tabular-nums}
+.kcontrol{margin:18px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:7px 16px;border-radius:7px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.kpi{border-top:2px solid var(--line);padding:10px 0}
+.kpi output{font-size:2rem;line-height:1.2;display:block;margin-top:6px;font-weight:750;letter-spacing:-.03em}
+.tag{font-size:.85rem;color:var(--sub)}
+table{min-width:520px}
+.active-neighbor{background:color-mix(in srgb,var(--a) 8%,var(--paper))}
+@media(max-width:620px){.distance-row{grid-template-columns:90px 1fr 60px;gap:7px}.kpis{grid-template-columns:1fr;gap:4px} .kpi output{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Music Suruba · Arquitectura híbrida</div><h1>Del descriptor al fitness</h1><p>Explorá cómo los vecinos y los favoritos influyen en la evaluación de un candidato. Las cuatro semillas y las distancias son hipotéticas.</p></header>
+<div class="steps" aria-label="Flujo de evaluación"><span>Distancia musical</span> → <span>Vecinos y favoritos</span> → <span>Fitness híbrido</span></div>
+<section>
+<h2>1. Distancias y vecinos</h2>
+<p>Acercá o alejá cada semilla del descriptor candidato y elegí cuántos vecinos utilizar. Una distancia de cero representa coincidencia; uno representa máxima distancia en el ejemplo.</p>
+<div class="distance-list">
+<div class="distance-row"><label for="da">A · 9/10</label><input id="da" type="range" min="0" max="1" step=".05" value=".10"><output class="distance-value" id="va">0,10</output></div>
+<div class="distance-row"><label for="db">B · 7/10</label><input id="db" type="range" min="0" max="1" step=".05" value=".40"><output class="distance-value" id="vb">0,40</output></div>
+<div class="distance-row"><label for="dc">C · 5/10</label><input id="dc" type="range" min="0" max="1" step=".05" value=".75"><output class="distance-value" id="vc">0,75</output></div>
+<div class="distance-row"><label for="dd">D · 3/10</label><input id="dd" type="range" min="0" max="1" step=".05" value=".90"><output class="distance-value" id="vd">0,90</output></div>
+</div>
+<div class="kcontrol"><label for="k">Cantidad de vecinos (k)</label><select id="k"><option>1</option><option>2</option><option selected>3</option><option>4</option></select><button class="secondary" id="reset">Restablecer ejemplo</button></div>
+<div class="legend"><span><i class="swatch a"></i>Vecino seleccionado</span><span>★ Referencia favorita (≥ 7/10 o cuarto superior)</span></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Semilla</th><th>Calificación real</th><th>Distancia</th><th>Influencia</th><th>Rol</th></tr></thead>
+<tbody id="neighbors"></tbody>
+</table></div>
+<div class="result" id="neighborresult" aria-live="polite"></div>
+<p class="small">Demostración: pesos proporcionales a 1/distancia entre los k vecinos elegidos. Si hay vecinos de distancia cero, se promedian solamente los vecinos de distancia cero. La fórmula de este ejemplo no pretende reproducir la implementación exacta de Python.</p>
+</section>
+<section>
+<h2>2. Referencia favorita más cercana</h2>
+<p>La imitación considera las semillas favoritas, independientemente de cuáles se seleccionaron como vecinos. En este ejemplo son A y B.</p>
+<div class="bars">
+<div class="barrow"><strong>A · 9/10</strong><div class="track"><div class="fill a" id="refa"></div></div><output id="sa"></output></div>
+<div class="barrow"><strong>B · 7/10</strong><div class="track"><div class="fill b" id="refb"></div></div><output id="sb"></output></div>
+</div>
+<div class="result" id="refresult" aria-live="polite"></div>
+<p class="small">Las barras representan similitud (1 − distancia). La mayor similitud determina el componente de imitación.</p>
+</section>
+<section>
+<h2>3. Resultado: fitness híbrido</h2><p>El candidato se considera estructuralmente válido, tal como exige el motor antes de evaluar el descriptor.</p>
+<div class="kpis">
+<div class="kpi"><span class="tag">Calificación predicha / 10</span><output id="rating">—</output></div>
+<div class="kpi"><span class="tag">Similitud con favorito / 1</span><output id="imit">—</output></div>
+<div class="kpi"><span class="tag">Fitness total / 1</span><output id="fitness" aria-live="polite">—</output></div>
+</div>
+<div class="stack" aria-label="Aportes al fitness"><div class="a" id="prefseg"></div><div class="green" id="validseg" style="width:10%"></div><div class="c" id="imitseg"></div></div>
+<div class="bars">
+<div class="barrow"><span>Preferencia</span><div class="track"><div class="fill a" id="prefbar"></div></div><output id="prefvalue"></output></div>
+<div class="barrow"><span>Validez</span><div class="track"><div class="fill green" style="width:10%"></div></div><output>0,100</output></div>
+<div class="barrow"><span>Imitación</span><div class="track"><div class="fill c" id="imitbar"></div></div><output id="imitvalue"></output></div>
+</div>
+<p class="small">Fitness = 0,70 × preferencia normalizada + 0,10 × validez + 0,20 × imitación. La calificación predicha no es una valoración real del usuario.</p>
+</section>
+<section>
+<h2>4. Evaluación exploratoria real del prototipo</h2>
+<p>MAE sobre 74 canciones semilla. Menor error es mejor.</p>
+<div class="bars">
+<div class="barrow"><span>Media</span><div class="track"><div class="fill green" style="width:68%"></div></div><output>1,70</output></div>
+<div class="barrow"><span>Vecinos</span><div class="track"><div class="fill a" style="width:72.8%"></div></div><output>1,82</output></div>
+</div>
+<p class="small">Escala de 0 a 2,5 puntos de error. La media de las demás calificaciones obtuvo un error 0,12 puntos menor. Se utilizó la misma evaluación para elegir k, por lo que no es una prueba independiente.</p>
+</section>
+<footer>Los valores de las secciones 1 a 3 son didácticos. La sección 4 reproduce los errores descritos en la documentación del proyecto.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const seeds=[{id:'a',rating:9,ref:true,initial:.1},{id:'b',rating:7,ref:true,initial:.4},{id:'c',rating:5,ref:false,initial:.75},{id:'d',rating:3,ref:false,initial:.9}];
+function estimate(rows,k){
+ const sorted=rows.map(x=>({...x,weight:0,selected:false})).sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));
+ const nearest=sorted.slice(0,k);
+ const zeros=nearest.filter(x=>x.distance===0);
+ const influences=nearest.map(x=>zeros.length?(x.distance===0?1:0):1/x.distance);
+ const sum=influences.reduce((a,b)=>a+b,0);
+ nearest.forEach((x,i)=>{x.selected=true;x.weight=influences[i]/sum;});
+ const rating=nearest.reduce((s,x)=>s+x.rating*x.weight,0);
+ const refs=sorted.filter(x=>x.ref);
+ const nearestRef=refs[0];
+ const imitation=1-nearestRef.distance;
+ const preference=(rating-1)/9;
+ const fitness=.7*preference+.1+.2*imitation;
+ return {sorted,nearest,nearestRef,rating,imitation,preference,fitness};
+}
+function render(){
+ const rows=seeds.map(x=>({...x,distance:Number($('d'+x.id).value)}));
+ rows.forEach(x=>{$('v'+x.id).textContent=fmt(x.distance)});
+ const model=estimate(rows,Number($('k').value));
+ $('neighbors').replaceChildren();
+ for(const x of model.sorted){
+   const tr=document.createElement('tr');if(x.selected)tr.className='active-neighbor';
+   const values=[x.id.toUpperCase(),x.rating+'/10',fmt(x.distance),fmt(x.weight*100,1)+'%',(x.selected?'Vecino':'No seleccionado')+(x.ref?' · ★ Favorita':'')];
+   values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+   $('neighbors').append(tr);
+ }
+ $('neighborresult').textContent='Predicción: '+fmt(model.rating,2)+'/10 · vecinos seleccionados: '+model.nearest.map(x=>x.id.toUpperCase()).join(', ');
+ ['a','b'].forEach(id=>{const d=1-rows.find(x=>x.id===id).distance;$('s'+id).textContent=fmt(d);$('ref'+id).style.width=(d*100)+'%'});
+ const closest=model.sorted.filter(x=>x.ref && x.distance===model.nearestRef.distance);
+ $('refresult').textContent='Referencia(s) más cercana(s): '+closest.map(x=>x.id.toUpperCase()).join(', ')+' · imitación: '+fmt(model.imitation);
+ $('rating').textContent=fmt(model.rating);$('imit').textContent=fmt(model.imitation);$('fitness').textContent=fmt(model.fitness,3);
+ const p=.7*model.preference,i=.2*model.imitation;
+ $('prefvalue').textContent=fmt(p,3);$('imitvalue').textContent=fmt(i,3);
+ $('prefseg').style.width=100*p+'%';$('imitseg').style.width=100*i+'%';
+ $('prefbar').style.width=100*p+'%';$('imitbar').style.width=100*i+'%';
+}
+seeds.forEach(x=>$('d'+x.id).addEventListener('input',render));
+$('k').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{seeds.forEach(x=>{$('d'+x.id).value=x.initial});$('k').value='3';render()});
+render();
+</script>
+</body>
+</html>

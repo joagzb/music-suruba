@@ -1,46 +1,21 @@
 import unittest
 from pathlib import Path
 
+from test_genotype import genotype
+
 import DataContraints
-from music.helper import validate_genotype
+from music.validators import validate_genotype
 
 
 class SharedConstraintContractTests(unittest.TestCase):
-    def test_exact_filename_continuous_bias_and_no_fixed_variance_cap(self):
+    def test_exact_filename_and_continuous_bias(self):
         self.assertEqual(Path(DataContraints.__file__).name, "DataContraints.py")
-        genotype = {
-            "block_a": {
-                "pitch_class": 0,
-                "mode": 1,
-                "bpm_q": 65,
-                "form_pattern": "AABA",
-                "register_band": "M",
-                "dyn_arc": [80],
-            },
-            "block_b": {
-                "bars": [{"degree": "I", "quality": "M", "ext": "none"}],
-                "cadence_type": "authentic_V_I_or_V_i",
-            },
-            "block_c": {
-                "n_grid": 8,
-                "k_mel": 2,
-                "k_bass": 7,
-                "rot_mel": 0,
-                "rot_bass": 7,
-            },
-            "block_d": {
-                "contour_vector": [[0]],
-                "interval_var_target": 250,
-                "chord_tone_bias": 0.537,
-                "timbre_patch": 0,
-            },
-        }
-        validate_genotype(genotype)
-        genotype["block_d"]["interval_var_target"] = -0.01
-        with self.assertRaisesRegex(
-            ValueError, "^interval_var_target must be nonnegative$"
-        ):
-            validate_genotype(genotype)
+        value = genotype()
+        value["contour_timbre"]["chord_tone_bias"] = 0.537
+        validate_genotype(value)
+        value["contour_timbre"]["chord_tone_bias"] = 0.49
+        with self.assertRaises(ValueError):
+            validate_genotype(value)
 
     def test_remaining_explicit_ranges_are_shared(self):
         expected = {

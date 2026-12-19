@@ -1,0 +1,5108 @@
+[
+  {
+    "individual_id": "gen0_track_01",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Oncemil",
+      "artist": "Abel Pintos"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 144,
+        "time_signature": "4/4",
+        "form_pattern": "AABA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 10,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 4,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.6,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.35,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.79,
+        0.85,
+        0.8,
+        0.625,
+        0.25,
+        0.45,
+        0.4,
+        0.55,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_02",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "La Noche Sin Ti",
+      "artist": "Ahyre"
+    },
+    "user_rating": 9,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 1,
+        "bpm_q": 83,
+        "time_signature": "3/4",
+        "form_pattern": "AABA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.7,
+          0.7,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 3,
+          "n": 12,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 3,
+          "n": 12,
+          "rot": 2
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.75,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.3,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        1.0,
+        0.18,
+        0.8375,
+        0.8,
+        0.25,
+        0.25,
+        0.45,
+        0.75,
+        0.45,
+        0.3,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_03",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Cae el Sol",
+      "artist": "Airbag"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AABA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          0.95,
+          0.95,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.75
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.65,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.3,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        1.0,
+        0.58,
+        0.95,
+        0.75,
+        0.9375,
+        0.9375,
+        0.5,
+        0.7,
+        0.4,
+        0.3,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_04",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Por Mil Noches",
+      "artist": "Airbag"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 1,
+        "bpm_q": 112,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.85,
+          0.95,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 2,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.3,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        1.0,
+        0.47,
+        0.9375,
+        0.85,
+        0.5,
+        0.125,
+        0.45,
+        0.55,
+        0.4,
+        0.3,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_05",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Do I Wanna Know?",
+      "artist": "Arctic Monkeys"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 0,
+        "bpm_q": 86,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.9,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 3
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.35,
+          "attack": 0.3,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        0.0,
+        0.21,
+        0.9375,
+        0.9,
+        0.9375,
+        0.75,
+        0.45,
+        0.55,
+        0.35,
+        0.3,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_06",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Levels",
+      "artist": "Avicii"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 8,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.7,
+          1.0,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 2,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.65,
+          "attack": 0.3,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.6667,
+        0.0,
+        0.64,
+        0.9,
+        0.95,
+        0.125,
+        0.6875,
+        0.5,
+        0.45,
+        0.65,
+        0.3,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_07",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Wake Me Up",
+      "artist": "Avicii"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.65,
+          0.65,
+          0.7,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 10
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.6,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.3,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.58,
+        0.75,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.6,
+        0.55,
+        0.3,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_08",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "El Colmo",
+      "artist": "Babasónicos"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 0,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AABB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.8,
+          0.8,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "bass_euclidean": {
+          "k": 9,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.3,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        0.0,
+        0.58,
+        0.875,
+        0.9,
+        0.9375,
+        0.5625,
+        0.55,
+        0.45,
+        0.55,
+        0.3,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_09",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Microdancing",
+      "artist": "Babasónicos"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.7,
+          0.85,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 4
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 8
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        1.0,
+        0.58,
+        0.8875,
+        0.85,
+        0.875,
+        0.9375,
+        0.5,
+        0.45,
+        0.45,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_10",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Risa",
+      "artist": "Babasónicos"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 1,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.9,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 5,
+          "n": 16,
+          "rot": 7
+        },
+        "bass_euclidean": {
+          "k": 4,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.35,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.25,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        1.0,
+        0.64,
+        0.95,
+        0.85,
+        0.3125,
+        0.25,
+        0.35,
+        0.45,
+        0.45,
+        0.25,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_11",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "All the Small Things",
+      "artist": "Blink-182"
+    },
+    "user_rating": 4,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 76,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.9,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.3,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.11,
+        0.9875,
+        0.9,
+        0.875,
+        0.9375,
+        0.5,
+        0.9,
+        0.55,
+        0.3,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_12",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Creo",
+      "artist": "Callejeros"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 1,
+        "bpm_q": 96,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.85,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.25,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        1.0,
+        0.31,
+        0.95,
+        0.9,
+        0.9375,
+        0.9375,
+        0.45,
+        0.65,
+        0.55,
+        0.25,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_13",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Amor Salvaje",
+      "artist": "Chaqueño Palavecino"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.8,
+          0.85,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 7
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.45,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.58,
+        0.9,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.65,
+        0.45,
+        0.45,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_14",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "La Ley y la Trampa",
+      "artist": "Chaqueño Palavecino"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 117,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.85,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 10,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.75,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.45,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.52,
+        0.9125,
+        0.9,
+        0.875,
+        0.625,
+        0.5,
+        0.75,
+        0.45,
+        0.45,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_15",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Rezo por Vos",
+      "artist": "Charly García"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.55,
+          0.65,
+          0.75,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 12
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.2,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.58,
+        0.7375,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.4,
+        0.5,
+        0.2,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_16",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Viva La Vida",
+      "artist": "Coldplay"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 8,
+        "mode": 1,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.9,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.3,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.6667,
+        1.0,
+        0.71,
+        0.9375,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.4,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_17",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Yellow",
+      "artist": "Coldplay"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 1,
+        "bpm_q": 86,
+        "time_signature": "4/4",
+        "form_pattern": "ABCA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          1.0,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.2,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        1.0,
+        0.21,
+        0.975,
+        0.9,
+        0.875,
+        0.9375,
+        0.5,
+        0.45,
+        0.55,
+        0.2,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_18",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Azul",
+      "artist": "Cristian Castro"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 1,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AABA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          1.0,
+          0.8,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 15
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.25,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        1.0,
+        0.64,
+        0.9125,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.55,
+        0.25,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_19",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Zamba para Olvidar",
+      "artist": "Daniel Toro"
+    },
+    "user_rating": 2,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 0,
+        "bpm_q": 112,
+        "time_signature": "4/4",
+        "form_pattern": "AABB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.85,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 4
+        },
+        "bass_euclidean": {
+          "k": 3,
+          "n": 16,
+          "rot": 3
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.3,
+          "attack": 0.35,
+          "roughness": 0.2
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        0.0,
+        0.47,
+        0.925,
+        0.85,
+        0.875,
+        0.1875,
+        0.55,
+        0.5,
+        0.3,
+        0.35,
+        0.2
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_20",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Memories",
+      "artist": "David Guetta"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 10,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          1.0,
+          0.65,
+          0.65
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.3,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.8333,
+        0.0,
+        0.64,
+        0.825,
+        0.95,
+        0.875,
+        0.75,
+        0.55,
+        0.5,
+        0.6,
+        0.3,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_21",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Higher Place",
+      "artist": "Dimitri Vegas & Like Mike"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 1,
+        "bpm_q": 126,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          1.0,
+          0.7,
+          0.65
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 4,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.4,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.35,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        1.0,
+        0.61,
+        0.8375,
+        0.9,
+        0.875,
+        0.25,
+        0.4,
+        0.4,
+        0.35,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_22",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Dança Kuduro",
+      "artist": "Don Omar"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 103,
+        "time_signature": "3/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          1.0,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 8
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 6
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.65,
+          "attack": 0.35,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.38,
+        0.975,
+        0.95,
+        0.9167,
+        0.9167,
+        0.5,
+        0.7,
+        0.65,
+        0.35,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_23",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Diva Virtual",
+      "artist": "Don Omar"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 1,
+        "mode": 1,
+        "bpm_q": 112,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.95,
+          1.0,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.35,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0833,
+        1.0,
+        0.47,
+        0.975,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.55,
+        0.6,
+        0.35,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_24",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Ocean Drive",
+      "artist": "Duke Dumont"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 1,
+        "mode": 1,
+        "bpm_q": 117,
+        "time_signature": "4/4",
+        "form_pattern": "ABAB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.8,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.35,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0833,
+        1.0,
+        0.52,
+        0.9375,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.55,
+        0.35,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_25",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Ordinary World",
+      "artist": "Duran Duran"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 1,
+        "mode": 0,
+        "bpm_q": 144,
+        "time_signature": "4/4",
+        "form_pattern": "ABCC",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          0.95,
+          0.95,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 12
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.3,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.25,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0833,
+        0.0,
+        0.79,
+        0.95,
+        0.85,
+        0.9375,
+        0.9375,
+        0.5,
+        0.3,
+        0.55,
+        0.25,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_26",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Túnel de la Vida",
+      "artist": "El Plan de la Mariposa"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 0,
+        "bpm_q": 103,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          0.95,
+          0.85,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 15
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.25,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        0.0,
+        0.38,
+        0.925,
+        0.8,
+        0.9375,
+        0.9375,
+        0.45,
+        0.4,
+        0.4,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_27",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Bring Me to Life",
+      "artist": "Evanescence"
+    },
+    "user_rating": 9,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 0,
+        "bpm_q": 96,
+        "time_signature": "3/4",
+        "form_pattern": "ABBB",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.6,
+          0.7,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 2
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 8
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.6,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.25,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        0.0,
+        0.31,
+        0.8125,
+        0.9,
+        0.9167,
+        0.9167,
+        0.5,
+        0.6,
+        0.5,
+        0.25,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_28",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Everlong",
+      "artist": "Foo Fighters"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 0,
+        "bpm_q": 78,
+        "time_signature": "3/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.95,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 7
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 9
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.75,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.2,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        0.0,
+        0.13,
+        0.9125,
+        0.9,
+        0.9167,
+        0.9167,
+        0.55,
+        0.75,
+        0.45,
+        0.2,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_29",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Learn to Fly",
+      "artist": "Foo Fighters"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 1,
+        "bpm_q": 92,
+        "time_signature": "3/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 5
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.6,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.25,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        1.0,
+        0.27,
+        0.95,
+        0.9,
+        0.9167,
+        0.9167,
+        0.5,
+        0.6,
+        0.5,
+        0.25,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_30",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Feel Good Inc.",
+      "artist": "Gorillaz"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 3,
+        "mode": 1,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          0.95,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.55,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.25,
+        1.0,
+        0.71,
+        0.9625,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.55,
+        0.5,
+        0.55,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_31",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Humility",
+      "artist": "Gorillaz"
+    },
+    "user_rating": 9,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 0,
+        "bpm_q": 108,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 7
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.6,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.35,
+          "attack": 0.45,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        0.0,
+        0.43,
+        1.0,
+        0.95,
+        0.9375,
+        0.9375,
+        0.5,
+        0.6,
+        0.35,
+        0.45,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_32",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 8,
+        "mode": 1,
+        "bpm_q": 83,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 3
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.6667,
+        1.0,
+        0.18,
+        0.9625,
+        0.85,
+        0.75,
+        0.75,
+        0.55,
+        0.65,
+        0.45,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_33",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Reyes de la Noche",
+      "artist": "Guasones"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 1,
+        "bpm_q": 144,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 15
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.3,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        1.0,
+        0.79,
+        0.925,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.45,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_34",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Tan Distintos",
+      "artist": "Guasones"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.7,
+          0.75,
+          0.75,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 6
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.3,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.58,
+        0.8,
+        0.85,
+        0.9375,
+        0.875,
+        0.5,
+        0.45,
+        0.6,
+        0.3,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_35",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Paradise City",
+      "artist": "Guns N' Roses"
+    },
+    "user_rating": 9,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 0,
+        "bpm_q": 96,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.75,
+          0.95,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 10
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.25,
+          "roughness": 0.6
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        0.0,
+        0.31,
+        0.9,
+        0.9,
+        0.875,
+        0.9375,
+        0.45,
+        0.45,
+        0.6,
+        0.25,
+        0.6
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_36",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.25,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        1.0,
+        0.58,
+        0.9625,
+        0.85,
+        0.9375,
+        0.9375,
+        0.5,
+        0.5,
+        0.55,
+        0.25,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_37",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Déjà Vu",
+      "artist": "Gustavo Cerati"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 0,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AABA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.85,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.3,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        0.0,
+        0.71,
+        0.8875,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.55,
+        0.45,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_38",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Mi Gente",
+      "artist": "J Balvin"
+    },
+    "user_rating": 2,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 0,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.7,
+          0.7,
+          0.65,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.5,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        0.0,
+        0.71,
+        0.7625,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.55,
+        0.55,
+        0.5,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_39",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Sorry",
+      "artist": "Justin Bieber"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 0,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.35,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        0.0,
+        0.71,
+        0.9625,
+        0.95,
+        0.875,
+        0.9375,
+        0.5,
+        0.5,
+        0.45,
+        0.35,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_40",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Tusa",
+      "artist": "Karol G"
+    },
+    "user_rating": 4,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 136,
+        "time_signature": "3/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.75,
+          1.0,
+          1.0,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 9
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 1
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.45,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.71,
+        0.9125,
+        0.9,
+        0.9167,
+        0.9167,
+        0.5,
+        0.5,
+        0.45,
+        0.45,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_41",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Personalmente",
+      "artist": "Las Pelotas"
+    },
+    "user_rating": 9,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 1,
+        "bpm_q": 78,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 5,
+          "n": 16,
+          "rot": 4
+        },
+        "bass_euclidean": {
+          "k": 7,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.8,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        1.0,
+        0.13,
+        0.9625,
+        0.85,
+        0.3125,
+        0.4375,
+        0.5,
+        0.8,
+        0.4,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_42",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Numb",
+      "artist": "Linkin Park"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 0,
+        "bpm_q": 112,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.85,
+          0.85,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.25,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        0.0,
+        0.47,
+        0.9125,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.7,
+        0.55,
+        0.25,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_43",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "One Step Closer",
+      "artist": "Linkin Park"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 8,
+        "mode": 0,
+        "bpm_q": 96,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.9,
+          1.0,
+          0.8
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 15
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 7
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.2,
+          "roughness": 0.6
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.6667,
+        0.0,
+        0.31,
+        0.9125,
+        0.95,
+        0.9375,
+        0.875,
+        0.45,
+        0.55,
+        0.6,
+        0.2,
+        0.6
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_44",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Somewhere I belong",
+      "artist": "Linkin Park"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 10,
+        "mode": 0,
+        "bpm_q": 108,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.8,
+          1.0,
+          0.9,
+          0.7
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 8
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 5
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.2,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.8333,
+        0.0,
+        0.43,
+        0.85,
+        0.9,
+        0.9375,
+        0.875,
+        0.45,
+        0.45,
+        0.5,
+        0.2,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_45",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Tan Solo",
+      "artist": "Los Piojos"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 1,
+        "bpm_q": 92,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.9,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 4,
+          "n": 16,
+          "rot": 3
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.2,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        1.0,
+        0.27,
+        0.9625,
+        0.8,
+        0.5,
+        0.25,
+        0.5,
+        0.55,
+        0.45,
+        0.2,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_46",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Ahora Te Puedes Marchar",
+      "artist": "Luis Miguel"
+    },
+    "user_rating": 3,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 1,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          1.0,
+          0.95,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.4,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        1.0,
+        0.71,
+        0.9375,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.45,
+        0.4,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_47",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Felices los 4",
+      "artist": "Maluma"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 96,
+        "time_signature": "4/4",
+        "form_pattern": "AAAB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.65,
+          0.6,
+          1.0,
+          0.9
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 10
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.75,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.4,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.31,
+        0.7875,
+        0.8,
+        0.9375,
+        0.9375,
+        0.5,
+        0.75,
+        0.55,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_48",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Balderrama",
+      "artist": "Mercedes Sosa"
+    },
+    "user_rating": 2,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 0,
+        "bpm_q": 144,
+        "time_signature": "4/4",
+        "form_pattern": "AAAB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.45,
+          0.85,
+          0.7,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.75
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 4
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.3,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.25,
+          "attack": 0.25,
+          "roughness": 0.15
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        0.0,
+        0.79,
+        0.75,
+        0.75,
+        0.875,
+        0.6875,
+        0.5,
+        0.3,
+        0.25,
+        0.25,
+        0.15
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_49",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Leper Messiah",
+      "artist": "Metallica"
+    },
+    "user_rating": 4,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 0,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          1.0,
+          1.0,
+          0.95,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.35,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.25,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        0.0,
+        0.71,
+        0.975,
+        0.95,
+        0.9375,
+        0.75,
+        0.5,
+        0.35,
+        0.6,
+        0.25,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_50",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Una Calle Nos Separa",
+      "artist": "Néstor en Bloque"
+    },
+    "user_rating": 3,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AABB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.6,
+          0.5,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 13,
+          "n": 16,
+          "rot": 3
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 12
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.35,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.45,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.64,
+        0.75,
+        0.85,
+        0.8125,
+        0.9375,
+        0.45,
+        0.35,
+        0.5,
+        0.45,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_51",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Se Preparó",
+      "artist": "Ozuna"
+    },
+    "user_rating": 4,
+    "genotype": {
+      "macro": {
+        "pitch_class": 3,
+        "mode": 1,
+        "bpm_q": 86,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 6,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.8,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.45,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.25,
+        1.0,
+        0.21,
+        0.975,
+        0.9,
+        0.9375,
+        0.375,
+        0.5,
+        0.8,
+        0.55,
+        0.45,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_52",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Jijiji",
+      "artist": "Patricio Rey y sus Redonditos de Ricota"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 1,
+        "bpm_q": 86,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.85,
+          0.95,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.85,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.55,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        1.0,
+        0.21,
+        0.9375,
+        0.9,
+        0.875,
+        0.75,
+        0.5,
+        0.85,
+        0.45,
+        0.55,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_53",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Es un Secreto",
+      "artist": "Plan B"
+    },
+    "user_rating": 1,
+    "genotype": {
+      "macro": {
+        "pitch_class": 6,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.7,
+          0.8,
+          0.75,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.35,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5,
+        0.0,
+        0.64,
+        0.8125,
+        0.85,
+        0.9375,
+        0.9375,
+        0.5,
+        0.45,
+        0.55,
+        0.35,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_54",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "By the Way",
+      "artist": "Red Hot Chili Peppers"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 117,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.8,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 8
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.4,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.52,
+        0.8625,
+        0.95,
+        0.9375,
+        0.9375,
+        0.5,
+        0.7,
+        0.5,
+        0.4,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_55",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Otherside",
+      "artist": "Red Hot Chili Peppers"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.7,
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 6
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.35,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.58,
+        0.825,
+        0.85,
+        0.875,
+        0.875,
+        0.5,
+        0.4,
+        0.4,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_56",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Lo Mejor del Amor",
+      "artist": "Rodrigo"
+    },
+    "user_rating": 2,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 144,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.9,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 4
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.7,
+          "attack": 0.45,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.79,
+        0.9125,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.5,
+        0.7,
+        0.45,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_57",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Hips Don't Lie",
+      "artist": "Shakira"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 10,
+        "mode": 0,
+        "bpm_q": 99,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.9,
+          1.0,
+          0.8,
+          0.75
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.9,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.4,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.8333,
+        0.0,
+        0.34,
+        0.8625,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.9,
+        0.55,
+        0.4,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_58",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Psychosocial",
+      "artist": "Slipknot"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 1,
+        "bpm_q": 136,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.85,
+          0.95,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 10,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.65,
+          "attack": 0.3,
+          "roughness": 0.6
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        1.0,
+        0.71,
+        0.9375,
+        0.95,
+        0.625,
+        0.9375,
+        0.45,
+        0.5,
+        0.65,
+        0.3,
+        0.6
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_59",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "De Música Ligera",
+      "artist": "Soda Stereo"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.3,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.58,
+        0.95,
+        0.85,
+        0.9375,
+        0.9375,
+        0.45,
+        0.4,
+        0.45,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_60",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "En la Ciudad de la Furia",
+      "artist": "Soda Stereo"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 4,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.95,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 6
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.35,
+          "attack": 0.35,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.3333,
+        0.0,
+        0.64,
+        0.95,
+        0.85,
+        0.9375,
+        0.875,
+        0.5,
+        0.45,
+        0.35,
+        0.35,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_61",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Tratame Suavemente",
+      "artist": "Soda Stereo"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "ABBB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 3,
+          "n": 16,
+          "rot": 12
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.3,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.58,
+        0.975,
+        0.8,
+        0.5,
+        0.1875,
+        0.45,
+        0.5,
+        0.55,
+        0.3,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_62",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Don't You Worry Child",
+      "artist": "Swedish House Mafia"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 86,
+        "time_signature": "3/4",
+        "form_pattern": "ABBB",
+        "register_band": "low",
+        "dyn_arc": [
+          0.75,
+          0.9,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 2
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.25,
+          "roughness": 0.35
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.21,
+        0.8875,
+        0.9,
+        0.9167,
+        0.9167,
+        0.5,
+        0.7,
+        0.4,
+        0.25,
+        0.35
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_63",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Chop Suey!",
+      "artist": "System of a Down"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 7,
+        "mode": 0,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.85,
+          0.9,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 14
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 4
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.5,
+          "attack": 0.3,
+          "roughness": 0.4
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.5833,
+        0.0,
+        0.64,
+        0.925,
+        0.9,
+        0.9375,
+        0.9375,
+        0.55,
+        0.65,
+        0.5,
+        0.3,
+        0.4
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_64",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Ciudad Mágica",
+      "artist": "Tan Biónica"
+    },
+    "user_rating": 4,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 0,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.5,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 7
+        },
+        "bass_euclidean": {
+          "k": 10,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.3,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        0.0,
+        0.58,
+        0.8625,
+        0.9,
+        0.9375,
+        0.625,
+        0.55,
+        0.65,
+        0.6,
+        0.3,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_65",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Cruel summer",
+      "artist": "Taylor Swift"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 9,
+        "mode": 1,
+        "bpm_q": 112,
+        "time_signature": "3/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.95
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 2
+        },
+        "bass_euclidean": {
+          "k": 11,
+          "n": 12,
+          "rot": 4
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.25,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.75,
+        1.0,
+        0.47,
+        0.975,
+        0.95,
+        0.9167,
+        0.9167,
+        0.5,
+        0.55,
+        0.4,
+        0.25,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_66",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "The Fate of Ophelia",
+      "artist": "Taylor Swift"
+    },
+    "user_rating": 5,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 123,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          0.9,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 9
+        },
+        "bass_euclidean": {
+          "k": 3,
+          "n": 16,
+          "rot": 11
+        },
+        "syncopation_target": 0.55,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.45,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.45,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.58,
+        0.95,
+        0.9,
+        0.9375,
+        0.1875,
+        0.55,
+        0.45,
+        0.45,
+        0.45,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_67",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Hey Jude",
+      "artist": "The Beatles"
+    },
+    "user_rating": 6,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 1,
+        "bpm_q": 76,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "mid",
+        "dyn_arc": [
+          0.9,
+          0.85,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.8
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 5
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.6,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.2,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        1.0,
+        0.11,
+        0.9375,
+        0.8,
+        0.9375,
+        0.75,
+        0.5,
+        0.5,
+        0.55,
+        0.2,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_68",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Mr. Brightside",
+      "artist": "The Killers"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 1,
+        "mode": 1,
+        "bpm_q": 74,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 13
+        },
+        "bass_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 10
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.85,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.2,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0833,
+        1.0,
+        0.09,
+        0.975,
+        0.9,
+        0.9375,
+        0.9375,
+        0.5,
+        0.85,
+        0.55,
+        0.2,
+        0.45
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_69",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Shot at the night",
+      "artist": "The Killers"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 1,
+        "bpm_q": 92,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.8,
+          0.8,
+          0.8,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.9,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.35,
+          "attack": 0.4,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        1.0,
+        0.27,
+        0.85,
+        0.9,
+        0.9375,
+        0.75,
+        0.5,
+        0.9,
+        0.35,
+        0.4,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_70",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Your Love",
+      "artist": "The Outfield"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 1,
+        "bpm_q": 129,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.65,
+          0.7,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 14,
+          "n": 16,
+          "rot": 1
+        },
+        "syncopation_target": 0.45,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.4,
+        "chord_tone_bias": 0.55,
+        "timbre_profile": {
+          "brightness": 0.55,
+          "attack": 0.35,
+          "roughness": 0.5
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        1.0,
+        0.64,
+        0.825,
+        0.85,
+        0.75,
+        0.875,
+        0.45,
+        0.4,
+        0.55,
+        0.35,
+        0.5
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_71",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd"
+    },
+    "user_rating": 10,
+    "genotype": {
+      "macro": {
+        "pitch_class": 5,
+        "mode": 0,
+        "bpm_q": 86,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          1.0,
+          0.95,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.9
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 1
+        },
+        "bass_euclidean": {
+          "k": 2,
+          "n": 16,
+          "rot": 3
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.7,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.4167,
+        0.0,
+        0.21,
+        0.9625,
+        0.9,
+        0.5,
+        0.125,
+        0.5,
+        0.7,
+        0.45,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_72",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Save Your Tears",
+      "artist": "The Weeknd"
+    },
+    "user_rating": 8,
+    "genotype": {
+      "macro": {
+        "pitch_class": 0,
+        "mode": 1,
+        "bpm_q": 117,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.95,
+          1.0,
+          0.95,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 11
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 2
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.55,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.45,
+          "attack": 0.35,
+          "roughness": 0.3
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.0,
+        1.0,
+        0.52,
+        0.9625,
+        0.85,
+        0.9375,
+        0.75,
+        0.5,
+        0.55,
+        0.45,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_73",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Magia Blanca",
+      "artist": "Turf"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 2,
+        "mode": 1,
+        "bpm_q": 103,
+        "time_signature": "4/4",
+        "form_pattern": "AAAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.9,
+          1.0,
+          1.0,
+          0.95
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 0
+        },
+        "bass_euclidean": {
+          "k": 8,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.5,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.4,
+          "attack": 0.3,
+          "roughness": 0.25
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.1667,
+        1.0,
+        0.38,
+        0.9625,
+        0.85,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.4,
+        0.3,
+        0.25
+      ]
+    }
+  },
+  {
+    "individual_id": "gen0_track_74",
+    "generation": 0,
+    "parent_ids": [],
+    "source_metadata": {
+      "title": "Besos Mojados",
+      "artist": "Wisin & Yandel"
+    },
+    "user_rating": 7,
+    "genotype": {
+      "macro": {
+        "pitch_class": 11,
+        "mode": 0,
+        "bpm_q": 96,
+        "time_signature": "4/4",
+        "form_pattern": "ABAA",
+        "register_band": "low",
+        "dyn_arc": [
+          0.6,
+          0.8,
+          0.9,
+          1.0
+        ]
+      },
+      "harmony": {
+        "harmonic_complexity": 0.85
+      },
+      "rhythm": {
+        "mel_euclidean": {
+          "k": 15,
+          "n": 16,
+          "rot": 12
+        },
+        "bass_euclidean": {
+          "k": 12,
+          "n": 16,
+          "rot": 0
+        },
+        "syncopation_target": 0.5,
+        "subdivision": "binary"
+      },
+      "contour_timbre": {
+        "note_density": 0.65,
+        "chord_tone_bias": 0.5,
+        "timbre_profile": {
+          "brightness": 0.6,
+          "attack": 0.3,
+          "roughness": 0.45
+        }
+      }
+    },
+    "phenotype_metrics": {
+      "lufs_normalized": -14.0,
+      "feature_vector_12d": [
+        0.9167,
+        0.0,
+        0.31,
+        0.825,
+        0.85,
+        0.9375,
+        0.75,
+        0.5,
+        0.65,
+        0.6,
+        0.3,
+        0.45
+      ]
+    }
+  }
+]

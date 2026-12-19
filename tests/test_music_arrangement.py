@@ -3,31 +3,27 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_music_seeds import seed
+from test_genotype import seed
 
-from music.arrangements import assemble_sections, load_seeds
+from music.ingest import load_songs_genotypes
 
 
 class ArrangementTests(unittest.TestCase):
-    def test_assembles_sections_in_order_without_mutating_inputs(self):
-        verse, chorus = seed(), seed()
-        chorus["metadata"]["role"] = "chorus"
-        chorus["genes"]["melody_midi"] = [72, 74, 76, 79]
-        song = assemble_sections([verse, chorus], chromosome_id="song")
-        self.assertEqual(song["genes"]["melody_midi"], [60, 62, 64, 67, 72, 74, 76, 79])
-        self.assertEqual(song["metadata"]["role"], "song")
-        self.assertEqual(verse, seed())
+    def test_loads_records_in_order_without_changing_file(self):
+        songs = [seed("first"), seed("second")]
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "song.json"
-            path.write_text(json.dumps([song]), encoding="utf-8")
-            self.assertEqual(load_seeds(path), [song])
+            path = Path(directory) / "songs.json"
+            path.write_text(json.dumps(songs), encoding="utf-8")
+            before = path.read_bytes()
+            self.assertEqual(load_songs_genotypes(path), songs)
+            self.assertEqual(path.read_bytes(), before)
 
-    def test_rejects_incompatible_sections(self):
-        verse, chorus = seed(), seed()
-        chorus["metadata"]["tempo_bpm"] = 120
-        with self.assertRaises(ValueError):
-            assemble_sections([verse, chorus], chromosome_id="song")
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_rejects_duplicate_ids_without_changing_file(self):
+        songs = [seed("same"), seed("same")]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "songs.json"
+            path.write_text(json.dumps(songs), encoding="utf-8")
+            before = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                load_songs_genotypes(path)
+            self.assertEqual(path.read_bytes(), before)

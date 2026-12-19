@@ -1,57 +1,68 @@
 import copy
-import math
 import unittest
 from unittest.mock import patch
 
-from test_music_seeds import seed
+from test_genotype import seed
 
 from config.ga_config import GAConfig
+from music.transform import refresh_features
 from music.musicGA import evolve_music
 
 
 class MusicAdapterRegressions(unittest.TestCase):
-    def test_original_scores_survive_elite_copies_when_roulette_weights_tie(self):
-        lower = seed()
-        higher = seed()
-        lower["chromosome_id"] = "lower"
-        higher["chromosome_id"] = "higher"
-        songs = [lower, higher]
+    def test_roulette_can_select_the_lower_scoring_final_child(self):
+        first, second = seed("first"), seed("second")
+        first["genotype"]["macro"]["pitch_class"] = 0
+        second["genotype"]["macro"]["pitch_class"] = 9
+        refresh_features(first)
+        refresh_features(second)
+        songs = [first, second]
         original = copy.deepcopy(songs)
 
-        def score(song):
-            if song["chromosome_id"] == "lower":
-                return -math.ulp(0.0)
-            return 0.0
+        def score(song, **_context):
+            return 0.2 if song["genotype"]["macro"]["pitch_class"] == 0 else 0.8
 
-        config = GAConfig(
-            generations=3,
-            elite_count=1,
-            crossover_probability=0,
-            mutation_probability=0,
-        )
+        config = GAConfig(crossover_probability=0, mutation_probability=1)
         with (
-            patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config),
-            patch("GA.ga.roulette_wheel_selection", return_value=0),
+            patch("GA.ga.roulette_wheel_selection", side_effect=[0, 1]),
+            patch("music.steps.random.choice", return_value="mode"),
+            patch("music.musicGA.roulette_wheel_selection", return_value=0) as select_winner,
         ):
-            winner, history = evolve_music(songs, score)
-
-        self.assertEqual(winner["chromosome_id"], "higher")
-        self.assertEqual(history.select("nevals"), [2, 0, 0, 0])
+            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                    winner, history, _details = evolve_music(songs)
+        select_winner.assert_called_once_with([0.2, 0.8])
+        self.assertEqual(winner["parent_ids"], ["first"])
+        self.assertEqual(history.select("nevals"), [2, 2])
         self.assertEqual(songs, original)
 
-    def test_real_single_song_default_uses_independent_copies(self):
-        song = seed()
-        original = copy.deepcopy(song)
-        seen = []
+    def test_final_wheel_excludes_older_elites_and_uses_uniform_zero_weights(self):
+        songs = [seed("first"), seed("second"), seed("third")]
+        config = GAConfig(generations=2, elite_count=1, crossover_probability=0, mutation_probability=0)
 
-        def score(candidate):
-            seen.append(candidate)
-            candidate["audit"] = [1]
-            return -2.0
+        def score(song, **_context):
+            return 1.0 if song["generation"] == 1 else 0.0
 
-        winner, history = evolve_music([song], score)
-        self.assertEqual(history.select("gen"), list(range(11)))
-        self.assertEqual(history[0]["nevals"], 2)
-        self.assertIsNot(seen[0]["genes"], seen[1]["genes"])
-        self.assertEqual(winner["audit"], [1])
-        self.assertEqual(song, original)
+        with (
+            patch("GA.ga.roulette_wheel_selection", return_value=0),
+            patch("music.musicGA.roulette_wheel_selection", return_value=1) as select_winner,
+        ):
+            with patch("music.musicGA.MUSIC_DEFAULT_CONFIG", config):
+                with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                    winner, _, details = evolve_music(songs)
+
+        select_winner.assert_called_once_with([1.0, 1.0])
+        self.assertEqual(details["best_overall"]["generation"], 1)
+        self.assertEqual(winner["generation"], 2)
+
+    def test_nonfinite_score_does_not_change_original_songs(self):
+        songs = [seed("first"), seed("second")]
+        original = copy.deepcopy(songs)
+
+        def score(_song, **_context):
+            return float("inf")
+
+        with self.assertRaisesRegex(ValueError, "Fitness must be finite"):
+            with patch("music.fitness.evaluation.score_music_descriptor", side_effect=score):
+                evolve_music(songs)
+        self.assertEqual(songs, original)

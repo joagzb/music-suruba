@@ -19,7 +19,7 @@ class DataConstraintsTests(unittest.TestCase):
         self.assertEqual((PITCH_CLASS_MIN, PITCH_CLASS_MAX), (0, 11))
         self.assertEqual((BPM_MIN, BPM_MAX), (65, 165))
         self.assertEqual((CHORD_TONE_BIAS_MIN, CHORD_TONE_BIAS_MAX), (0.5, 0.9))
-        self.assertEqual(GRID_SIZES, (8, 12, 16))
+        self.assertEqual(GRID_SIZES, (12, 16))
         self.assertEqual(CONTOUR_DIRECTIONS, (-2, -1, 0, 1, 2))
         self.assertEqual((MIDI_MIN, MIDI_MAX), (0, 127))
 

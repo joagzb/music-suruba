@@ -1,19 +1,18 @@
-"""Read prepared music data from the repository's data directory."""
-
 import json
 from pathlib import Path
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-DATA_FOLDER = REPOSITORY_ROOT / "data"
+from DataContraints import MIN_RATED_SONGS
+from music.types import MusicData
+from music.validators import validate_rated_song_records
 
 
-def read_music_json(filename: str) -> object:
-    """Read a JSON file inside data without assuming its music schema."""
-    data_folder = DATA_FOLDER.resolve()
-    if not data_folder.is_relative_to(REPOSITORY_ROOT.resolve()):
-        raise ValueError("music JSON must be inside the data folder")
-    path = (data_folder / filename).resolve()
-    if not path.is_relative_to(data_folder):
-        raise ValueError("music JSON must be inside the data folder")
-    with path.open(encoding="utf-8") as source:
-        return json.load(source)
+def load_songs_genotypes(path: str | Path) -> list[MusicData]:
+    """Read and validate the generation-zero records used by the descriptor CLI."""
+    with Path(path).open(encoding="utf-8") as source:
+        songs = json.load(source)
+
+    if not isinstance(songs, list) or len(songs) < MIN_RATED_SONGS:
+        raise ValueError("Expected at least two rated song records")
+
+    validate_rated_song_records(songs)
+    return songs

@@ -37,6 +37,31 @@ class EvolutionEngineTests(unittest.TestCase):
         self.assertEqual(fitness_values, [(1.0,), (2.0,)])
         self.assertEqual(history.select("gen", "nevals"), ([0], [2]))
 
+    def test_accepts_scalar_fitness_without_changing_tuple_callbacks(self):
+        population = [creator.TestIndividual([1, 0]), creator.TestIndividual([1, 1])]
+        operators = self.operators()
+
+        def scalar_score(individual):
+            return float(sum(individual))
+
+        operators["fitness_function"] = scalar_score
+        result, history = evolve(population, **operators, config=GAConfig(generations=0))
+        self.assertEqual(result[0].fitness.values, (1.0,))
+        self.assertEqual(result[1].fitness.values, (2.0,))
+        self.assertEqual(history.select("nevals"), [2])
+        self.assertFalse(population[0].fitness.valid)
+
+    def test_scalar_nonfinite_fitness_is_rejected(self):
+        population = [creator.TestIndividual([1, 0])]
+        operators = self.operators()
+
+        def scalar_score(_individual):
+            return float("nan")
+
+        operators["fitness_function"] = scalar_score
+        with self.assertRaisesRegex(ValueError, "finite and nonnegative"):
+            evolve(population, **operators, config=GAConfig(generations=0))
+
     def test_elitism_keeps_best_when_selection_chooses_worse(self):
         population = [creator.TestIndividual([0, 0]), creator.TestIndividual([1, 1])]
         result, history = evolve(

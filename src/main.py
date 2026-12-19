@@ -1,22 +1,19 @@
-import argparse
 import json
+import sys
 from collections.abc import Sequence
-from pathlib import Path
 
-from music.arrangements import load_genotypes
+from music.ingest import load_songs_genotypes
 from music.musicGA import evolve_music
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(
-        description="Evolve music descriptors from rated songs."
-    )
-    parser.add_argument(
-        "dataset", type=Path, help="JSON file containing rated song records"
-    )
-    args = parser.parse_args(argv)
-    songs = load_genotypes(args.dataset)
+    if argv is None:
+        argv = sys.argv[1:]
+
+    (dataset,) = argv
+    songs = load_songs_genotypes(dataset)
     winner = evolve_music(songs)[0]
+
     print(json.dumps(winner, indent=2))
 
 
