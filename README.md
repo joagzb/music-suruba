@@ -2,8 +2,6 @@
 
 An experimental Python project for exploring genetic algorithms applied to musical descriptors. The evolution pipeline uses prepared JSON and produces a descriptor, not audio.
 
-**Status:** the music entry point evolves rated descriptor records. The test suite also contains failures and tests for removed APIs.
-
 ## Quickstart
 
 From the repository root, create a virtual environment and install the dependencies:
@@ -22,7 +20,12 @@ The dataset must be a JSON array with at least two valid, uniquely identified ra
 
 ## Learn more
 
-The [project structure guide](docs/PROJECT_STRUCTURE.md) explains the current files and execution flow.
+- [Project structure and execution](docs/PROJECT_STRUCTURE.md): the evolution flow and source-file responsibilities.
+- [Music adapter](src/music/musicGA.py): connects descriptor-specific behavior to the genetic algorithm.
+- [Evolution engine](src/GA/ga.py): the generic generation loop.
+- [Fitness evaluation](src/music/fitness/evaluation.py): scores descriptors using preference, rules, and imitation.
+- [Example record](data/example.json): illustrates the input schema, but is not a runnable dataset on its own.
+- [Tests](tests/): checks for the engine, descriptors, and command-line interface.
 
 ## Author
 
