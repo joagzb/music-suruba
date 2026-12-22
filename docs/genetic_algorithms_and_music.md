@@ -1,76 +1,72 @@
-# Algoritmos genéticos y cromosomas musicales
+# Genetic algorithms and musical chromosomes
 
-> **Music Suruba — Guía conceptual aplicada al prototipo actual**
->
-> ¿Podemos combinar las características musicales de las canciones que más nos gustan para descubrir una nueva idea de composición?
+## 1. What is a genetic algorithm?
 
-## 1. ¿Qué es un algoritmo genético?
+A genetic algorithm (GA) is a search method inspired by biological evolution. Instead of building a single solution from scratch, it works with a population of possible solutions, selects some based on their estimated quality, combines their characteristics and makes small changes. The process is repeated over several generations.
 
-Un algoritmo genético (AG) es un método de búsqueda inspirado en la evolución biológica. En lugar de construir una única solución desde cero, trabaja con una población de posibles soluciones, selecciona algunas según su calidad estimada, combina sus características y realiza pequeños cambios. El proceso se repite durante varias generaciones.
+Genetic algorithms transfer the principles of biological inheritance to evolutionary computing to solve optimization and search problems. While classical optimization methods usually advance from a single point using gradients or rigid deterministic rules, a GA simultaneously maintains a population of candidate solutions and subjects them to competition, recombination and random variation over successive generations.
+The strength of this paradigm lies in the direct equivalence between biological concepts and computational data structures. Each potential solution is internally encoded as a genotype that can be manipulated by the algorithm, which must then be mapped to an observable phenotype to measure its actual performance against the problem.
 
-Los algoritmos genéticos trasladan los principios de la herencia biológica al cómputo evolutivo para resolver problemas de optimización y búsqueda. Mientras los métodos clásicos de optimización suelen avanzar desde un único punto mediante gradientes o reglas deterministas rígidas, un AG mantiene simultáneamente una población de soluciones candidatas y las somete a competencia, recombinación y variación aleatoria a lo largo de generaciones sucesivas.
-La fuerza de este paradigma radica en la equivalencia directa entre conceptos biológicos y estructuras de datos computacionales. Cada solución potencial se codifica internamente como un genotipo manipulable por el algoritmo, el cual debe mapearse posteriormente hacia un fenotipo observable para medir su desempeño real frente al problema.
+In this application, the solutions are **song descriptors**, also known as musical chromosomes, which act as melodic, rhythmic and harmonic seeds that are combined, mutated and evaluated until a new song is assembled that preserves stylistic traits. We start with a repertoire rated by the user and look for new combinations of its musical characteristics, without mixing the audio files of the original songs.
 
-En esta aplicación, las soluciones son **descriptores de canciones**, o también cromosomas musicales, que actúan como semillas melódicas, rítmicas y armónicas que se combinan, mutan y evalúan hasta ensamblar una canción nueva que preserve rasgos estilísticos. Partimos de un repertorio que el usuario calificó y buscamos nuevas combinaciones de sus características musicales, sin mezclar los archivos de audio de las canciones originales.
+For example, imagine two songs we like: one has a tempo of 100 BPM and the other has an interesting bass rhythm. A descendant could inherit the tempo of the first and the rhythm of the second.
 
-Por ejemplo, imaginemos dos canciones que nos gustan: una tiene un tempo de 100 BPM y la otra un ritmo de bajo interesante. Un descendiente podría heredar el tempo de la primera y el ritmo de la segunda.
-
-### El proceso completo
+### The complete process
 
 ```mermaid
 flowchart TD
-    A["Repertorio calificado por el usuario"] --> B["Extracción y preparación de descriptores"]
-    B --> C["JSON · Generación 0"]
-    C --> D["Calcular fitness"]
-    D --> E["Seleccionar padres y élites"]
-    E --> F["Cruzar bloques y aplicar mutaciones"]
-    F --> G["Reparar, validar y evaluar hijos"]
-    G --> H{"¿10 generaciones?"}
+    A["Repertoire rated by the user"] --> B["Descriptor extraction and preparation"]
+    B --> C["JSON · Generation 0"]
+    C --> D["Calculate fitness"]
+    D --> E["Select parents and elites"]
+    E --> F["Cross over blocks and apply mutations"]
+    F --> G["Repair, validate and evaluate offspring"]
+    G --> H{"10 generations?"}
     H -->|No| E
-    H -->|Sí| I["Sorteo ponderado de un hijo de la última generación"]
-    I --> J["Descriptor final en JSON"]
-    J -.-> K["Composición musical con IA · etapa posterior"]
+    H -->|Yes| I["Weighted random selection of an offspring from the last generation"]
+    I --> J["Final descriptor in JSON"]
+    J -.-> K["Music composition with AI · later stage"]
 ```
 
-**Lectura del diagrama:** preparamos las canciones, evolucionamos sus descriptores y obtenemos una idea musical para una etapa posterior de composición. El motor actual empieza leyendo el JSON preparado y termina devolviendo otro JSON.
+**Reading the diagram:** we prepare the songs, evolve their descriptors and obtain a musical idea for a later composition stage. The current engine starts by reading the prepared JSON and ends by returning another JSON.
 
-## 2. De la biología a nuestro proyecto
+## 2. From biology to our project
 
-Los conceptos de la evolución pueden traducirse a estructuras de datos y operaciones concretas.
+The concepts of evolution can be translated into concrete data structures and operations.
 
-| Concepto | Significado en un AG | En Music Suruba |
+| Concept | Meaning in a GA | In Music Suruba |
 | --- | --- | --- |
-| Población | Conjunto de soluciones candidatas | Colección de descriptores que participan en una generación |
-| Individuo | Una solución candidata | Registro de una canción semilla o de un descendiente |
-| Cromosoma o genotipo | Representación de una solución | Los cuatro bloques de características musicales |
-| Gen | Característica del cromosoma | Tempo, compás, densidad de ataques, brillo del sonido, etc. |
-| Alelo | Valor de un gen | Por ejemplo, 100 BPM o compás 4/4 |
-| Fenotipo | Expresión observable del genotipo | La canción que podría realizarse a partir del descriptor, en una etapa posterior |
-| Fitness o aptitud | Puntuación que guía la búsqueda | Estimación de preferencia, validez y similitud con favoritos |
-| Generación | Una ronda de evolución | Una nueva población de descriptores |
+| Population | Set of candidate solutions | Collection of descriptors that participate in a generation |
+| Individual | A candidate solution | Record of a seed song or a descendant |
+| Chromosome or genotype | Representation of a solution | The four blocks of musical characteristics |
+| Gene | Characteristic of the chromosome | Tempo, time signature, onset density, sound brightness, etc. |
+| Allele | Value of a gene | For example, 100 BPM or a 4/4 time signature |
+| Phenotype | Observable expression of the genotype | The song that could be created from the descriptor, at a later stage |
+| Fitness or aptitude | Score that guides the search | Estimation of preference, validity and similarity to favorites |
+| Generation | One round of evolution | A new population of descriptors |
 
-La diferencia entre individuo y cromosoma es importante: el individuo también guarda información sobre su origen, identificador y generación. El genotipo contiene las características que podemos heredar o modificar.
+The difference between an individual and a chromosome is important: the individual also stores information about its origin, identifier and generation. The genotype contains the characteristics that we can inherit or modify.
 
-## 3. ¿Cómo representamos una canción?
+## 3. How do we represent a song?
 
-No necesitamos representar cada detalle de una canción para explorar combinaciones interesantes. El genotipo funciona como una descripción de alto nivel que se puede comparar, cruzar y modificar.
+We do not need to represent every detail of a song to explore interesting combinations. The genotype works as a high-level description that can be compared, crossed over and modified.
 
-El esquema actual organiza cada cromosoma en cuatro bloques:
+The current schema organizes each chromosome into four blocks:
 
-| Bloque real | ¿Qué representa? | Ejemplo conceptual de un gen |
+| Actual block | What does it represent? | Conceptual example of a gene |
 | --- | --- | --- |
-| `macro` | Tempo, centro tonal, modo, compás, registro, forma y evolución de la intensidad | Tempo: 100 BPM; forma: AABA |
-| `harmony` | Nivel de simplicidad o complejidad armónica | Armonía relativamente simple |
-| `rhythm` | Patrones de ataques de melodía y bajo, subdivisión y síncopa | 4 ataques en 16 posiciones |
-| `contour_timbre` | Densidad, preferencia por tonos del acorde y características del sonido | Sonido brillante, densidad moderada |
+| `macro` | Tempo, tonal center, mode, time signature, register, form and intensity evolution | Tempo: 100 BPM; form: AABA |
+| `harmony` | Level of harmonic simplicity or complexity | Relatively simple harmony |
+| `rhythm` | Melody and bass onset patterns, subdivision and syncopation | 4 onsets in 16 positions |
+| `contour_timbre` | Density, preference for chord tones and sound characteristics | Bright sound, moderate density |
 
 ```mermaid
 flowchart TD
-    G["Genotipo · descriptor musical"]
-    G --> A["macro<br/>Tempo · tonalidad · compás · forma"]
-    G --> B["harmony<br/>Complejidad armónica"]
-    G --> C["rhythm<br/>Ataques · subdivisión · síncopa"]
-    G --> D["contour_timbre<br/>Densidad · brillo · textura"]
+    G["Genotype · musical descriptor"]
+    G --> A["macro<br/>Tempo · key · time signature · form"]
+    G --> B["harmony<br/>Harmonic complexity"]
+    G --> C["rhythm<br/>Onsets · subdivision · syncopation"]
+    G --> D["contour_timbre<br/>Density · brightness · texture"]
     classDef macro fill:#dceafe,color:#173b70,stroke:#86a9d8
     classDef harmony fill:#fce7c7,color:#603800,stroke:#dcac63
     classDef rhythm fill:#d5efe4,color:#14513a,stroke:#75b49c
@@ -81,313 +77,225 @@ flowchart TD
     class D timbre
 ```
 
-Cada bloque agrupa características relacionadas. Así podemos, por ejemplo, heredar la sección rítmica de un padre como una unidad, en lugar de combinar sus valores de forma arbitraria.
+Each block groups related characteristics. This way, for example, we can inherit the rhythmic section of a parent as a unit, instead of combining its values arbitrarily.
 
-### Generación cero: las canciones semilla
+### Generation zero: the seed songs
 
-En el dataset actual, `data/songs_genotypes.json`, tenemos **74 registros**. Cada uno incluye:
+In the current dataset, `data/songs_genotypes.json`, we have **74 records**. Each one includes:
 
-- Un identificador único, generación 0 y lista de padres vacía.
-- Título, artista y calificación real del usuario entre 1 y 10.
-- Un `genotype` con los cuatro bloques musicales.
-- Un resumen numérico de doce valores (`feature_vector_12d`) y datos de sonoridad normalizada.
+- A unique identifier, generation 0 and an empty list of parents.
+- Title, artist and actual user rating between 1 and 10.
+- A `genotype` with the four musical blocks.
+- A numerical summary of twelve values (`feature_vector_12d`) and normalized loudness data.
 
-El vector de doce valores se calcula a partir del genotipo: no es un cromosoma adicional ni sustituye los cuatro bloques. Se actualiza después de modificar el genotipo. El cargador verifica que sea consistente y rechaza registros inválidos.
+The twelve-value vector is calculated from the genotype: it is not an additional chromosome and does not replace the four blocks. It is updated after modifying the genotype. The loader checks that it is consistent and rejects invalid records.
 
-**Ejemplo conceptual** (valores ilustrativos, no un registro JSON completo):
+**Conceptual example** (illustrative values, not a complete JSON record):
 
-| Característica | Canción A | Canción B |
+| Characteristic | Song A | Song B |
 | --- | --- | --- |
-| Calificación real | 9 | 8 |
+| Actual rating | 9 | 8 |
 | Tempo | 100 BPM | 124 BPM |
-| Compás | 4/4 | 4/4 |
-| Forma | AABA | ABAB |
-| Armonía | Simple | Compleja |
-| Ritmo del bajo | Regular | Sincopado |
-| Timbre | Suave | Brillante |
+| Time signature | 4/4 | 4/4 |
+| Form | AABA | ABAB |
+| Harmony | Simple | Complex |
+| Bass rhythm | Regular | Syncopated |
+| Timbre | Soft | Bright |
 
-## 4. ¿Cómo evoluciona una generación?
+## 4. How does a generation evolve?
 
-El algoritmo mantiene el tamaño de la población durante toda la ejecución. En cada generación aplica los siguientes operadores.
+### 4.1. Parent selection
 
-### 4.1. Evaluación y selección de padres
+First, we evaluate the individuals with a fitness function. The higher the fitness, the greater the chance that an individual will be selected as a parent.
 
-Primero evaluamos los individuos con una función de aptitud. Mientras mayor sea el fitness, mayor será la posibilidad de que un individuo sea seleccionado como padre.
-
-Usamos **selección por ruleta ponderada**, donde cada candidato obtiene una probabilidad proporcional a su fitness:
+We use **weighted roulette wheel selection**, where each candidate receives a probability proportional to its fitness:
 
 ```text
-P(i) = fitness(i) / suma de fitness de toda la población
+P(i) = fitness(i) / sum of fitness of the entire population
 ```
 
-Ejemplo simplificado con tres candidatos:
+Simplified example with three candidates:
 
-| Candidato | Fitness | Probabilidad por sorteo |
+| Candidate | Fitness | Probability per draw |
 | --- | ---: | ---: |
-| A | 0,8 | 50% |
-| B | 0,6 | 37,5% |
-| C | 0,2 | 12,5% |
+| A | 0.8 | 50% |
+| B | 0.6 | 37.5% |
+| C | 0.2 | 12.5% |
 
 ```mermaid
 pie showData
-    title Probabilidad de seleccionar un padre (ejemplo)
+    title Probability of selecting a parent (example)
     "A" : 50
     "B" : 37.5
     "C" : 12.5
 ```
 
-Cada sorteo es independiente y permite repetir candidatos. El mejor individuo puede no ser sorteado y el de menor fitness todavía tiene una oportunidad. Si todos los fitness son cero, la selección es uniforme.
+Each draw is independent and allows candidates to be selected repeatedly. The best individual may not be selected, and the one with the lowest fitness still has a chance. If all fitness scores are zero, selection is uniform.
 
-### 4.2. Elitismo: preservar buenas soluciones
+### 4.2. Elitism: preserving good solutions
 
-Antes de crear hijos, el motor reserva hasta dos lugares para los individuos elegibles con mayor fitness. Estos pasan a la siguiente generación sin cambios y conservan su evaluación.
+Before creating offspring, the engine reserves up to two places for eligible individuals with the highest fitness. These pass to the next generation without changes and retain their evaluation.
 
-En nuestro proyecto, cada individuo puede conservarse como élite durante un máximo de tres generaciones consecutivas. Después puede seguir siendo seleccionado como padre, pero no continuar indefinidamente protegido como élite bajo esa racha.
+In our project, each individual can be preserved as an elite for a maximum of three consecutive generations. After that, it can still be selected as a parent, but cannot remain protected as an elite indefinitely under that streak.
 
-El objetivo es equilibrar dos necesidades: aprovechar buenas soluciones y evitar que toda la población se transforme demasiado rápido en unas pocas variantes.
+The goal is to balance two needs: making use of good solutions and preventing the entire population from turning into a few variants too quickly.
 
-### 4.3. Cruza (crossover): heredar características
+### 4.3. Crossing (crossover): inheriting characteristics
 
-Se crean copias de los padres seleccionados y se intercambian entre uno y tres bloques completos por pareja cuando el operador de cruza se activa. La probabilidad de cruza es del **80% por pareja**.
+Copies of the selected parents are created, and between one and three complete blocks are exchanged per pair when the crossover operator is activated. The crossover probability is **80% per pair**.
 
-En este ejemplo, intercambiamos los bloques de ritmo y contorno/timbre:
+In this example, we exchange the rhythm and contour/timbre blocks:
 
 ```mermaid
 flowchart TB
-    subgraph P["Padres"]
+    subgraph P["Parents"]
       direction LR
-      PA["Padre A<br/>Macro A · Armonía A<br/>Ritmo A · Timbre A"]
-      PB["Padre B<br/>Macro B · Armonía B<br/>Ritmo B · Timbre B"]
+      PA["Parent A<br/>Macro A · Harmony A<br/>Rhythm A · Timbre A"]
+      PB["Parent B<br/>Macro B · Harmony B<br/>Rhythm B · Timbre B"]
     end
-    PA --> X["Intercambiar ritmo y contorno/timbre"]
+    PA --> X["Exchange rhythm and contour/timbre"]
     PB --> X
-    X --> C1["Hijo 1<br/>Macro A · Armonía A<br/>Ritmo B · Timbre B"]
-    X --> C2["Hijo 2<br/>Macro B · Armonía B<br/>Ritmo A · Timbre A"]
+    X --> C1["Offspring 1<br/>Macro A · Harmony A<br/>Rhythm B · Timbre B"]
+    X --> C2["Offspring 2<br/>Macro B · Harmony B<br/>Rhythm A · Timbre A"]
 ```
 
-| Bloque | Padre A | Padre B | Hijo 1 | Hijo 2 |
-| --- | --- | --- | --- | --- |
-| Macro | 100 BPM | 124 BPM | 100 BPM (A) | 124 BPM (B) |
-| Armonía | Simple | Compleja | Simple (A) | Compleja (B) |
-| Ritmo | Regular | Sincopado | Sincopado (B) | Regular (A) |
-| Contorno/timbre | Suave | Brillante | Brillante (B) | Suave (A) |
+### 4.4. Mutation
 
-El primer hijo combina el marco musical del padre A con el ritmo y el timbre del padre B. Es una combinación de descriptores que podemos seguir evaluando.
+Mutation applies a controlled variation to a descendant. In our project, it is activated with a probability of **5% per offspring**, not per generation.
 
-### 4.4. Mutación: introducir cambios
+Mutation helps explore new values that would not result simply from exchanging blocks. An offspring can also be a copy without crossover or mutation; it still receives a new ID, generation and evaluation.
 
-La mutación aplica una variación controlada en un descendiente. En nuestro proyecto, se activa con una probabilidad del **5% por hijo**, no por cada gen.
+### 4.5. Repair: maintaining consistency between blocks
 
-Por ejemplo, un hijo de 100 BPM podría pasar a un tempo cercano o cambiar la rotación de un patrón rítmico. Las modificaciones deben respetar los dominios y pasos permitidos por el proyecto.
+When combining two descriptors, incompatibilities can appear. Suppose the macro block provides a 3/4 time signature, but the inherited rhythmic block still uses a binary grid of 16 positions corresponding to 4/4.
 
-La mutación ayuda a explorar valores nuevos que no resultarían simplemente de intercambiar bloques. Un hijo también puede ser una copia sin cruza ni mutación; de todos modos recibe un nuevo ID, generación y evaluación.
-
-### 4.5. Reparación: mantener la coherencia entre bloques
-
-Al combinar dos descriptores pueden aparecer incompatibilidades. Supongamos que el bloque macro aporta un compás de 3/4, pero el bloque rítmico heredado todavía utiliza una rejilla binaria de 16 posiciones correspondiente a 4/4.
-
-| Estado | Compás | Rejilla | Patrón ilustrativo |
+| State | Time signature | Grid | Illustrative pattern |
 | --- | --- | --- | --- |
-| Antes de la reparación | 3/4 | 16 | ●··· ●··· ●··· ●··· |
-| Después de la reparación | 3/4 | 12 | ●··● ··●· ·●·· |
+| Before repair | 3/4 | 16 | ●··· ●··· ●··· ●··· |
+| After repair | 3/4 | 12 | ●··● ··●· ·●·· |
 
-Cada punto representa una posición sin ataque y cada círculo una posición con ataque. El segundo patrón es una ilustración de cómo se podrían distribuir cuatro ataques en la nueva rejilla, no una traza exacta del operador.
+Each dot represents a position without an onset and each circle a position with an onset. The second pattern is an illustration of how four onsets could be distributed on the new grid, not an exact trace of the operator.
 
-La reparación ajusta los parámetros dependientes del compás y la subdivisión, reescala y acota los patrones rítmicos; después valida el genotipo y vuelve a calcular sus características derivadas.
+Repair adjusts the parameters that depend on the time signature and subdivision, rescales and bounds the rhythmic patterns; it then validates the genotype and recalculates its derived characteristics.
 
-### 4.6. Reemplazo de la población
+### 4.6. Population replacement
 
-Las copias protegidas como élites y los hijos evaluados forman la siguiente generación. En una ejecución con 74 individuos y dos élites protegidas:
+The copies protected as elites and the evaluated offspring form the next generation.
 
 ```text
-Población anterior:                 74 individuos
+Previous population:                74 individuals
                           │
             ┌─────────────┴─────────────┐
             │                           │
-       2 élites                    72 hijos
-       sin cambios                 seleccionados y variados
+       2 elites                    72 offspring
+       unchanged                   selected and varied
             │                           │
             └─────────────┬─────────────┘
                           ▼
-Nueva población:                    74 individuos
+New population:                     74 individuals
 ```
 
-Los hijos se evalúan aunque no hayan experimentado una variación. En la ejecución de ejemplo documentada se realizaron 74 evaluaciones iniciales y 72 en cada generación posterior porque las dos élites conservaron sus puntuaciones.
+Offspring are evaluated even if they have not undergone a variation. In the documented example execution, 74 initial evaluations and 72 in each subsequent generation were performed because the two elites retained their scores.
 
-## 5. ¿Cómo sabe el algoritmo qué idea es mejor?
+## 5. How does the Fitness function work?
 
-El usuario calificó las canciones originales, pero todavía no escuchó los descendientes. Necesitamos una manera automática de orientar la evolución sin pedirle una nueva valoración de cada candidato.
+The generation zero: original songs, have been scored by the listener depending on his tastes, but the descendants aren't score. We need an automatic way to guide evolution without asking for a new rating to the listener of each candidate.
 
-El prototipo implementa una **función de aptitud híbrida** con tres componentes normalizados entre 0 y 1:
+The prototype implements a **hybrid fitness function** with three components normalized between 0 and 1:
 
 ```text
-fitness = 0.70 × preferencia + 0.10 × validez + 0.20 × imitación
+fitness = 0.70 × preference + 0.10 × validity + 0.20 × imitation
 ```
 
 ```mermaid
 pie showData
-    title Pesos del fitness actual
-    "Preferencia del usuario" : 70
-    "Validez del descriptor" : 10
-    "Imitación de favoritos" : 20
+    title Current fitness weights
+    "User preference" : 70
+    "Descriptor validity" : 10
+    "Imitation of favorites" : 20
 ```
 
-| Componente | Peso | ¿Cómo se obtiene? |
+| Component | Weight | How is it obtained? |
 | --- | ---: | --- |
-| Preferencia | 70% | Estimación de la calificación del usuario mediante vecinos musicales cercanos |
-| Validez | 10% | Verificación de las restricciones del descriptor; un candidato válido recibe 1 |
-| Imitación | 20% | Similitud con el descriptor favorito más cercano |
+| Preference | 70% | Estimation of the user rating using nearby musical neighbors |
+| Validity | 10% | Verification of the descriptor constraints; a valid candidate receives 1 |
+| Imitation | 20% | Similarity to the nearest favorite descriptor |
 
-### 5.1. Preferencia: estimar el gusto del usuario
+### 5.1. Preference: estimating the user's taste
 
-Comparamos el descriptor del candidato con las canciones semilla utilizando una distancia musical que considera los cuatro bloques. El estimador selecciona los vecinos más cercanos y utiliza sus calificaciones, dando mayor influencia a los que se parecen más.
+We compare the candidate descriptor with the seed songs using a musical distance that considers the four blocks. The estimator selects the nearest neighbors and uses their ratings, giving more influence to those that are more similar.
 
-El número de vecinos se elige mediante una evaluación exploratoria que deja fuera una canción por vez. Durante la evolución, el conjunto de calificaciones reales sigue siendo el repertorio original; las predicciones de los hijos no se convierten en nuevas calificaciones humanas.
+The number of neighbors is chosen through an exploratory evaluation that leaves out one song at a time. During evolution, the set of actual ratings remains the original repertoire; the predictions for the offspring do not become new human ratings.
 
-Una vez estimada una calificación entre 1 y 10, se normaliza:
-
-```text
-preferencia = (calificación estimada - 1) / 9
-```
-
-### 5.2. Validez: comprobar las reglas
-
-Verificamos los campos, tipos, límites y relaciones del genotipo. Por ejemplo, la cantidad de posiciones de una rejilla debe ser compatible con el compás y su subdivisión.
-
-Este componente es actualmente una comprobación de validez estructural, no una medida de calidad perceptiva. Todos los candidatos válidos reciben la misma contribución de 0,10.
-
-### 5.3. Imitación: conservar características de los favoritos
-
-Seleccionamos las semillas calificadas con al menos 7/10 o pertenecientes al cuarto superior de calificaciones, incluyendo empates.
-
-Comparamos cada candidato con estas referencias mediante la distancia musical y utilizamos la referencia más cercana:
+Once a rating between 1 and 10 is estimated, it is normalized:
 
 ```text
-imitación = 1 - distancia al favorito más cercano
+preference = (estimated rating - 1) / 9
 ```
 
-Se recompensa la proximidad al perfil musical preferido, pero no se comprueba automáticamente que el resultado sea novedoso.
+### 5.2. Validity: checking the rules
 
-### 5.4. Ejemplo de fitness final
+We verify the fields, types, limits and relationships of the genotype. For example, the number of positions in a grid must be compatible with the time signature and its subdivision.
 
-Supongamos que un descendiente recibe una calificación estimada de 8,2/10, es válido y tiene una similitud de 0,75 con su favorito más cercano.
+This component is currently a structural validity check, not a measure of perceptual quality. All valid candidates receive the same contribution of 0.10.
 
-| Componente | Valor | Peso | Aporte al fitness |
+### 5.3. Imitation: preserving characteristics of favorites
+
+We select the seeds rated at least 7/10 or belonging to the top quarter of ratings, including ties.
+
+We compare each candidate with these references using musical distance and use the nearest reference:
+
+```text
+imitation = 1 - distance to the nearest favorite
+```
+
+Proximity to the preferred musical profile is rewarded, but the novelty of the result is not automatically checked.
+
+### 5.4. Example of final fitness
+
+Suppose a descendant receives an estimated rating of 8.2/10, is valid and has a similarity of 0.75 to its nearest favorite.
+
+| Component | Value | Weight | Contribution to fitness |
 | --- | ---: | ---: | ---: |
-| Preferencia | 0,80 | 70% | 0,56 |
-| Validez | 1,00 | 10% | 0,10 |
-| Imitación | 0,75 | 20% | 0,15 |
-| **Total** | | **100%** | **0,81** |
+| Preference | 0.80 | 70% | 0.56 |
+| Validity | 1.00 | 10% | 0.10 |
+| Imitation | 0.75 | 20% | 0.15 |
+| **Total** | | **100%** | **0.81** |
 
 ```text
-Fitness: 0,81 puntos de un máximo de 1,00
+Fitness: 0.81 points out of a maximum of 1.00
 
-Preferencia  0,56   ████████████████████████████
-Validez      0,10   █████
-Imitación    0,15   ███████▌
+Preference   0.56   ████████████████████████████
+Validity     0.10   █████
+Imitation    0.15   ███████▌
 ```
 
-Un fitness alto aumenta las posibilidades de ser elegido. No significa que una persona haya escuchado el resultado ni que lo calificará con una puntuación determinada.
+A high fitness increases the chances of being selected. It does not mean that a person has listened to the result or that they will rate it with a specific score.
 
-## 6. Configuración del prototipo actual
 
-| Parámetro | Valor por defecto | Interpretación |
-| --- | --- | --- |
-| Población | Número de semillas (74 en el dataset incluido) | Se mantiene constante |
-| Generaciones | 10 | Rondas completas posteriores a la generación 0 |
-| Cruza | 0,80 | Probabilidad por pareja de hijos |
-| Mutación | 0,05 | Probabilidad por hijo |
-| Elitismo | Hasta 2 | Individuos elegibles conservados por generación |
-| Protección consecutiva de élite | Máximo 3 | Límite de la racha de protección |
-| Fitness | 70% / 10% / 20% | Preferencia / validez / imitación |
+## 6. The result after the last generation
 
-Aumentar la mutación puede favorecer la exploración, mientras que conservar élites favorece el aprovechamiento de las mejores soluciones. No hay garantía de que diez generaciones sean óptimas: es la configuración actual para experimentar.
+When generation 10 ends, the program filters the population to keep only the offspring born in that last round. It then performs a separate draw, weighted by fitness.
 
-## 7. El resultado después de la última generación
-
-Cuando termina la generación 10, el programa filtra la población para quedarse con los hijos nacidos en esa última ronda. Luego realiza un sorteo separado, ponderado por fitness.
-
-Esto significa que el resultado **no es necesariamente el individuo con mayor puntuación**: queremos obtener una de las ideas evolucionadas, priorizando las que tienen mejor aptitud.
+This means that the result **is not necessarily the individual with the highest score**: we want to obtain one of the evolved ideas, prioritizing those with better fitness.
 
 ```mermaid
 flowchart LR
-    F["Población final"] --> E["Élites nacidas antes"]
-    F --> C["Hijos nacidos en generación 10"]
-    E --> N["No participan en el sorteo final"]
-    C --> R["Ruleta ponderada"]
-    R --> O["Un descriptor seleccionado"]
+    F["Final population"] --> E["Elites born earlier"]
+    F --> C["Offspring born in generation 10"]
+    E --> N["Do not participate in the final draw"]
+    C --> R["Weighted roulette wheel"]
+    R --> O["One selected descriptor"]
 ```
 
-El registro seleccionado contiene su identificador, generación, padres, genotipo, características derivadas, calificación predicha y componentes de fitness. La calificación real del usuario y la sonoridad medida del hijo permanecen sin valor: todavía no existe una grabación evaluada.
+The selected record contains its identifier, generation, parents, genotype, derived characteristics, predicted rating and fitness components. The actual user rating and the measured loudness of the offspring remain without a value: an evaluated recording does not exist yet.
 
-Nuestro siguiente objetivo es utilizar este descriptor como guía para que una IA genere una canción. Esa etapa no forma parte del motor evolutivo actual.
+Our next goal is to use this descriptor as a guide for an AI to generate a song. That stage is not part of the current evolutionary engine.
 
-## 8. ¿Cómo se traduce esto al código?
+## 7. Resources for studying the process
 
-La separación principal del proyecto evita que el algoritmo genético dependa directamente del dominio musical.
-
-| Capa | Responsabilidad | Archivos principales |
-| --- | --- | --- |
-| Entrada | Cargar y validar los registros | `main.py`, `music/ingest.py`, `music/validators.py` |
-| Motor genérico | Seleccionar, clonar, evolucionar y reemplazar individuos | `GA/ga.py`, `GA/steps.py`, `GA/helpers.py`, `GA/fitness.py` |
-| Adaptador musical | Definir la cruza, mutación, reparación y resumen de rasgos | `music/musicGA.py`, `music/steps.py`, `music/transform.py` |
-| Evaluación musical | Calcular distancias, predicciones y fitness | `music/distance.py`, `music/fitness/`, `music/types.py` |
-| Configuración | Restricciones y parámetros de evolución | `DataContraints.py`, `config/ga_config.py` |
-
-El motor genérico decide **cuándo y a qué individuo** aplicar cada operación. El adaptador musical decide **cómo** cambia y se evalúa su descriptor.
-
-Para ejecutar el prototipo desde la raíz del repositorio:
-
-```bash
-PYTHONPATH=src python -m main data/songs_genotypes.json
-```
-
-En PowerShell:
-
-```powershell
-$env:PYTHONPATH = 'src'
-python -m main data/songs_genotypes.json
-```
-
-La CLI imprime el descriptor seleccionado en JSON. Para seguir las llamadas del motor, consultar `walkthrough.md` y `PROJECT_STRUCTURE.md`.
-
-## 9. ¿Qué hemos demostrado y qué queda por validar?
-
-El proyecto actual demuestra el flujo computacional completo de evolución de descriptores, validación de restricciones y trazabilidad de los descendientes. Todavía debemos comprobar si las características evolucionadas se traducen en canciones que realmente prefiera el usuario.
-
-En una evaluación exploratoria sobre las 74 semillas se comparó el estimador de preferencias con una referencia sencilla: predecir la media de calificaciones de las demás canciones.
-
-| Método | Error absoluto medio (puntos sobre 10) |
-| --- | ---: |
-| Media de las demás calificaciones | 1,70 |
-| Estimador por vecinos musicales | 1,82 |
-
-```text
-Error promedio en puntos (menor es mejor)
-
-Media de las demás notas   █████████████████    1,70
-Vecinos musicales          ██████████████████   1,82
-```
-
-El estimador actual no superó esa referencia. Además, la evaluación se usó para elegir el número de vecinos, por lo que no constituye una prueba independiente. Esto no invalida el motor evolutivo, pero sí limita las conclusiones sobre la calidad de sus predicciones.
-
-Como continuación del trabajo proponemos:
-
-- Medir la diversidad de los descriptores durante las generaciones, además del fitness.
-- Revisar la distancia musical y contrastar el estimador con modelos alternativos usando una evaluación independiente.
-- Generar canciones a partir de descriptores seleccionados, escuchar los resultados y obtener nuevas calificaciones reales para comprobar si el método refleja el gusto del usuario.
-- Comparar variantes del algoritmo antes de adoptar mecanismos más complejos como escalado sigma o muestreo universal estocástico.
-
-## 10. Recursos para estudiar el proceso
-
-- [Simulador interactivo](simulador-musical.html): ajustar los pesos de selección, intercambiar bloques entre padres y experimentar con los componentes del fitness. Descargar ambos archivos en la misma carpeta y abrir el simulador en un navegador. Sus valores son didácticos; no ejecuta el motor de Python ni usa las canciones reales.
-- `evolution.md`: visión general del funcionamiento y decisiones de diseño.
-- `walkthrough.md`: recorrido técnico de una ejecución.
-- `PROJECT_STRUCTURE.md`: responsabilidades de los módulos.
-- `Composición Musical Evolutiva Híbrida`: investigación de diseño que inspiró el uso de descriptores de alto nivel y la evaluación híbrida. Sus propuestas no deben confundirse con funcionalidades implementadas.
-
-Los diagramas Mermaid se pueden visualizar en GitHub o en un editor Markdown compatible. Las tablas y ejemplos permiten seguir la explicación incluso sin renderizar los diagramas.
-
----
-
-**En resumen:** Music Suruba toma 74 descriptores calificados, utiliza selección, cruza, mutación y reparación para explorar nuevas combinaciones durante diez generaciones, y entrega un descriptor descendiente como propuesta para una futura composición musical. El fitness guía la búsqueda, pero la validación definitiva de la preferencia pertenece al oyente.
+- [Interactive simulator](simulador-musical.html): adjust the selection weights, exchange blocks between parents and experiment with the fitness components. Download both files into the same folder and open the simulator in a browser. Its values are educational; it does not run the Python engine or use the actual songs.
+- `evolution.md`: overview of the operation and design decisions.
+- `walkthrough.md`: technical walkthrough of an execution.
+- `PROJECT_STRUCTURE.md`: module responsibilities.
+- `Hybrid Evolutionary Music Composition`: design research that inspired the use of high-level descriptors and hybrid evaluation. Its proposals should not be confused with implemented features.
